@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "headless": true,
+  "editorRevision": "2a2791fb675ceae88dcfb485909814f3aa20ad83",
+  "artifact": {
+    "filename": "state-design-4.0.sb3",
+    "bytes": 5244122,
+    "sha256": "900995b496a3a18700e843e4566da044f01856f253d266a512777378b346edba"
+  },
+  "checks": [
+    {
+      "practice": [
+        "A twice records 2 points and 2 list entries; R clears both; 3 local clone lifetimes are independent and clones are removed"
+      ]
+    },
+    {
+      "unit": "model",
+      "route": "next unit and green-flag reset"
+    },
+    {
+      "unit": "model",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "next unit"
+      ]
+    },
+    {
+      "unit": "scope",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    },
+    {
+      "unit": "lists",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    },
+    {
+      "unit": "owners",
+      "guide": "click"
+    },
+    {
+      "unit": "owners",
+      "guide": "X skip"
+    },
+    {
+      "unit": "owners",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    },
+    {
+      "unit": "reset",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    },
+    {
+      "unit": "clones",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    }
+  ],
+  "errors": []
+}

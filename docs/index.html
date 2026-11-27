@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プラとモコの変数・リストと状態の設計講座</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body><main>
+  <header>
+    <p class="series">TurboWarp Plus Guides</p>
+    <h1>プラとモコの変数・リストと状態の設計講座</h1>
+    <p>得点と星ごとの寿命を例に、誰が何を持ち、いつ読み書きするかを決めます。</p>
+  </header>
+  <nav aria-label="単元">
+    <h2>単元</h2>
+    <ol>
+      <li><a href="#model">値は何を表す？</a></li>
+      <li><a href="#scope">どの対象が持つか</a></li>
+      <li><a href="#lists">リストに順番を残す</a></li>
+      <li><a href="#owners">書き換える担当を決める</a></li>
+      <li><a href="#reset">いつ初期化するか</a></li>
+      <li><a href="#clones">クローンの個体差を見る</a></li>
+    </ol>
+  </nav>
+  <section class="unit" id="model">
+    <h2>1. 値は何を表す？</h2>
+    <p>値は何を表すかが分かる名前にする。得点はゲーム全体の結果で、寿命は星がいつ消えるかを表す。</p>
+    <p>まず状態を「名前、持ち主、初期値」で書こう。Rで得点と記録を初期化し、Aで星を取ったことにする練習を試せる。</p>
+    <p><strong>練習</strong> RからAを1回押して、ステージの変数とリストで変わった値を読む。</p>
+    <details><summary>確認する</summary><p>値を分けて意味を付けると、いつ変えるべきか考えやすい。</p></details>
+  </section>
+  <section class="unit" id="scope">
+    <h2>2. どの対象が持つか</h2>
+    <p>得点を共有するのは自然だけど、各星の寿命を一つの変数にすると、別の星の寿命を上書きしてしまう。</p>
+    <p>全体のルールを表す状態は全体へ。個々の星だけの状態はスプライト専用の変数にする。クローンはローカル変数をそれぞれ持てる。</p>
+    <p><strong>練習</strong> 変数パネルでステージの「得点」と「星の個体」の「寿命」を見比べる。</p>
+    <details><summary>確認する</summary><p>同じ名前の値でも、どの対象が持っているかで動きが変わる。</p></details>
+  </section>
+  <section class="unit" id="lists">
+    <h2>3. リストに順番を残す</h2>
+    <p>最後だけ欲しいなら変数一つで足りる。取った順を後で見たいなら、リストに項目を一つずつ追加する。</p>
+    <p>Aを3回押すと得点は3、取得記録は3項目。得点と記録は目的が違うので、リストの長さと点数を同じ意味だと決めつけない。</p>
+    <p><strong>練習</strong> Aを3回押し、取得記録の項目数と順番を確認する。</p>
+    <details><summary>確認する</summary><p>最後の値だけか、複数の値と並び順が必要かで使い分ける。</p></details>
+  </section>
+  <section class="unit" id="owners">
+    <h2>4. 書き換える担当を決める</h2>
+    <p>誰が書いたか分からなくなるね。得点の更新は収集処理にまとめ、表示係は読むだけにしよう。</p>
+    <p>作品全体の検索では、得点を読むブロックと更新するブロックを区別できる。変わる値を見つけて、責任を持つスクリプトを選ぶ。</p>
+    <p><strong>練習</strong> 検索欄のGuideを試し、得点を更新するスクリプトを探す。</p>
+    <details><summary>確認する</summary><p>読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。</p></details>
+  </section>
+  <section class="unit" id="reset">
+    <h2>5. いつ初期化するか</h2>
+    <p>新しく始めるなら、得点だけでなく取得記録も一緒に初期化しよう。再開と最初からは、同じ意味ではないよ。</p>
+    <p>練習のRは得点を0、取得記録を空にする。最初から始める動作で、何を残すか・消すかを決めてコードに書く。</p>
+    <p><strong>練習</strong> Aを何度か押したあとRを押し、得点とリスト両方の初期化を確認する。</p>
+    <details><summary>確認する</summary><p>画面に出る値が複数なら、開始に必要な初期状態を一式で確かめよう。</p></details>
+  </section>
+  <section class="unit" id="clones">
+    <h2>6. クローンの個体差を見る</h2>
+    <p>作るときに元スプライトの寿命を決めると、クローンはその時点のスプライト専用変数の値を引き継ぐ。</p>
+    <p>Gで寿命の違う星を出す。寿命が短い星が先に消える。別の星を作っても、先に作ったクローンのローカル値はそのままだ。</p>
+    <p><strong>練習</strong> Gを一度押し、左の星が先に消え、最後に三つとも消えることを観察する。</p>
+    <details><summary>確認する</summary><p>全体の状態と個体の状態を分けると、複数のクローンを扱いやすい。</p></details>
+  </section>
+  <section>
+    <h2>プラとモコと練習する</h2>
+    <p><a class="download" download href="work/state-design-4.0.sb3">紙芝居をダウンロード</a></p>
+    <ol>
+      <li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">TurboWarp Plus Editor</a> で SB3 を開き、拡張が表示されたら内容を確認して有効にします。</li>
+      <li>ステージが閉じている場合は、実行画面の表示メニューから「引出しで表示」を選びます。 緑の旗を押し、ステージに並ぶ6単元から一つを選びます。Space でセリフを送り、クイズに答えます。Guide は、ステージの余白をクリックして X を押すと省略できます。</li>
+      <li>ステージをクリックして A で星を1個取り、R で得点と取得記録をリセットし、G で寿命の違う3体のクローンを出します。</li>
+    </ol>
+    <figure><img src="images/menu.png" width="640" height="480" alt="プラとモコの変数・リストと状態の設計講座の6単元のメニュー"><figcaption>紙芝居の単元メニュー</figcaption></figure>
+    <details>
+      <summary>紙芝居の場面を見る</summary>
+      <figure><img src="images/model.png" width="640" height="480" alt="値は何を表す？の場面"><figcaption>値は何を表す？</figcaption></figure>
+      <figure><img src="images/owners.png" width="640" height="480" alt="書き換える担当を決めるの場面"><figcaption>書き換える担当を決める</figcaption></figure>
+    </details>
+  </section>
+</main></body>
+</html>

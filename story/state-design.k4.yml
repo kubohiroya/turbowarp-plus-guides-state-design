@@ -1,0 +1,1033 @@
+kamishibai: "4.0"
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction
+bubbleStyles:
+  lesson:
+    maxWidth: 320
+    textLocale: ja
+    distance: 0
+    tailLength: 8
+assets:
+  PuraIdle:
+    kind: costume
+    target: Pura
+    file: assets/pura.png
+  MokoIdle:
+    kind: costume
+    target: Moko
+    file: assets/moko.png
+  Unit1:
+    kind: costume
+    file: assets/Unit1.svg
+    target: Unit1
+  Unit2:
+    kind: costume
+    file: assets/Unit2.svg
+    target: Unit2
+  Unit3:
+    kind: costume
+    file: assets/Unit3.svg
+    target: Unit3
+  Unit4:
+    kind: costume
+    file: assets/Unit4.svg
+    target: Unit4
+  Unit5:
+    kind: costume
+    file: assets/Unit5.svg
+    target: Unit5
+  Unit6:
+    kind: costume
+    file: assets/Unit6.svg
+    target: Unit6
+  AnswerA:
+    kind: costume
+    file: assets/AnswerA.svg
+    target: AnswerA
+  AnswerB:
+    kind: costume
+    file: assets/AnswerB.svg
+    target: AnswerB
+  NextUnit:
+    kind: costume
+    file: assets/NextUnit.svg
+    target: NextUnit
+  Menu:
+    kind: costume
+    file: assets/Menu.svg
+    target: Menu
+  state-designMenu:
+    kind: backdrop
+    file: assets/state-designMenu.svg
+  state-designButton1:
+    kind: costume
+    file: assets/state-designButton1.svg
+    target: Unit1
+  state-designButton2:
+    kind: costume
+    file: assets/state-designButton2.svg
+    target: Unit2
+  state-designButton3:
+    kind: costume
+    file: assets/state-designButton3.svg
+    target: Unit3
+  state-designButton4:
+    kind: costume
+    file: assets/state-designButton4.svg
+    target: Unit4
+  state-designButton5:
+    kind: costume
+    file: assets/state-designButton5.svg
+    target: Unit5
+  state-designButton6:
+    kind: costume
+    file: assets/state-designButton6.svg
+    target: Unit6
+  Board_state-design_model:
+    kind: backdrop
+    file: assets/Board_state-design_model.svg
+  Quiz_state-design_model:
+    kind: backdrop
+    file: assets/Quiz_state-design_model.svg
+  Recap_state-design_model:
+    kind: backdrop
+    file: assets/Recap_state-design_model.svg
+  Board_state-design_scope:
+    kind: backdrop
+    file: assets/Board_state-design_scope.svg
+  Quiz_state-design_scope:
+    kind: backdrop
+    file: assets/Quiz_state-design_scope.svg
+  Recap_state-design_scope:
+    kind: backdrop
+    file: assets/Recap_state-design_scope.svg
+  Board_state-design_lists:
+    kind: backdrop
+    file: assets/Board_state-design_lists.svg
+  Quiz_state-design_lists:
+    kind: backdrop
+    file: assets/Quiz_state-design_lists.svg
+  Recap_state-design_lists:
+    kind: backdrop
+    file: assets/Recap_state-design_lists.svg
+  Board_state-design_owners:
+    kind: backdrop
+    file: assets/Board_state-design_owners.svg
+  Quiz_state-design_owners:
+    kind: backdrop
+    file: assets/Quiz_state-design_owners.svg
+  Recap_state-design_owners:
+    kind: backdrop
+    file: assets/Recap_state-design_owners.svg
+  Board_state-design_reset:
+    kind: backdrop
+    file: assets/Board_state-design_reset.svg
+  Quiz_state-design_reset:
+    kind: backdrop
+    file: assets/Quiz_state-design_reset.svg
+  Recap_state-design_reset:
+    kind: backdrop
+    file: assets/Recap_state-design_reset.svg
+  Board_state-design_clones:
+    kind: backdrop
+    file: assets/Board_state-design_clones.svg
+  Quiz_state-design_clones:
+    kind: backdrop
+    file: assets/Quiz_state-design_clones.svg
+  Recap_state-design_clones:
+    kind: backdrop
+    file: assets/Recap_state-design_clones.svg
+actors:
+  Pura: PuraIdle
+  Moko: MokoIdle
+  Unit1: Unit1
+  Unit2: Unit2
+  Unit3: Unit3
+  Unit4: Unit4
+  Unit5: Unit5
+  Unit6: Unit6
+  AnswerA: AnswerA
+  AnswerB: AnswerB
+  NextUnit: NextUnit
+  Menu: Menu
+cover:
+  backdrop: state-designMenu
+scenes:
+  menu:
+    - stage: state-designMenu
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - Unit1.show:
+        skin: state-designButton1
+        x: -112
+        y: 55
+        scale: 100
+    - Unit2.show:
+        skin: state-designButton2
+        x: 112
+        y: 55
+        scale: 100
+    - Unit3.show:
+        skin: state-designButton3
+        x: -112
+        y: -12
+        scale: 100
+    - Unit4.show:
+        skin: state-designButton4
+        x: 112
+        y: -12
+        scale: 100
+    - Unit5.show:
+        skin: state-designButton5
+        x: -112
+        y: -79
+        scale: 100
+    - Unit6.show:
+        skin: state-designButton6
+        x: 112
+        y: -79
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_menu
+    - goto: menu
+  model_intro:
+    - stage: Board_state-design_model
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Moko.say:
+        text: 星の寿命も得点も「数字」という名前でいいかな。
+        seconds: 5.1
+        styles:
+          - lesson
+    - Pura.say:
+        text: 値は何を表すかが分かる名前にする。得点はゲーム全体の結果で、寿命は星がいつ消えるかを表す。
+        seconds: 8.7
+        styles:
+          - lesson
+    - Pura.say:
+        text: まず状態を「名前、持ち主、初期値」で書こう。Rで得点と記録を初期化し、Aで星を取ったことにする練習を試せる。
+        seconds: 10.1
+        styles:
+          - lesson
+    - goto: model_quiz
+  model_quiz:
+    - stage: Quiz_state-design_model
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - AnswerA.show:
+        skin: AnswerA
+        x: -112
+        y: -57
+        scale: 100
+    - AnswerB.show:
+        skin: AnswerB
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_model_quiz
+    - goto: model_quiz
+  model_retry:
+    - stage: Quiz_state-design_model
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: プラの説明を思い出して、もう一度選んでみよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - goto: model_quiz
+  model_yes:
+    - stage: Recap_state-design_model
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: 値を分けて意味を付けると、いつ変えるべきか考えやすい。
+        seconds: 5.8
+        styles:
+          - lesson
+    - Menu.show:
+        skin: Menu
+        x: 112
+        y: -57
+        scale: 100
+    - NextUnit.show:
+        skin: NextUnit
+        x: -112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_model_yes
+    - goto: menu
+  scope_intro:
+    - stage: Board_state-design_scope
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Moko.say:
+        text: 全部グローバルにして、すべての星に点数を持たせたい！
+        seconds: 5.6
+        styles:
+          - lesson
+    - Pura.say:
+        text: 得点を共有するのは自然だけど、各星の寿命を一つの変数にすると、別の星の寿命を上書きしてしまう。
+        seconds: 9
+        styles:
+          - lesson
+    - Pura.say:
+        text: 全体のルールを表す状態は全体へ。個々の星だけの状態はスプライト専用の変数にする。クローンはローカル変数をそれぞれ持てる。
+        seconds: 11.1
+        styles:
+          - lesson
+    - goto: scope_quiz
+  scope_quiz:
+    - stage: Quiz_state-design_scope
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - AnswerA.show:
+        skin: AnswerA
+        x: -112
+        y: -57
+        scale: 100
+    - AnswerB.show:
+        skin: AnswerB
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_scope_quiz
+    - goto: scope_quiz
+  scope_retry:
+    - stage: Quiz_state-design_scope
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: プラの説明を思い出して、もう一度選んでみよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - goto: scope_quiz
+  scope_yes:
+    - stage: Recap_state-design_scope
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: 同じ名前の値でも、どの対象が持っているかで動きが変わる。
+        seconds: 5.9
+        styles:
+          - lesson
+    - Menu.show:
+        skin: Menu
+        x: 112
+        y: -57
+        scale: 100
+    - NextUnit.show:
+        skin: NextUnit
+        x: -112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_scope_yes
+    - goto: menu
+  lists_intro:
+    - stage: Board_state-design_lists
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Moko.say:
+        text: 取った星を全部「最後の星」に保存すれば完璧だよ。
+        seconds: 5.3
+        styles:
+          - lesson
+    - Pura.say:
+        text: 最後だけ欲しいなら変数一つで足りる。取った順を後で見たいなら、リストに項目を一つずつ追加する。
+        seconds: 9
+        styles:
+          - lesson
+    - Pura.say:
+        text: Aを3回押すと得点は3、取得記録は3項目。得点と記録は目的が違うので、リストの長さと点数を同じ意味だと決めつけない。
+        seconds: 10.8
+        styles:
+          - lesson
+    - goto: lists_quiz
+  lists_quiz:
+    - stage: Quiz_state-design_lists
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - AnswerA.show:
+        skin: AnswerA
+        x: -112
+        y: -57
+        scale: 100
+    - AnswerB.show:
+        skin: AnswerB
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_lists_quiz
+    - goto: lists_quiz
+  lists_retry:
+    - stage: Quiz_state-design_lists
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: プラの説明を思い出して、もう一度選んでみよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - goto: lists_quiz
+  lists_yes:
+    - stage: Recap_state-design_lists
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: 最後の値だけか、複数の値と並び順が必要かで使い分ける。
+        seconds: 5.8
+        styles:
+          - lesson
+    - Menu.show:
+        skin: Menu
+        x: 112
+        y: -57
+        scale: 100
+    - NextUnit.show:
+        skin: NextUnit
+        x: -112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_lists_yes
+    - goto: menu
+  owners_intro:
+    - stage: Board_state-design_owners
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Moko.say:
+        text: 表示係も星もプレイヤーも、全員が加点してくれたら親切。
+        seconds: 5.8
+        styles:
+          - lesson
+    - Pura.say:
+        text: 誰が書いたか分からなくなるね。得点の更新は収集処理にまとめ、表示係は読むだけにしよう。
+        seconds: 8.3
+        styles:
+          - lesson
+    - Pura.say:
+        text: 作品全体の検索では、得点を読むブロックと更新するブロックを区別できる。変わる値を見つけて、責任を持つスクリプトを選ぶ。
+        seconds: 10.9
+        styles:
+          - lesson
+    - broadcastMessageAndWait: lesson:state-design_owners
+    - goto: owners_quiz
+  owners_quiz:
+    - stage: Quiz_state-design_owners
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - AnswerA.show:
+        skin: AnswerA
+        x: -112
+        y: -57
+        scale: 100
+    - AnswerB.show:
+        skin: AnswerB
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_owners_quiz
+    - goto: owners_quiz
+  owners_retry:
+    - stage: Quiz_state-design_owners
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: プラの説明を思い出して、もう一度選んでみよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - goto: owners_quiz
+  owners_yes:
+    - stage: Recap_state-design_owners
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: 読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
+        seconds: 6.7
+        styles:
+          - lesson
+    - Menu.show:
+        skin: Menu
+        x: 112
+        y: -57
+        scale: 100
+    - NextUnit.show:
+        skin: NextUnit
+        x: -112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_owners_yes
+    - goto: menu
+  reset_intro:
+    - stage: Board_state-design_reset
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Moko.say:
+        text: 新しいゲームなのに、前の得点でいきなり勝てた！
+        seconds: 5.1
+        styles:
+          - lesson
+    - Pura.say:
+        text: 新しく始めるなら、得点だけでなく取得記録も一緒に初期化しよう。再開と最初からは、同じ意味ではないよ。
+        seconds: 9.5
+        styles:
+          - lesson
+    - Pura.say:
+        text: 練習のRは得点を0、取得記録を空にする。最初から始める動作で、何を残すか・消すかを決めてコードに書く。
+        seconds: 9.6
+        styles:
+          - lesson
+    - goto: reset_quiz
+  reset_quiz:
+    - stage: Quiz_state-design_reset
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - AnswerA.show:
+        skin: AnswerA
+        x: -112
+        y: -57
+        scale: 100
+    - AnswerB.show:
+        skin: AnswerB
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_reset_quiz
+    - goto: reset_quiz
+  reset_retry:
+    - stage: Quiz_state-design_reset
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: プラの説明を思い出して、もう一度選んでみよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - goto: reset_quiz
+  reset_yes:
+    - stage: Recap_state-design_reset
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: 画面に出る値が複数なら、開始に必要な初期状態を一式で確かめよう。
+        seconds: 6.6
+        styles:
+          - lesson
+    - Menu.show:
+        skin: Menu
+        x: 112
+        y: -57
+        scale: 100
+    - NextUnit.show:
+        skin: NextUnit
+        x: -112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_reset_yes
+    - goto: menu
+  clones_intro:
+    - stage: Board_state-design_clones
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Moko.say:
+        text: 三つ出た星に同じ寿命しか渡せないの？
+        seconds: 4.5
+        styles:
+          - lesson
+    - Pura.say:
+        text: 作るときに元スプライトの寿命を決めると、クローンはその時点のスプライト専用変数の値を引き継ぐ。
+        seconds: 9
+        styles:
+          - lesson
+    - Pura.say:
+        text: Gで寿命の違う星を出す。寿命が短い星が先に消える。別の星を作っても、先に作ったクローンのローカル値はそのままだ。
+        seconds: 10.4
+        styles:
+          - lesson
+    - goto: clones_quiz
+  clones_quiz:
+    - stage: Quiz_state-design_clones
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - AnswerA.show:
+        skin: AnswerA
+        x: -112
+        y: -57
+        scale: 100
+    - AnswerB.show:
+        skin: AnswerB
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_clones_quiz
+    - goto: clones_quiz
+  clones_retry:
+    - stage: Quiz_state-design_clones
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: プラの説明を思い出して、もう一度選んでみよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - goto: clones_quiz
+  clones_yes:
+    - stage: Recap_state-design_clones
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: 全体の状態と個体の状態を分けると、複数のクローンを扱いやすい。
+        seconds: 6.4
+        styles:
+          - lesson
+    - Menu.show:
+        skin: Menu
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:state-design_clones_yes
+    - goto: menu
