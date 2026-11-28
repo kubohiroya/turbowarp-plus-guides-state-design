@@ -3,12 +3,6 @@ controls:
   keymaps:
     production:
       Space: navigation.nextAction
-bubbleStyles:
-  lesson:
-    maxWidth: 320
-    textLocale: ja
-    distance: 0
-    tailLength: 8
 assets:
   PuraIdle:
     kind: costume
@@ -58,6 +52,10 @@ assets:
     kind: costume
     file: assets/Menu.svg
     target: Menu
+  AdvanceCue:
+    kind: costume
+    file: assets/AdvanceCue.svg
+    target: AdvanceCue
   state-designMenu:
     kind: backdrop
     file: assets/state-designMenu.svg
@@ -152,6 +150,7 @@ actors:
   AnswerB: AnswerB
   NextUnit: NextUnit
   Menu: Menu
+  AdvanceCue: AdvanceCue
 cover:
   backdrop: state-designMenu
 scenes:
@@ -167,6 +166,7 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
     - Unit1.show:
@@ -213,6 +213,17 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:0
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
@@ -223,21 +234,18 @@ scenes:
         x: 135
         y: -110
         scale: 9.5
-    - Moko.say:
-        text: 星の寿命も得点も「数字」という名前でいいかな。
-        seconds: 5.1
-        styles:
-          - lesson
-    - Pura.say:
-        text: 値は何を表すかが分かる名前にする。得点はゲーム全体の結果で、寿命は星がいつ消えるかを表す。
-        seconds: 8.7
-        styles:
-          - lesson
-    - Pura.say:
-        text: まず状態を「名前、持ち主、初期値」で書こう。Rで得点と記録を初期化し、Aで星を取ったことにする練習を試せる。
-        seconds: 10.1
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:1
+    - broadcastMessageAndWait: reading:clear
+    - broadcastMessageAndWait: reading:2
+    - broadcastMessageAndWait: reading:clear
+    - broadcastMessageAndWait: reading:3
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - goto: model_quiz
   model_quiz:
     - stage: Quiz_state-design_model
@@ -251,16 +259,9 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - AnswerA.show:
         skin: AnswerA
         x: -112
@@ -285,21 +286,22 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
         scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
-    - Pura.say:
-        text: プラの説明を思い出して、もう一度選んでみよう。
-        seconds: 5.1
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:4
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - goto: model_quiz
   model_yes:
     - stage: Recap_state-design_model
@@ -313,21 +315,32 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:0
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
         scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
-    - Pura.say:
-        text: 値を分けて意味を付けると、いつ変えるべきか考えやすい。
-        seconds: 5.8
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:5
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - Menu.show:
         skin: Menu
         x: 112
@@ -352,6 +365,17 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:0
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
@@ -362,21 +386,18 @@ scenes:
         x: 135
         y: -110
         scale: 9.5
-    - Moko.say:
-        text: 全部グローバルにして、すべての星に点数を持たせたい！
-        seconds: 5.6
-        styles:
-          - lesson
-    - Pura.say:
-        text: 得点を共有するのは自然だけど、各星の寿命を一つの変数にすると、別の星の寿命を上書きしてしまう。
-        seconds: 9
-        styles:
-          - lesson
-    - Pura.say:
-        text: 全体のルールを表す状態は全体へ。個々の星だけの状態はスプライト専用の変数にする。クローンはローカル変数をそれぞれ持てる。
-        seconds: 11.1
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:6
+    - broadcastMessageAndWait: reading:clear
+    - broadcastMessageAndWait: reading:7
+    - broadcastMessageAndWait: reading:clear
+    - broadcastMessageAndWait: reading:8
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - goto: scope_quiz
   scope_quiz:
     - stage: Quiz_state-design_scope
@@ -390,16 +411,9 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - AnswerA.show:
         skin: AnswerA
         x: -112
@@ -424,21 +438,22 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
         scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
-    - Pura.say:
-        text: プラの説明を思い出して、もう一度選んでみよう。
-        seconds: 5.1
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:4
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - goto: scope_quiz
   scope_yes:
     - stage: Recap_state-design_scope
@@ -452,21 +467,32 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:0
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
         scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
-    - Pura.say:
-        text: 同じ名前の値でも、どの対象が持っているかで動きが変わる。
-        seconds: 5.9
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:9
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - Menu.show:
         skin: Menu
         x: 112
@@ -491,6 +517,17 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:0
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
@@ -501,21 +538,18 @@ scenes:
         x: 135
         y: -110
         scale: 9.5
-    - Moko.say:
-        text: 取った星を全部「最後の星」に保存すれば完璧だよ。
-        seconds: 5.3
-        styles:
-          - lesson
-    - Pura.say:
-        text: 最後だけ欲しいなら変数一つで足りる。取った順を後で見たいなら、リストに項目を一つずつ追加する。
-        seconds: 9
-        styles:
-          - lesson
-    - Pura.say:
-        text: Aを3回押すと得点は3、取得記録は3項目。得点と記録は目的が違うので、リストの長さと点数を同じ意味だと決めつけない。
-        seconds: 10.8
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:10
+    - broadcastMessageAndWait: reading:clear
+    - broadcastMessageAndWait: reading:11
+    - broadcastMessageAndWait: reading:clear
+    - broadcastMessageAndWait: reading:12
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - goto: lists_quiz
   lists_quiz:
     - stage: Quiz_state-design_lists
@@ -529,16 +563,9 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - AnswerA.show:
         skin: AnswerA
         x: -112
@@ -563,21 +590,22 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
         scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
-    - Pura.say:
-        text: プラの説明を思い出して、もう一度選んでみよう。
-        seconds: 5.1
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:4
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - goto: lists_quiz
   lists_yes:
     - stage: Recap_state-design_lists
@@ -591,21 +619,32 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:0
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
         scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
-    - Pura.say:
-        text: 最後の値だけか、複数の値と並び順が必要かで使い分ける。
-        seconds: 5.8
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:13
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - Menu.show:
         skin: Menu
         x: 112
@@ -630,6 +669,17 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:0
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
@@ -640,21 +690,18 @@ scenes:
         x: 135
         y: -110
         scale: 9.5
-    - Moko.say:
-        text: 表示係も星もプレイヤーも、全員が加点してくれたら親切。
-        seconds: 5.8
-        styles:
-          - lesson
-    - Pura.say:
-        text: 誰が書いたか分からなくなるね。得点の更新は収集処理にまとめ、表示係は読むだけにしよう。
-        seconds: 8.3
-        styles:
-          - lesson
-    - Pura.say:
-        text: 作品全体の検索では、得点を読むブロックと更新するブロックを区別できる。変わる値を見つけて、責任を持つスクリプトを選ぶ。
-        seconds: 10.9
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:14
+    - broadcastMessageAndWait: reading:clear
+    - broadcastMessageAndWait: reading:15
+    - broadcastMessageAndWait: reading:clear
+    - broadcastMessageAndWait: reading:16
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - broadcastMessageAndWait: lesson:state-design_owners
     - goto: owners_quiz
   owners_quiz:
@@ -669,16 +716,9 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - AnswerA.show:
         skin: AnswerA
         x: -112
@@ -703,21 +743,22 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
         scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
-    - Pura.say:
-        text: プラの説明を思い出して、もう一度選んでみよう。
-        seconds: 5.1
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:4
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - goto: owners_quiz
   owners_yes:
     - stage: Recap_state-design_owners
@@ -731,21 +772,32 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:0
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
         scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
-    - Pura.say:
-        text: 読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
-        seconds: 6.7
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:17
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - Menu.show:
         skin: Menu
         x: 112
@@ -770,6 +822,17 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:0
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
@@ -780,21 +843,18 @@ scenes:
         x: 135
         y: -110
         scale: 9.5
-    - Moko.say:
-        text: 新しいゲームなのに、前の得点でいきなり勝てた！
-        seconds: 5.1
-        styles:
-          - lesson
-    - Pura.say:
-        text: 新しく始めるなら、得点だけでなく取得記録も一緒に初期化しよう。再開と最初からは、同じ意味ではないよ。
-        seconds: 9.5
-        styles:
-          - lesson
-    - Pura.say:
-        text: 練習のRは得点を0、取得記録を空にする。最初から始める動作で、何を残すか・消すかを決めてコードに書く。
-        seconds: 9.6
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:18
+    - broadcastMessageAndWait: reading:clear
+    - broadcastMessageAndWait: reading:19
+    - broadcastMessageAndWait: reading:clear
+    - broadcastMessageAndWait: reading:20
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - goto: reset_quiz
   reset_quiz:
     - stage: Quiz_state-design_reset
@@ -808,16 +868,9 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - AnswerA.show:
         skin: AnswerA
         x: -112
@@ -842,21 +895,22 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
         scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
-    - Pura.say:
-        text: プラの説明を思い出して、もう一度選んでみよう。
-        seconds: 5.1
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:4
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - goto: reset_quiz
   reset_yes:
     - stage: Recap_state-design_reset
@@ -870,21 +924,32 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:0
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
         scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
-    - Pura.say:
-        text: 画面に出る値が複数なら、開始に必要な初期状態を一式で確かめよう。
-        seconds: 6.6
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:21
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - Menu.show:
         skin: Menu
         x: 112
@@ -909,6 +974,17 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:0
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
@@ -919,21 +995,18 @@ scenes:
         x: 135
         y: -110
         scale: 9.5
-    - Moko.say:
-        text: 三つ出た星に同じ寿命しか渡せないの？
-        seconds: 4.5
-        styles:
-          - lesson
-    - Pura.say:
-        text: 作るときに元スプライトの寿命を決めると、クローンはその時点のスプライト専用変数の値を引き継ぐ。
-        seconds: 9
-        styles:
-          - lesson
-    - Pura.say:
-        text: Gで寿命の違う星を出す。寿命が短い星が先に消える。別の星を作っても、先に作ったクローンのローカル値はそのままだ。
-        seconds: 10.4
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:22
+    - broadcastMessageAndWait: reading:clear
+    - broadcastMessageAndWait: reading:23
+    - broadcastMessageAndWait: reading:clear
+    - broadcastMessageAndWait: reading:24
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - goto: clones_quiz
   clones_quiz:
     - stage: Quiz_state-design_clones
@@ -947,16 +1020,9 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - AnswerA.show:
         skin: AnswerA
         x: -112
@@ -981,21 +1047,22 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
         scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
-    - Pura.say:
-        text: プラの説明を思い出して、もう一度選んでみよう。
-        seconds: 5.1
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:4
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - goto: clones_quiz
   clones_yes:
     - stage: Recap_state-design_clones
@@ -1009,21 +1076,32 @@ scenes:
     - AnswerB.hide: {}
     - NextUnit.hide: {}
     - Menu.hide: {}
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:0
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
         scale: 9.5
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 9.5
-    - Pura.say:
-        text: 全体の状態と個体の状態を分けると、複数のクローンを扱いやすい。
-        seconds: 6.4
-        styles:
-          - lesson
+    - AdvanceCue.show:
+        skin: AdvanceCue
+        x: 220
+        y: -151
+        scale: 100
+    - broadcastMessageAndWait: reading:25
+    - broadcastMessageAndWait: reading:clear
+    - AdvanceCue.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
     - Menu.show:
         skin: Menu
         x: 112
