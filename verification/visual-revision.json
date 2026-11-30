@@ -1,0 +1,19 @@
+{
+  "headless": true,
+  "editorRevision": "dc09164e1633a7fe6bd8badafd9bfc91a707ce57",
+  "artifact": {
+    "filename": "state-design-4.0.sb3",
+    "bytes": 2480977,
+    "sha256": "a6c2cfe1573f9ddea8c7603b2936a9270719aa20fc15303f554f1dcd5e136c3f"
+  },
+  "stageVisuals": 6,
+  "observedDialogueCostumes": [
+    "MokoSurprise",
+    "PuraSurprise",
+    "PuraExplain"
+  ],
+  "checks": [
+    "diagram, read pacing, expression switches",
+    "wrong-answer retry, both celebrations, return to menu"
+  ]
+}

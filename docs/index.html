@@ -25,6 +25,7 @@
   </nav>
   <section class="unit" id="model">
     <h2>1. 値は何を表す？</h2>
+<figure><img src="images/lesson/model.svg" width="480" height="360" loading="lazy" alt="得点・プレイヤーの結果。寿命・各星が消えるまで。確認場所・表示と判断を分ける。"><figcaption>一つの値に一つの意味</figcaption></figure>
     <p>値は何を表すかが分かる名前にする。得点はゲーム全体の結果で、寿命は星がいつ消えるかを表す。</p>
     <p>まず状態を「名前、持ち主、初期値」で書こう。Rで得点と記録を初期化し、Aで星を取ったことにする練習を試せる。</p>
     <p><strong>練習</strong> RからAを1回押して、ステージの変数とリストで変わった値を読む。</p>
@@ -32,6 +33,7 @@
   </section>
   <section class="unit" id="scope">
     <h2>2. どの対象が持つか</h2>
+<figure><img src="images/lesson/scope.svg" width="480" height="360" loading="lazy" alt="全体の得点・ステージと各スプライト。星の寿命・スプライト専用。同じ名前でも・変数の持ち主を確かめる。"><figcaption>値が見える範囲</figcaption></figure>
     <p>得点を共有するのは自然だけど、各星の寿命を一つの変数にすると、別の星の寿命を上書きしてしまう。</p>
     <p>全体のルールを表す状態は全体へ。個々の星だけの状態はスプライト専用の変数にする。クローンはローカル変数をそれぞれ持てる。</p>
     <p><strong>練習</strong> 変数パネルでステージの「得点」と「星の個体」の「寿命」を見比べる。</p>
@@ -39,6 +41,7 @@
   </section>
   <section class="unit" id="lists">
     <h2>3. リストに順番を残す</h2>
+<figure><img src="images/lesson/lists.svg" width="480" height="360" loading="lazy" alt="得点・合計を一つの値に。取得順・青 → 黄 → 緑。リスト・1 番目から順に残す。"><figcaption>一つの値と順序のある記録</figcaption></figure>
     <p>最後だけ欲しいなら変数一つで足りる。取った順を後で見たいなら、リストに項目を一つずつ追加する。</p>
     <p>Aを3回押すと得点は3、取得記録は3項目。得点と記録は目的が違うので、リストの長さと点数を同じ意味だと決めつけない。</p>
     <p><strong>練習</strong> Aを3回押し、取得記録の項目数と順番を確認する。</p>
@@ -46,6 +49,7 @@
   </section>
   <section class="unit" id="owners">
     <h2>4. 書き換える担当を決める</h2>
+<figure><img src="images/lesson/owners.svg" width="480" height="360" loading="lazy" alt="星・取得を知らせる。得点の担当・受け取って加点する。表示・得点を読んで見せる。"><figcaption>読む側と書く側</figcaption></figure>
     <p>誰が書いたか分からなくなるね。得点の更新は収集処理にまとめ、表示係は読むだけにしよう。</p>
     <p>作品全体の検索では、得点を読むブロックと更新するブロックを区別できる。変わる値を見つけて、責任を持つスクリプトを選ぶ。</p>
     <p><strong>練習</strong> 検索欄のGuideを試し、得点を更新するスクリプトを探す。</p>
@@ -53,6 +57,7 @@
   </section>
   <section class="unit" id="reset">
     <h2>5. いつ初期化するか</h2>
+<figure><img src="images/lesson/reset.svg" width="480" height="360" loading="lazy" alt="緑の旗・得点を 0。R キー・得点と取得記録も初期化。確認・開始直後に前回の値がない。"><figcaption>開始とやり直しをそろえる</figcaption></figure>
     <p>新しく始めるなら、得点だけでなく取得記録も一緒に初期化しよう。再開と最初からは、同じ意味ではないよ。</p>
     <p>練習のRは得点を0、取得記録を空にする。最初から始める動作で、何を残すか・消すかを決めてコードに書く。</p>
     <p><strong>練習</strong> Aを何度か押したあとRを押し、得点とリスト両方の初期化を確認する。</p>
@@ -60,6 +65,7 @@
   </section>
   <section class="unit" id="clones">
     <h2>6. クローンの個体差を見る</h2>
+<figure><img src="images/lesson/clones.svg" width="480" height="360" loading="lazy" alt="全体・得点を共有。先に出た星・残り 1 秒。後から出た星・残り 2 秒。"><figcaption>同時に出た星の違い</figcaption></figure>
     <p>作るときに元スプライトの寿命を決めると、クローンはその時点のスプライト専用変数の値を引き継ぐ。</p>
     <p>Gで寿命の違う星を出す。寿命が短い星が先に消える。別の星を作っても、先に作ったクローンのローカル値はそのままだ。</p>
     <p><strong>練習</strong> Gを一度押し、左の星が先に消え、最後に三つとも消えることを観察する。</p>
