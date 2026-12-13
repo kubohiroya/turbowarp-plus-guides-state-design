@@ -1,0 +1,80 @@
+[
+  {
+    "id": "state-design-model",
+    "fixture": "assets/model.sprite3",
+    "key": "a",
+    "variables": {
+      "得点": 1
+    },
+    "lists": {
+      "取得記録": [
+        "取得:1"
+      ]
+    }
+  },
+  {
+    "id": "state-design-scope",
+    "fixture": "assets/scope.sprite3",
+    "key": "a",
+    "variables": {
+      "得点": 1
+    },
+    "lists": {
+      "取得記録": [
+        "取得:1"
+      ]
+    }
+  },
+  {
+    "id": "state-design-lists",
+    "fixture": "assets/lists.sprite3",
+    "key": "a",
+    "variables": {
+      "得点": 1
+    },
+    "lists": {
+      "取得記録": [
+        "取得:1"
+      ]
+    }
+  },
+  {
+    "id": "state-design-owners",
+    "fixture": "assets/owners.sprite3",
+    "key": "a",
+    "variables": {
+      "得点": 1
+    },
+    "lists": {
+      "取得記録": [
+        "取得:1"
+      ]
+    }
+  },
+  {
+    "id": "state-design-reset",
+    "fixture": "assets/reset.sprite3",
+    "key": "a",
+    "variables": {
+      "得点": 1
+    },
+    "lists": {
+      "取得記録": [
+        "取得:1"
+      ]
+    }
+  },
+  {
+    "id": "state-design-clones",
+    "fixture": "assets/clones.sprite3",
+    "key": "a",
+    "variables": {
+      "得点": 1
+    },
+    "lists": {
+      "取得記録": [
+        "取得:1"
+      ]
+    }
+  }
+]

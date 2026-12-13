@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-13",
+  "issue": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5#issuecomment-7661821655",
+  "course": "state-design",
+  "base": "04075a5be87ccbe52b80cde45041f050af7e015f",
+  "branch": "feat/guide/structured-lessons",
+  "guideBase": "a8f7142424fd8d1ed70645f6a53278f482a22551",
+  "guideHostSHA256": "713bfb8ab245c76c92db31f6bdf3c58c196e60adea2053462b20d0449e8947c1",
+  "editorBase": "32cd7e555616198e3995e9c2055a1e13848a876d",
+  "scratchGui": "ee8b44bfc8a40aa9afd62e459c6801216d7d01eb",
+  "scratchVm": "bf7040f667a15bd93b0149085311bd1655a9af1a",
+  "static": {
+    "course": "state-design",
+    "lessons": 6,
+    "sections": 24,
+    "steps": 109,
+    "references": 36,
+    "blocks": 138,
+    "status": "passed"
+  },
+  "nativeUnits": [
+    {
+      "id": "state-design-model",
+      "status": "passed",
+      "observed": {
+        "得点": 1,
+        "寿命": 2,
+        "取得記録": [
+          "取得:1"
+        ]
+      }
+    },
+    {
+      "id": "state-design-scope",
+      "status": "passed",
+      "observed": {
+        "得点": 1,
+        "寿命": 2,
+        "取得記録": [
+          "取得:1"
+        ]
+      }
+    },
+    {
+      "id": "state-design-lists",
+      "status": "passed",
+      "observed": {
+        "得点": 1,
+        "寿命": 2,
+        "取得記録": [
+          "取得:1"
+        ]
+      }
+    },
+    {
+      "id": "state-design-owners",
+      "status": "passed",
+      "observed": {
+        "得点": 1,
+        "寿命": 2,
+        "取得記録": [
+          "取得:1"
+        ]
+      }
+    },
+    {
+      "id": "state-design-reset",
+      "status": "passed",
+      "observed": {
+        "得点": 1,
+        "寿命": 2,
+        "取得記録": [
+          "取得:1"
+        ]
+      }
+    },
+    {
+      "id": "state-design-clones",
+      "status": "passed",
+      "observed": {
+        "得点": 1,
+        "寿命": 2,
+        "取得記録": [
+          "取得:1"
+        ]
+      }
+    }
+  ],
+  "generatedManifestSHA256": "25e3bad132f1219c43b70518ca34d8c21eb141d46707fe1468c4395fc6ea6400",
+  "scope": "共通画面、実VMへの追加・選択、実ピクセル、使い方セクションの案内先、練習コードの値、停止と再オン、既存作品の保持をヘッドレスで確認。GitHub認証・push・別の人によるプレイテストなど外部操作の完了は主張しない。",
+  "publication": "未実施"
+}

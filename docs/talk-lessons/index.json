@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "course": "state-design",
+  "title": "変数・リストと状態の設計",
+  "lessons": [
+    {
+      "id": "state-design-model",
+      "unit": "model",
+      "title": "変数・リストと状態の設計：値は何を表す？",
+      "summary": "状態を名前・意味・持ち主・初期値に分け、操作による変化を説明できます。",
+      "file": "model.json"
+    },
+    {
+      "id": "state-design-scope",
+      "unit": "scope",
+      "title": "変数・リストと状態の設計：どの対象が持つか",
+      "summary": "作品全体で共有する値とスプライト専用の値を区別し、参照範囲を確認できます。",
+      "file": "scope.json"
+    },
+    {
+      "id": "state-design-lists",
+      "unit": "lists",
+      "title": "変数・リストと状態の設計：リストに順番を残す",
+      "summary": "一つの現在値と複数件の記録を区別し、リストの順番と件数を確認できます。",
+      "file": "lists.json"
+    },
+    {
+      "id": "state-design-owners",
+      "unit": "owners",
+      "title": "変数・リストと状態の設計：書き換える担当を決める",
+      "summary": "値を表示する処理と書き換える処理を分け、更新する担当を絞れます。",
+      "file": "owners.json"
+    },
+    {
+      "id": "state-design-reset",
+      "unit": "reset",
+      "title": "変数・リストと状態の設計：いつ初期化するか",
+      "summary": "開始・やり直しで初期化する値と残す値を決め、同じ条件から再実行できます。",
+      "file": "reset.json"
+    },
+    {
+      "id": "state-design-clones",
+      "unit": "clones",
+      "title": "変数・リストと状態の設計：クローンの個体差を見る",
+      "summary": "クローンが引き継ぐ専用変数と、その後の個体ごとの状態を観察できます。",
+      "file": "clones.json"
+    }
+  ]
+}
