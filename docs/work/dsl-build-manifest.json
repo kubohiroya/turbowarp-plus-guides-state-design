@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "course": "state-design",
+  "app": {
+    "version": "4.0.91",
+    "baseSha256": "0e0237feaecf7c189caf09612adac63b962ba47a7e936807804de203d3374f8b",
+    "runtimeSha256": "58b3edd66c207cfa7d17bd2c295d8b4daedad485bacedcedba41cb9723b73e0a",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "artifacts": [
+    {
+      "filename": "state-design-model-4.0.sb3",
+      "bytes": 1844843,
+      "sha256": "fd32b389d0ea292f237737fdcfdf778d3ee8183b7e935fa4c4f1f78cad866da4",
+      "source": "story/lessons/state-design-model.k4.yml",
+      "sourceSha256": "24ba20122d0028adf90c6e372b4d278a9cbe1e77a63bca054ac3ea4e45376e79",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：値は何を表す？",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "state-design-scope-4.0.sb3",
+      "bytes": 1844929,
+      "sha256": "eba904ff9bca9a6f395d2cad5e906a22979c89ed7989d91deb28d53c2b0cd63a",
+      "source": "story/lessons/state-design-scope.k4.yml",
+      "sourceSha256": "ffddedb833d601e1d49f66c428fdfebfa5af596f54cd1bdfa1678c1f3253ee70",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：どの対象が持つか",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "state-design-lists-4.0.sb3",
+      "bytes": 1844761,
+      "sha256": "eabbc01ceaa56fc1547e221c89933d58bf5bc9d3e0881be6998fb54c6fd02f23",
+      "source": "story/lessons/state-design-lists.k4.yml",
+      "sourceSha256": "7b980544346d4a28391bac0258463b34ef275a6b1259c5f13bf99bfe5c09498d",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：リストに順番を残す",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "state-design-owners-4.0.sb3",
+      "bytes": 1845910,
+      "sha256": "eccc5349da12b182ff8ad51c70a4c33ab2ab0ad442be29506792d8beac9e73ed",
+      "source": "story/lessons/state-design-owners.k4.yml",
+      "sourceSha256": "b06248da9b2c8c4328d5b25aefd1bb7460dcc29b1d9eac20bab1bc5e49ab5c81",
+      "sections": 4,
+      "speeches": 19,
+      "targets": [
+        "Stage",
+        "講座：書き換える担当を決める",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 1
+    },
+    {
+      "filename": "state-design-reset-4.0.sb3",
+      "bytes": 1844734,
+      "sha256": "1743ae6ad9f04d404720c9c8b6b9ee6e00f23c09c4d8d568fce4da56f2502175",
+      "source": "story/lessons/state-design-reset.k4.yml",
+      "sourceSha256": "2af90f7da3c9e3567ab858b2a892c133bcfa14d234642373b982babcf8b977f4",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：いつ初期化するか",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "state-design-clones-4.0.sb3",
+      "bytes": 1844869,
+      "sha256": "dd224193e88ea1b316708fec0441e8def4072417936322b6ebfd9435710768c8",
+      "source": "story/lessons/state-design-clones.k4.yml",
+      "sourceSha256": "dd40bb05f5893b7835ce8ff565e6e125f2687b5d50d5014543b296425ce232f4",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：クローンの個体差を見る",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "state-design-4.0.sb3",
+      "bytes": 1882565,
+      "sha256": "b96631871dba05a0da1d70f3ad089968c3995d04f6342a1248076786cc3cfce8",
+      "source": "story/state-design.k4.yml",
+      "sourceSha256": "58d357018e578ece32d765da3605469e694a80fc14eb8ebe56a61177e0b0efc2",
+      "sections": 24,
+      "speeches": 109,
+      "targets": [
+        "Stage",
+        "講座：値は何を表す？",
+        "講座：どの対象が持つか",
+        "講座：リストに順番を残す",
+        "講座：書き換える担当を決める",
+        "講座：いつ初期化するか",
+        "講座：クローンの個体差を見る",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 1
+    }
+  ]
+}

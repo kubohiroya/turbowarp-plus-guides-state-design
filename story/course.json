@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "state-design",
+  "title": "プラとモコの変数・リストと状態の設計講座",
+  "summary": "値の持ち主・書き手・初期化・クローンへの引き継ぎを、実際の変数とリストで確かめます。",
+  "legacyName": "state-design",
+  "extraSources": [],
+  "lessons": [
+    {
+      "id": "state-design-model",
+      "unit": "model",
+      "file": "model.json",
+      "source": "lessons/state-design-model.k4.yml",
+      "presentation": "lessons/state-design-model.presentation.json"
+    },
+    {
+      "id": "state-design-scope",
+      "unit": "scope",
+      "file": "scope.json",
+      "source": "lessons/state-design-scope.k4.yml",
+      "presentation": "lessons/state-design-scope.presentation.json"
+    },
+    {
+      "id": "state-design-lists",
+      "unit": "lists",
+      "file": "lists.json",
+      "source": "lessons/state-design-lists.k4.yml",
+      "presentation": "lessons/state-design-lists.presentation.json"
+    },
+    {
+      "id": "state-design-owners",
+      "unit": "owners",
+      "file": "owners.json",
+      "source": "lessons/state-design-owners.k4.yml",
+      "presentation": "lessons/state-design-owners.presentation.json"
+    },
+    {
+      "id": "state-design-reset",
+      "unit": "reset",
+      "file": "reset.json",
+      "source": "lessons/state-design-reset.k4.yml",
+      "presentation": "lessons/state-design-reset.presentation.json"
+    },
+    {
+      "id": "state-design-clones",
+      "unit": "clones",
+      "file": "clones.json",
+      "source": "lessons/state-design-clones.k4.yml",
+      "presentation": "lessons/state-design-clones.presentation.json"
+    }
+  ]
+}

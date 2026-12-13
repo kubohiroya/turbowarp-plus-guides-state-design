@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-13",
+  "course": "state-design",
+  "baseCommit": "11ccc792ea8cc787d7fa8ded3b951e75db9b86cf",
+  "branch": "codex/guide/all-tutorial-dsl",
+  "issue": "kubohiroya/turbowarp-plus-guides-intro#5",
+  "lessons": 6,
+  "sections": 24,
+  "speeches": 109,
+  "references": 36,
+  "wordingChanges": 12,
+  "contentParity": "All original speech IDs, actors, order, stamps, links and placement retained; only documented wording adapted to native playback.",
+  "practiceSprites": "Original practice target JSON and every asset matched the pre-migration git contents.",
+  "staticChecks": {
+    "talk": "passed",
+    "dslTests": 6,
+    "gitDiffCheck": "passed"
+  },
+  "headless": {
+    "editorCommit": "88477f07cbf7d0799e987595a18998cbaf904126",
+    "guiCommit": "ee8b44bfc8a40aa9afd62e459c6801216d7d01eb",
+    "artifacts": [
+      {
+        "course": "state-design",
+        "artifact": "state-design-model-4.0.sb3",
+        "source": "story/lessons/state-design-model.k4.yml",
+        "sha256": "fd32b389d0ea292f237737fdcfdf778d3ee8183b7e935fa4c4f1f78cad866da4",
+        "fullFlow": true,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "state-design",
+        "artifact": "state-design-lists-4.0.sb3",
+        "source": "story/lessons/state-design-lists.k4.yml",
+        "sha256": "eabbc01ceaa56fc1547e221c89933d58bf5bc9d3e0881be6998fb54c6fd02f23",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "state-design",
+        "artifact": "state-design-reset-4.0.sb3",
+        "source": "story/lessons/state-design-reset.k4.yml",
+        "sha256": "1743ae6ad9f04d404720c9c8b6b9ee6e00f23c09c4d8d568fce4da56f2502175",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "state-design",
+        "artifact": "state-design-4.0.sb3",
+        "source": "story/state-design.k4.yml",
+        "sha256": "b96631871dba05a0da1d70f3ad089968c3995d04f6342a1248076786cc3cfce8",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "state-design",
+        "artifact": "state-design-scope-4.0.sb3",
+        "source": "story/lessons/state-design-scope.k4.yml",
+        "sha256": "eba904ff9bca9a6f395d2cad5e906a22979c89ed7989d91deb28d53c2b0cd63a",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "state-design",
+        "artifact": "state-design-owners-4.0.sb3",
+        "source": "story/lessons/state-design-owners.k4.yml",
+        "sha256": "eccc5349da12b182ff8ad51c70a4c33ab2ab0ad442be29506792d8beac9e73ed",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "state-design",
+        "artifact": "state-design-clones-4.0.sb3",
+        "source": "story/lessons/state-design-clones.k4.yml",
+        "sha256": "dd224193e88ea1b316708fec0441e8def4072417936322b6ebfd9435710768c8",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      }
+    ],
+    "errors": [],
+    "scope": "Every unit and combined course: editable source, direct start, default triangle, stable pair. Full dialogue playback for the first unit of each course and keyword search.",
+    "documentEditor": {
+      "version": "0.4.1",
+      "shasum": "3e7a81de8421cdfb6018bd808b71dbe0dbf9602a",
+      "integrity": "sha512-jmBlO5OY6YfiqOySCmQk97k8nBN2qgHYGLfyfteSu+eW4tgiCTzCDeI6+73RKW3ZDTggWL2RP6AwxsvijfTngw==",
+      "runtimeFilesMatchLocalPreview": true,
+      "provenance": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/@kubohiroya%2fturbowarp-document-editor@0.4.1",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      }
+    },
+    "previewSnapshot": "1797150744198-c0657051"
+  },
+  "runtime": {
+    "version": "4.0.91",
+    "baseSha256": "0e0237feaecf7c189caf09612adac63b962ba47a7e936807804de203d3374f8b",
+    "runtimeSha256": "58b3edd66c207cfa7d17bd2c295d8b4daedad485bacedcedba41cb9723b73e0a",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "publication": "Built from the published App package and official SB3; every archive matches the headless-tested bytes. PR and Pages publication are tracked in GitHub.",
+  "publishedArtifactParity": {
+    "appRelease": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.91",
+    "appCommit": "4be764e233247b71897928ad0dd59a82592902b2",
+    "allCourseArchivesMatchBrowserTestedBytes": true,
+    "sha256": {
+      "state-design-model-4.0.sb3": "fd32b389d0ea292f237737fdcfdf778d3ee8183b7e935fa4c4f1f78cad866da4",
+      "state-design-scope-4.0.sb3": "eba904ff9bca9a6f395d2cad5e906a22979c89ed7989d91deb28d53c2b0cd63a",
+      "state-design-lists-4.0.sb3": "eabbc01ceaa56fc1547e221c89933d58bf5bc9d3e0881be6998fb54c6fd02f23",
+      "state-design-owners-4.0.sb3": "eccc5349da12b182ff8ad51c70a4c33ab2ab0ad442be29506792d8beac9e73ed",
+      "state-design-reset-4.0.sb3": "1743ae6ad9f04d404720c9c8b6b9ee6e00f23c09c4d8d568fce4da56f2502175",
+      "state-design-clones-4.0.sb3": "dd224193e88ea1b316708fec0441e8def4072417936322b6ebfd9435710768c8",
+      "state-design-4.0.sb3": "b96631871dba05a0da1d70f3ad089968c3995d04f6342a1248076786cc3cfce8"
+    }
+  }
+}
