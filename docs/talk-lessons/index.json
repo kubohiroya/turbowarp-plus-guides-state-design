@@ -1,49 +1,73 @@
 {
   "version": 1,
   "course": "state-design",
-  "title": "変数・リストと状態の設計",
+  "title": "プラとモコの変数・リストと状態の設計講座",
   "lessons": [
     {
       "id": "state-design-model",
       "unit": "model",
+      "file": "model.json",
+      "source": "lessons/state-design-model.k4.yml",
+      "presentation": "lessons/state-design-model.presentation.json",
       "title": "変数・リストと状態の設計：値は何を表す？",
       "summary": "状態を名前・意味・持ち主・初期値に分け、操作による変化を説明できます。",
-      "file": "model.json"
+      "project": "../work/state-design-model-4.0.sb3",
+      "script": "../work/state-design-model.k4.yml"
     },
     {
       "id": "state-design-scope",
       "unit": "scope",
+      "file": "scope.json",
+      "source": "lessons/state-design-scope.k4.yml",
+      "presentation": "lessons/state-design-scope.presentation.json",
       "title": "変数・リストと状態の設計：どの対象が持つか",
       "summary": "作品全体で共有する値とスプライト専用の値を区別し、参照範囲を確認できます。",
-      "file": "scope.json"
+      "project": "../work/state-design-scope-4.0.sb3",
+      "script": "../work/state-design-scope.k4.yml"
     },
     {
       "id": "state-design-lists",
       "unit": "lists",
+      "file": "lists.json",
+      "source": "lessons/state-design-lists.k4.yml",
+      "presentation": "lessons/state-design-lists.presentation.json",
       "title": "変数・リストと状態の設計：リストに順番を残す",
       "summary": "一つの現在値と複数件の記録を区別し、リストの順番と件数を確認できます。",
-      "file": "lists.json"
+      "project": "../work/state-design-lists-4.0.sb3",
+      "script": "../work/state-design-lists.k4.yml"
     },
     {
       "id": "state-design-owners",
       "unit": "owners",
+      "file": "owners.json",
+      "source": "lessons/state-design-owners.k4.yml",
+      "presentation": "lessons/state-design-owners.presentation.json",
       "title": "変数・リストと状態の設計：書き換える担当を決める",
       "summary": "値を表示する処理と書き換える処理を分け、更新する担当を絞れます。",
-      "file": "owners.json"
+      "project": "../work/state-design-owners-4.0.sb3",
+      "script": "../work/state-design-owners.k4.yml"
     },
     {
       "id": "state-design-reset",
       "unit": "reset",
+      "file": "reset.json",
+      "source": "lessons/state-design-reset.k4.yml",
+      "presentation": "lessons/state-design-reset.presentation.json",
       "title": "変数・リストと状態の設計：いつ初期化するか",
       "summary": "開始・やり直しで初期化する値と残す値を決め、同じ条件から再実行できます。",
-      "file": "reset.json"
+      "project": "../work/state-design-reset-4.0.sb3",
+      "script": "../work/state-design-reset.k4.yml"
     },
     {
       "id": "state-design-clones",
       "unit": "clones",
+      "file": "clones.json",
+      "source": "lessons/state-design-clones.k4.yml",
+      "presentation": "lessons/state-design-clones.presentation.json",
       "title": "変数・リストと状態の設計：クローンの個体差を見る",
       "summary": "クローンが引き継ぐ専用変数と、その後の個体ごとの状態を観察できます。",
-      "file": "clones.json"
+      "project": "../work/state-design-clones-4.0.sb3",
+      "script": "../work/state-design-clones.k4.yml"
     }
   ]
 }

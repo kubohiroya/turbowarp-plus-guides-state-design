@@ -1,0 +1,133 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ▼が点滅したらステージをクリック／Space。実操作の待機は操作そのもので完了します。
+
+kamishibai: "4.0"
+variables:
+  title: 変数・リストと状態の設計：いつ初期化するか
+  summary: 開始・やり直しで初期化する値と残す値を決め、同じ条件から再実行できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: motivationBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Moko.say:
+        stableId: want
+        text: やり直したのに、前の得点や取得記録が残ってしまった。
+        waitFor: advance
+    - Pura.say:
+        stableId: clarify
+        text: 新しい試合で消す状態を、初期化処理にまとめたいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: answer
+        text: うん。得点と今回の記録は消す。設定や過去の記録は別に考えたい。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: featureBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: capability
+        text: 開始・やり直しで初期化する値と残す値を決め、同じ条件から再実行できます。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-0
+        text: 新しいゲームなのに、前の得点でいきなり勝てた！
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-1
+        text: 新しく始めるなら、得点だけでなく取得記録も一緒に初期化しよう。再開と最初からは、同じ意味ではないよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-2
+        text: 練習のRは得点を0、取得記録を空にする。最初から始める動作で、何を残すか・消すかを決めてコードに書く。
+        waitFor: advance
+    - Moko.say:
+        stableId: how
+        text: 「いつ初期化するか」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: practiceBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: practice-0
+        text: Aを二回実行して、得点と取得記録を増やそう。
+        waitFor: advance
+    - Moko.say:
+        stableId: practice-1
+        text: Rのかたまりをクリックするね。得点は0、取得記録は空になる。
+        waitFor: advance
+    - Pura.say:
+        stableId: practice-2
+        text: もう一度Aを実行し、1点・一件から始まることを確認しよう。初期化の後にどの処理を呼ぶかも確認する。
+        waitFor: advance
+    - Moko.say:
+        stableId: practice-3
+        text: 本番の作品で残したい設定や最高得点は、試合ごとの状態と分けて一覧にするね。
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: moreBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: question
+        text: |-
+          この場面で試すなら、どちら？
+          A：得点と取得記録を両方初期化する
+          B：得点だけ消して記録は放置する
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: explanation
+        text: A。画面に出る値が複数なら、開始に必要な初期状態を一式で確かめよう。
+        waitFor: advance
+    - Pura.say:
+        stableId: caution-0
+        text: 緑の旗を押すだけで、全ての変数やリストが自動的に望む初期値へ戻るとは限らない。初期化するコードを読む。
+        waitFor: advance
+    - Moko.say:
+        stableId: caution-1
+        text: 実行中の古い処理が後から書き込まないよう、終了・停止・新しい開始の順番も決める。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          画面に出る値が複数なら、開始に必要な初期状態を一式で確かめよう。
+        waitFor: advance
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  motivationBoard: { kind: backdrop, name: motivation }
+  featureBoard: { kind: backdrop, name: feature }
+  practiceBoard: { kind: backdrop, name: practice }
+  moreBoard: { kind: backdrop, name: more }
+actors: { Pura: PuraExplain, Moko: MokoThink }
+cover: { backdrop: motivationBoard }
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null
