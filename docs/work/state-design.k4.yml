@@ -181,7 +181,7 @@ scenes:
           この場面で試すなら、どちら？
           A：得点と寿命を別の名前で持つ
           B：数字という一つの変数に全部入れる
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -388,7 +388,7 @@ scenes:
           この場面で試すなら、どちら？
           A：得点も寿命も全体に一つ
           B：得点は全体、寿命は各星
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -595,7 +595,7 @@ scenes:
           この場面で試すなら、どちら？
           A：取った順をリストに追加する
           B：一つの変数を毎回上書きする
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -809,7 +809,7 @@ scenes:
           この場面で試すなら、どちら？
           A：表示するたびにも点数を増やす
           B：加点は収集処理、表示は読み取り
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1016,7 +1016,7 @@ scenes:
           この場面で試すなら、どちら？
           A：得点と取得記録を両方初期化する
           B：得点だけ消して記録は放置する
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1223,7 +1223,7 @@ scenes:
           この場面で試すなら、どちら？
           A：全員が一つの寿命を読み続ける
           B：星ごとにローカルの寿命を持たせる
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1292,7 +1292,6 @@ cover:
 controls:
   keymaps:
     tutorial:
-      Space: null
       ArrowLeft: history.previousAction
       ArrowRight: navigation.nextAction
       ArrowUp: history.previousScene
