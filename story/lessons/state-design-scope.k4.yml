@@ -2,6 +2,18 @@
 # ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
 
 kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: 変数・リストと状態の設計：どの対象が持つか
   summary: 作品全体で共有する値とスプライト専用の値を区別し、参照範囲を確認できます。
