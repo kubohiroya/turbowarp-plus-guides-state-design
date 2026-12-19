@@ -1,0 +1,438 @@
+{
+  "inputs": "18742e602ff7a9c098fc3ba2dab8b305ff5ea61ebf396f425978d153d1077381",
+  "renderer": "9194208b0a08ac000fc4f628148e183c083d3be79df6ba71df5d811628a675bc",
+  "files": {
+    "assets/diagram-state-design-model-0.gif": {
+      "input": "713f615813059d0d2b11ce6fd3e7a29e632e42602578bc875690a5bbb4b579fd",
+      "sha256": "19303bd7f0e30a311d89bcebdf9bd6c24c075da7019bdd41236e3d01881f1f44",
+      "frames": [
+        [
+          800,
+          18958
+        ],
+        [
+          56838,
+          74879
+        ],
+        [
+          112275,
+          130358
+        ]
+      ]
+    },
+    "assets/diagram-state-design-model-1.gif": {
+      "input": "424a1966e416d9111491b99ddf4d07937c36277a02b42c44b8eaf8ed55c1c736",
+      "sha256": "1fe9ff375bc18a60dcb064d64a1e9e53f2c873e9383bff1f6ec6d62310351ae7",
+      "frames": [
+        [
+          800,
+          14163
+        ],
+        [
+          28987,
+          43849
+        ],
+        [
+          61589,
+          79491
+        ]
+      ]
+    },
+    "assets/diagram-state-design-model-2.gif": {
+      "input": "0e524a0b23e233ed69632d55ec3c988c827ad0a1a419783ead964b41415cd2fd",
+      "sha256": "2df7dd45240536ce4df7882aab0725e71b8c286a7fa0ddd0a69c41dc3979e018",
+      "frames": [
+        [
+          800,
+          18827
+        ],
+        [
+          47528,
+          64460
+        ],
+        [
+          93519,
+          110951
+        ]
+      ]
+    },
+    "assets/diagram-state-design-model-3.gif": {
+      "input": "edb34cb12e49d58210b9947ef87cc9bd60d78dcb103f6caef509e422a9f6cc47",
+      "sha256": "ad8a955153a3e024314f661aab10cf653d6d0f111be40efe880ee7116222f721",
+      "frames": [
+        [
+          800,
+          18577
+        ],
+        [
+          48894,
+          68070
+        ],
+        [
+          101389,
+          120374
+        ]
+      ]
+    },
+    "assets/diagram-state-design-scope-0.gif": {
+      "input": "ac8b838ec60664392da37de76418fdd1401cec3b13c8a31771f220efe0a990ea",
+      "sha256": "30eef568acaeefbafbac6d2397375786d3a3ca9cb2941c151e63115a242aef7e",
+      "frames": [
+        [
+          800,
+          18871
+        ],
+        [
+          61883,
+          81045
+        ],
+        [
+          120654,
+          139433
+        ]
+      ]
+    },
+    "assets/diagram-state-design-scope-1.gif": {
+      "input": "886a4f0feb3baf7a8d71639485ebaa22b5571f4273ca7e9f212a57070a6118d6",
+      "sha256": "ff73faeefa359efdb72d57f4d80eb7bff3de4dd7c0a529ac74d682b18cd970c1",
+      "frames": [
+        [
+          800,
+          12664
+        ],
+        [
+          27876,
+          40497
+        ],
+        [
+          59287,
+          75247
+        ]
+      ]
+    },
+    "assets/diagram-state-design-scope-2.gif": {
+      "input": "9a3f63c4eaa4b54f6093819afdc2be19282c146a0f9f644ba9beed5534d69a73",
+      "sha256": "b84c8c66a3a5ba4079bf06927b729cf9438527600b36af4794cc619fb484743f",
+      "frames": [
+        [
+          800,
+          17989
+        ],
+        [
+          47963,
+          64990
+        ],
+        [
+          95184,
+          112131
+        ]
+      ]
+    },
+    "assets/diagram-state-design-scope-3.gif": {
+      "input": "f0920d28e8d30127a19f2fe73416ee2cde1829c444b5e70fac35951fcb5112e6",
+      "sha256": "527017584d9fd66af44994f3f94e42d720af3a5c7c6e6dc3976be51686ec5b19",
+      "frames": [
+        [
+          800,
+          19384
+        ],
+        [
+          52966,
+          71933
+        ],
+        [
+          107845,
+          128022
+        ]
+      ]
+    },
+    "assets/diagram-state-design-lists-0.gif": {
+      "input": "5818b07aa94b58734c86b4010f1d08474e5f2c3cbe254652d0dda1af2a632fd5",
+      "sha256": "2bc9dcda1e134df17a8c16e56f4ff8d2361721df40bce6a0bd0bab698e68a0e2",
+      "frames": [
+        [
+          800,
+          17596
+        ],
+        [
+          56211,
+          74162
+        ],
+        [
+          112445,
+          130371
+        ]
+      ]
+    },
+    "assets/diagram-state-design-lists-1.gif": {
+      "input": "3c32c42b5228f8765f75536ead152ca292e956d356a8feb828b4d855c3fc7e70",
+      "sha256": "1402e48b01c951fd751d4f45ccf6d1499d6966f6d14d08b87bae7248193df355",
+      "frames": [
+        [
+          800,
+          13797
+        ],
+        [
+          28958,
+          42697
+        ],
+        [
+          59763,
+          76154
+        ]
+      ]
+    },
+    "assets/diagram-state-design-lists-2.gif": {
+      "input": "32fb72d6991c35375c90d6b3bb82712b17e8b4fe977f0c9e5ce950b134c0072f",
+      "sha256": "a1673a6e073444c3b89ef4a1c1e4ba5a3f35f8dc939d3efd6760a2b9553b6dd5",
+      "frames": [
+        [
+          800,
+          17827
+        ],
+        [
+          46104,
+          61262
+        ],
+        [
+          90050,
+          107037
+        ]
+      ]
+    },
+    "assets/diagram-state-design-lists-3.gif": {
+      "input": "39cad2a12967a1403eb79180c5b0e6b16745dcd774a354e991c33a5b56a91cc4",
+      "sha256": "f3184941df94abd59d07903e4465c4b740b2b50d087c4e33575cccf57256b65e",
+      "frames": [
+        [
+          800,
+          17811
+        ],
+        [
+          48606,
+          67108
+        ],
+        [
+          100410,
+          118845
+        ]
+      ]
+    },
+    "assets/diagram-state-design-owners-0.gif": {
+      "input": "da213901d858bad35c28a2f3cf503bd9ccb225098d963d0a52b8bc3ce4364566",
+      "sha256": "798c221b4645937279b1492fc537c6af91e0dbc04ce4eab3cef3f1eda83978fc",
+      "frames": [
+        [
+          800,
+          19750
+        ],
+        [
+          62073,
+          81488
+        ],
+        [
+          120065,
+          139503
+        ]
+      ]
+    },
+    "assets/diagram-state-design-owners-1.gif": {
+      "input": "a541ece506006b1cccb44dafd1b7e2ed3e77f64fd35623b71cc6551e77030346",
+      "sha256": "103e1aa71abccef9fb1969511358b0989818c5c4d3d40eaf2e2bc61248faca83",
+      "frames": [
+        [
+          800,
+          16096
+        ],
+        [
+          31787,
+          47039
+        ],
+        [
+          64886,
+          83435
+        ]
+      ]
+    },
+    "assets/diagram-state-design-owners-2.gif": {
+      "input": "b23b7ada8a93d5da9081581e12d091ad893fc753a13857ffb9e204798fc47e7e",
+      "sha256": "312124c159aa02b336d244a1d280aa66be3e901febfdd617924a1ff9550295f6",
+      "frames": [
+        [
+          800,
+          19444
+        ],
+        [
+          48314,
+          64953
+        ],
+        [
+          94574,
+          112986
+        ]
+      ]
+    },
+    "assets/diagram-state-design-owners-3.gif": {
+      "input": "a7f03d982cf0d3ca9a18b74297a36839180ddb3473daf835854d799650c9ac4e",
+      "sha256": "fbd8db29e6a81e39884e03169285e41b7e76ec63d556dc961dfc9d3809bac6b5",
+      "frames": [
+        [
+          800,
+          19615
+        ],
+        [
+          52928,
+          72896
+        ],
+        [
+          107159,
+          127498
+        ]
+      ]
+    },
+    "assets/diagram-state-design-reset-0.gif": {
+      "input": "4bc0d9ab6db84974fddf19f0aed8fbaa1cbea366c39dd6001f40657e43e3a823",
+      "sha256": "e9fcadc8c9595b5c6630d8655c36a8c90b32483c515894e89db073967a9fd09c",
+      "frames": [
+        [
+          800,
+          19811
+        ],
+        [
+          58191,
+          76362
+        ],
+        [
+          115664,
+          134162
+        ]
+      ]
+    },
+    "assets/diagram-state-design-reset-1.gif": {
+      "input": "3501a1e0b5ba63ad5b3efaef1be27ebb11fe7c997ea59b525f0745fb25672eb5",
+      "sha256": "f5385896edc6b35904568c35a9b4f1188e8f703302b912fc3bc5d871a1c43aea",
+      "frames": [
+        [
+          800,
+          15593
+        ],
+        [
+          32684,
+          50889
+        ],
+        [
+          69118,
+          88012
+        ]
+      ]
+    },
+    "assets/diagram-state-design-reset-2.gif": {
+      "input": "b53686a5108465bf2a52d7933c675c902af24a74fc7057ec880b116c5e8440bb",
+      "sha256": "c45945ef61f911b79cc2ce5e022ab14965cbaab6baa40bd2872366a6bd42866a",
+      "frames": [
+        [
+          800,
+          16120
+        ],
+        [
+          45449,
+          62761
+        ],
+        [
+          92951,
+          110569
+        ]
+      ]
+    },
+    "assets/diagram-state-design-reset-3.gif": {
+      "input": "af0b993df1e3125b12e4c8f8e0830f03610a5a861c6c5bcddc704bfe302d8b82",
+      "sha256": "9c16a50c53be1902b1bd091696545df9185ba8f67d76137d146376822c496533",
+      "frames": [
+        [
+          800,
+          18249
+        ],
+        [
+          48487,
+          66974
+        ],
+        [
+          101687,
+          121152
+        ]
+      ]
+    },
+    "assets/diagram-state-design-clones-0.gif": {
+      "input": "0d82ccc6a78cf6039e13e6d2722d3db143e7bd842f4dc0131e9c7b33b7663d4a",
+      "sha256": "45463658b8352091954e89f12ed57ea62b2aae78a1bcf2e950a67bb78613586c",
+      "frames": [
+        [
+          800,
+          19074
+        ],
+        [
+          59628,
+          77536
+        ],
+        [
+          115790,
+          134534
+        ]
+      ]
+    },
+    "assets/diagram-state-design-clones-1.gif": {
+      "input": "2ee539ec869e408db774e5947bf07c3fd4a9e542f3ee6bce39b100d7ee8dde49",
+      "sha256": "ce8552ad09f49de9e38d96bb306d9cc3d80ce515c4355fd0dab6dad2d11f5d62",
+      "frames": [
+        [
+          800,
+          13825
+        ],
+        [
+          28323,
+          41913
+        ],
+        [
+          58956,
+          74485
+        ]
+      ]
+    },
+    "assets/diagram-state-design-clones-2.gif": {
+      "input": "4887e5489aca81d36a9db315e71edb1ed57aacbb0ea0bcc093095fed5a039f2e",
+      "sha256": "5d1d0ea463bb633c128fa966eb6bd28962066442a3997ed0cd66fb494e6a5748",
+      "frames": [
+        [
+          800,
+          19103
+        ],
+        [
+          47926,
+          63865
+        ],
+        [
+          91953,
+          107726
+        ]
+      ]
+    },
+    "assets/diagram-state-design-clones-3.gif": {
+      "input": "b1e8ad6c0ce61c804f151ce8dea891a3677d88453efde5ceb9c900537d31a922",
+      "sha256": "36babb3b1be6f50f549c2bc5e473980e0896e3ac1bf6b120408d327a9e302244",
+      "frames": [
+        [
+          800,
+          17854
+        ],
+        [
+          51450,
+          70407
+        ],
+        [
+          103950,
+          122721
+        ]
+      ]
+    }
+  }
+}
