@@ -1,5 +1,21 @@
 # 各単元の story/lessons/*.k4.yml から生成した通し台本。作品内では直接編集できます。
 kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura:
+      name: プラ
+      side: left
+    Moko:
+      name: モコ
+      side: right
 variables:
   title: プラとモコの変数・リストと状態の設計講座
   summary: 値の持ち主・書き手・初期化・クローンへの引き継ぎを、実際の変数とリストで確かめます。
