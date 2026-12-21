@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 一つの星の寿命を変えたら、別の星の寿命まで変わりそうで心配。
+        text: "一つの星の寿命を変えたら、別の星の寿命まで変わりそうで心配。双子の片方が髪を切ったら、もう片方も短くなったら大変だよね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

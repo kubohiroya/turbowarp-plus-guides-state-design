@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: やり直したのに、前の得点や取得記録が残ってしまった。
+        text: "やり直したのに、前の得点や取得記録が残ってしまった。新学期なのに、去年の落書きが残ってたみたい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

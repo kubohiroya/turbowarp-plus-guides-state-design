@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: いくつものスクリプトが得点を変えていて、原因を追いにくい。
+        text: "いくつものスクリプトが得点を変えていて、原因を追いにくい。みんなが勝手に点数をつける、ふしぎな学級会みたい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

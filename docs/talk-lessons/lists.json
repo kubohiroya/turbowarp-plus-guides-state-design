@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "今の得点だけでなく、何回取得したかの順番も残したい。",
+          "text": "今の得点だけでなく、何回取得したかの順番も残したい。日記みたいに、毎回つけておきたいんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
