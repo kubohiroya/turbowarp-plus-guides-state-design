@@ -162,6 +162,7 @@
           "id": "prepare",
           "actor": "pura",
           "text": "講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。",
+          "point": "code.workspace",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -191,6 +192,9 @@
           "id": "practice-0",
           "actor": "pura",
           "text": "Rを実行して、得点と取得記録を初期化しよう。",
+          "point": {
+            "block": "reset"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -206,6 +210,9 @@
           "id": "practice-1",
           "actor": "moko",
           "text": "Aのかたまりを二回クリックするね。得点2、リストは「取得:1」「取得:2」の順になる。",
+          "point": {
+            "block": "score"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -221,6 +228,9 @@
           "id": "practice-2",
           "actor": "pura",
           "text": "Aの中の「得点を1ずつ変える」と「取得記録に追加する」を読み、現在値と履歴の役割を比べよう。",
+          "point": {
+            "block": "change"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

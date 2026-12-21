@@ -126,6 +126,7 @@
           "id": "feature-2",
           "actor": "pura",
           "text": "作品全体からのキーワード検索では、得点を読むブロックと更新するブロックを区別できる。変わる値を見つけて、責任を持つスクリプトを選ぶ。",
+          "point": "project.search",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -177,6 +178,7 @@
           "id": "prepare",
           "actor": "pura",
           "text": "講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。",
+          "point": "code.workspace",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -206,6 +208,7 @@
           "id": "practice-0",
           "actor": "pura",
           "text": "作品全体からのキーワード検索で「得点」を探し、講座用スプライトの使用箇所を開こう。",
+          "point": "project.search",
           "placement": {
             "pura": {
               "target": "project.search",
@@ -221,6 +224,9 @@
           "id": "practice-1",
           "actor": "moko",
           "text": "Aが加点し、Rが初期化していることを確認するね。取得記録へ文字を作る部分は、得点を読んでいる。",
+          "point": {
+            "block": "score"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -236,6 +242,9 @@
           "id": "practice-2",
           "actor": "pura",
           "text": "Rの後にAを三回実行し、得点3と記録三件を確認しよう。値の変更を、実行した担当に対応させる。",
+          "point": {
+            "block": "reset"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

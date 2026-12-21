@@ -162,6 +162,7 @@
           "id": "prepare",
           "actor": "pura",
           "text": "講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。",
+          "point": "code.workspace",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -191,6 +192,7 @@
           "id": "practice-0",
           "actor": "pura",
           "text": "講座用スプライトを選び、変数の所属を確認しよう。練習では安全に単独で動くよう、得点も寿命も専用の変数だよ。",
+          "point": "sprite.list",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -206,6 +208,7 @@
           "id": "practice-1",
           "actor": "moko",
           "text": "ステージも選んで、全体の変数一覧と見比べるね。項目がない作品では、ステージの一覧は空になる。",
+          "point": "sprite.list",
           "placement": {
             "pura": {
               "target": "sprite.list",

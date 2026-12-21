@@ -98,16 +98,19 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
+        point: {block: key}
         text: Gのかたまりを読み、親の寿命を2にして一つ目、4にして二つ目のクローンを作る順番を確認しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
+        point: {block: key}
         text: 実行画面を開いてからGをコード画面でクリックするね。左と右に星が一つずつ現れる。
         waitFor: advance
     - Pura.say:
@@ -118,6 +121,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-3
+        point: {block: cloned}
         text: クローンの開始処理が、自分の「寿命」を待って削除する流れを確認するね。親の変数だけを見て、全クローンの値が同じだと判断しない。
         waitFor: advance
     - goto: more

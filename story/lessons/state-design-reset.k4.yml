@@ -98,21 +98,25 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
+        point: {block: score}
         text: Aを二回実行して、得点と取得記録を増やそう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
+        point: {block: reset}
         text: Rのかたまりをクリックするね。得点は0、取得記録は空になる。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-2
+        point: {block: score}
         text: もう一度Aを実行し、1点・一件から始まることを確認しよう。初期化の後にどの処理を呼ぶかも確認する。
         waitFor: advance
     - Moko.say:

@@ -82,6 +82,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-2
+        point: project.search
         text: 作品全体からのキーワード検索では、得点を読むブロックと更新するブロックを区別できる。変わる値を見つけて、責任を持つスクリプトを選ぶ。
         waitFor: advance
     - Moko.say:
@@ -105,21 +106,25 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
+        point: project.search
         text: 作品全体からのキーワード検索で「得点」を探し、講座用スプライトの使用箇所を開こう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
+        point: {block: score}
         text: Aが加点し、Rが初期化していることを確認するね。取得記録へ文字を作る部分は、得点を読んでいる。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-2
+        point: {block: reset}
         text: Rの後にAを三回実行し、得点3と記録三件を確認しよう。値の変更を、実行した担当に対応させる。
         waitFor: advance
     - Moko.say:

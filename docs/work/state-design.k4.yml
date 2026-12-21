@@ -153,6 +153,7 @@ scenes:
         styles:
           - pura
         stableId: state-design-model__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
         waitFor: advance
     - Pura.say:
@@ -165,12 +166,16 @@ scenes:
         styles:
           - moko
         stableId: state-design-model__practice-1
+        point:
+          block: reset
         text: Rのかたまりをクリックし、得点0・取得記録0件になるか見るね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: state-design-model__practice-2
+        point:
+          block: score
         text: Aを一回実行すると、得点は1、取得記録は「取得:1」の一件になる。寿命が勝手に変わっていないことも確認しよう。
         waitFor: advance
     - Moko.say:
@@ -373,18 +378,21 @@ scenes:
         styles:
           - pura
         stableId: state-design-scope__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: state-design-scope__practice-0
+        point: sprite.list
         text: 講座用スプライトを選び、変数の所属を確認しよう。練習では安全に単独で動くよう、得点も寿命も専用の変数だよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: state-design-scope__practice-1
+        point: sprite.list
         text: ステージも選んで、全体の変数一覧と見比べるね。項目がない作品では、ステージの一覧は空になる。
         waitFor: advance
     - Pura.say:
@@ -589,24 +597,31 @@ scenes:
         styles:
           - pura
         stableId: state-design-lists__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: state-design-lists__practice-0
+        point:
+          block: reset
         text: Rを実行して、得点と取得記録を初期化しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: state-design-lists__practice-1
+        point:
+          block: score
         text: Aのかたまりを二回クリックするね。得点2、リストは「取得:1」「取得:2」の順になる。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: state-design-lists__practice-2
+        point:
+          block: change
         text: Aの中の「得点を1ずつ変える」と「取得記録に追加する」を読み、現在値と履歴の役割を比べよう。
         waitFor: advance
     - Moko.say:
@@ -774,6 +789,7 @@ scenes:
         styles:
           - pura
         stableId: state-design-owners__feature-2
+        point: project.search
         text: 作品全体からのキーワード検索では、得点を読むブロックと更新するブロックを区別できる。変わる値を見つけて、責任を持つスクリプトを選ぶ。
         waitFor: advance
     - Moko.say:
@@ -815,24 +831,30 @@ scenes:
         styles:
           - pura
         stableId: state-design-owners__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: state-design-owners__practice-0
+        point: project.search
         text: 作品全体からのキーワード検索で「得点」を探し、講座用スプライトの使用箇所を開こう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: state-design-owners__practice-1
+        point:
+          block: score
         text: Aが加点し、Rが初期化していることを確認するね。取得記録へ文字を作る部分は、得点を読んでいる。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: state-design-owners__practice-2
+        point:
+          block: reset
         text: Rの後にAを三回実行し、得点3と記録三件を確認しよう。値の変更を、実行した担当に対応させる。
         waitFor: advance
     - Moko.say:
@@ -1032,24 +1054,31 @@ scenes:
         styles:
           - pura
         stableId: state-design-reset__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: state-design-reset__practice-0
+        point:
+          block: score
         text: Aを二回実行して、得点と取得記録を増やそう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: state-design-reset__practice-1
+        point:
+          block: reset
         text: Rのかたまりをクリックするね。得点は0、取得記録は空になる。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: state-design-reset__practice-2
+        point:
+          block: score
         text: もう一度Aを実行し、1点・一件から始まることを確認しよう。初期化の後にどの処理を呼ぶかも確認する。
         waitFor: advance
     - Moko.say:
@@ -1248,18 +1277,23 @@ scenes:
         styles:
           - pura
         stableId: state-design-clones__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: state-design-clones__practice-0
+        point:
+          block: key
         text: Gのかたまりを読み、親の寿命を2にして一つ目、4にして二つ目のクローンを作る順番を確認しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: state-design-clones__practice-1
+        point:
+          block: key
         text: 実行画面を開いてからGをコード画面でクリックするね。左と右に星が一つずつ現れる。
         waitFor: advance
     - Pura.say:
@@ -1272,6 +1306,8 @@ scenes:
         styles:
           - moko
         stableId: state-design-clones__practice-3
+        point:
+          block: cloned
         text: クローンの開始処理が、自分の「寿命」を待って削除する流れを確認するね。親の変数だけを見て、全クローンの値が同じだと判断しない。
         waitFor: advance
     - goto: state-design-clones__more
