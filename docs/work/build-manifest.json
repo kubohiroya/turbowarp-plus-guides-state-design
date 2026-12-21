@@ -27,23 +27,23 @@
   "sources": {
     "scripts/build.ts": "92ae4af63b1ffe125769102d963d3d8cec7906764039a995106958503ae815af",
     "scripts/kamishibai-loader.ts": "779d7308f028f49beef6f6dde9198f88c717cabd03559b99f68e58c868f502d4",
-    "scripts/build-dsl-lessons.ts": "4ca1ed437230cd0a44111a605480c2a767ed78dcd0d16fd1983446dd2696c54b",
-    "scripts/lesson-dsl.ts": "5abdd8af274e18ecf9ab948382ac4e100c5a7446148b0eb740277a1c57d2dbcf",
+    "scripts/build-dsl-lessons.ts": "c73f2d3f12b3a38fe6c20f1950ce2ff6aa3a237b9c4dbf401041c4809170c9f8",
+    "scripts/lesson-dsl.ts": "150e5215ceac9769265a4ea183071104838e5bf3d4dd65143fb45700858a83ae",
     "story/course.json": "e5ecaed06472f2d2ccba7b18f6dfb7536f7f47cdc414c3028c2251a9fd621d40",
-    "story/lessons/state-design-model.k4.yml": "30be8fc48f81073190ac80163c526929ef5f3c2fbebbd6ae9708137f5665116f",
-    "story/lessons/state-design-scope.k4.yml": "77a9f2d8680fab454b085a62f1d7a3ece0e8ceb7604ca857107d52cf420582e6",
-    "story/lessons/state-design-lists.k4.yml": "052bd40149c60a945867e1e49f8cdfdc2a33bcece2088dbe514e3e294b58552c",
-    "story/lessons/state-design-owners.k4.yml": "f3bf65974adc41aed6e1a04069b5b810bddecefeace00754f7e8b57eac147bcb",
-    "story/lessons/state-design-reset.k4.yml": "46d07d85dc3942829c0c9b98665093d4053a64c512c888fe1f9c385f807f7480",
-    "story/lessons/state-design-clones.k4.yml": "af7657455222130de6c5222cbaa67a9b42ecafb3cad7992376f4feabaad4e153",
-    "story/state-design.k4.yml": "484a0b8bcc5c2bf873a8b75c67d5becac14f69a9c3cc467cf59ca65462cee3e3"
+    "story/lessons/state-design-model.k4.yml": "5809d6239bc9339ff0abc0c7b6c74ab3d9d0b37808efeaae1571304848c9d8b3",
+    "story/lessons/state-design-scope.k4.yml": "59a817f284fb07840a43fb1e2c7d1bd30f4e74586686c19c686cd2a06e401b07",
+    "story/lessons/state-design-lists.k4.yml": "f1f1bb63d8e2fc665061967da4dc43c0696dba31b92aa3cfff2597bdf3a9f261",
+    "story/lessons/state-design-owners.k4.yml": "954a318dbbaca748ccdcaecdea2169b4068a1c51c03af2c7380f78bf0e6776b4",
+    "story/lessons/state-design-reset.k4.yml": "4598ffeba82cdba4d0be628178587d8175d17568eb72045ed00d364f1143f001",
+    "story/lessons/state-design-clones.k4.yml": "71c6a83b2ab08a54cc3ed787ce7284f84bde249e056324189c624cd0e865d247",
+    "story/state-design.k4.yml": "452af246c046b2eef19fbc629a52cd1134eecf9efa10b683d2c82b02d6252f07"
   },
   "artifact": {
     "filename": "state-design-4.0.sb3",
-    "bytes": 123778,
-    "sha256": "77af00b3df3717115f5ccfa5820f7b14cd64e7b623d63867151eb7594641423e",
+    "bytes": 124762,
+    "sha256": "49ff51c04719d8400a73a1e6265aaa878cafe8fe3b74ce0913251fa4f95e6b71",
     "source": "story/state-design.k4.yml",
-    "sourceSha256": "484a0b8bcc5c2bf873a8b75c67d5becac14f69a9c3cc467cf59ca65462cee3e3",
+    "sourceSha256": "452af246c046b2eef19fbc629a52cd1134eecf9efa10b683d2c82b02d6252f07",
     "sections": 24,
     "speeches": 109,
     "targets": [
@@ -63,10 +63,10 @@
   "artifacts": [
     {
       "filename": "state-design-model-4.0.sb3",
-      "bytes": 86521,
-      "sha256": "d96cecb020a45b8002e5eaee9b72b32a4d9d2b791da0e1b7a696f94f3d092f90",
+      "bytes": 86825,
+      "sha256": "ead69d92c1a79b39517ab5d4d0afa24d9f05deb3c6e28c0fc8c5378f989f579a",
       "source": "story/lessons/state-design-model.k4.yml",
-      "sourceSha256": "30be8fc48f81073190ac80163c526929ef5f3c2fbebbd6ae9708137f5665116f",
+      "sourceSha256": "5809d6239bc9339ff0abc0c7b6c74ab3d9d0b37808efeaae1571304848c9d8b3",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -80,10 +80,10 @@
     },
     {
       "filename": "state-design-scope-4.0.sb3",
-      "bytes": 86701,
-      "sha256": "e95a49acbba61164f48c215b9fd8fafa3b37fbd9e76c72e130ba9386aa481482",
+      "bytes": 86894,
+      "sha256": "0437fbcf1fb693dc2d70c216a0a06532ae70e43df74e4fdaacd287a04974d75d",
       "source": "story/lessons/state-design-scope.k4.yml",
-      "sourceSha256": "77a9f2d8680fab454b085a62f1d7a3ece0e8ceb7604ca857107d52cf420582e6",
+      "sourceSha256": "59a817f284fb07840a43fb1e2c7d1bd30f4e74586686c19c686cd2a06e401b07",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -97,10 +97,10 @@
     },
     {
       "filename": "state-design-lists-4.0.sb3",
-      "bytes": 86380,
-      "sha256": "774d8e217f53323da9e6656cc2b033787e5953edaaeaae29e6c8a6a1e6990843",
+      "bytes": 86610,
+      "sha256": "d232b7b85afdc68bb6813ce756b0faac0ac905a3a04d67ffed9c4ef1aa81648f",
       "source": "story/lessons/state-design-lists.k4.yml",
-      "sourceSha256": "052bd40149c60a945867e1e49f8cdfdc2a33bcece2088dbe514e3e294b58552c",
+      "sourceSha256": "f1f1bb63d8e2fc665061967da4dc43c0696dba31b92aa3cfff2597bdf3a9f261",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -114,10 +114,10 @@
     },
     {
       "filename": "state-design-owners-4.0.sb3",
-      "bytes": 87678,
-      "sha256": "234c5d15c4d8aa218146ed93e8f4eacd1e79ad6b21f7ca456b549a328db684dd",
+      "bytes": 87967,
+      "sha256": "e7e3fb49e639b0cb71a3985aa3f395be5fe04eb71aec41dd4163ae8f38167cd3",
       "source": "story/lessons/state-design-owners.k4.yml",
-      "sourceSha256": "f3bf65974adc41aed6e1a04069b5b810bddecefeace00754f7e8b57eac147bcb",
+      "sourceSha256": "954a318dbbaca748ccdcaecdea2169b4068a1c51c03af2c7380f78bf0e6776b4",
       "sections": 4,
       "speeches": 19,
       "targets": [
@@ -131,10 +131,10 @@
     },
     {
       "filename": "state-design-reset-4.0.sb3",
-      "bytes": 86603,
-      "sha256": "524e71ab00ea6505fad2d8177a344877bac8f990c5f5d1583669179d95216a37",
+      "bytes": 86814,
+      "sha256": "1b6708d04b8242527016d322b4c9bcdc42a3f9d53cb5089310afc3bbd2b57d0d",
       "source": "story/lessons/state-design-reset.k4.yml",
-      "sourceSha256": "46d07d85dc3942829c0c9b98665093d4053a64c512c888fe1f9c385f807f7480",
+      "sourceSha256": "4598ffeba82cdba4d0be628178587d8175d17568eb72045ed00d364f1143f001",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -148,10 +148,10 @@
     },
     {
       "filename": "state-design-clones-4.0.sb3",
-      "bytes": 86526,
-      "sha256": "9633277d51b4704e5a556c66b1d3714215573ec4f3ff6040986717fa17ddfb35",
+      "bytes": 86751,
+      "sha256": "39f7a9c0f6e1b1aeead1c465ceb5b648ef4460eb3ee64caebc1321b175d3709a",
       "source": "story/lessons/state-design-clones.k4.yml",
-      "sourceSha256": "af7657455222130de6c5222cbaa67a9b42ecafb3cad7992376f4feabaad4e153",
+      "sourceSha256": "71c6a83b2ab08a54cc3ed787ce7284f84bde249e056324189c624cd0e865d247",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -165,10 +165,10 @@
     },
     {
       "filename": "state-design-4.0.sb3",
-      "bytes": 123778,
-      "sha256": "77af00b3df3717115f5ccfa5820f7b14cd64e7b623d63867151eb7594641423e",
+      "bytes": 124762,
+      "sha256": "49ff51c04719d8400a73a1e6265aaa878cafe8fe3b74ce0913251fa4f95e6b71",
       "source": "story/state-design.k4.yml",
-      "sourceSha256": "484a0b8bcc5c2bf873a8b75c67d5becac14f69a9c3cc467cf59ca65462cee3e3",
+      "sourceSha256": "452af246c046b2eef19fbc629a52cd1134eecf9efa10b683d2c82b02d6252f07",
       "sections": 24,
       "speeches": 109,
       "targets": [
