@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 得点と星の寿命が、どちらも同じ「数」という名前で分からなくなった。
+        text: "得点と星の寿命が、どちらも同じ「数」という名前で分からなくなった。「数」って名前、ぼくの持ち物全部につけられそう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

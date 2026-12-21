@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 全員の得点と、星ごとの寿命をどちらも共有にしてよいか迷っている。
+        text: "全員の得点と、星ごとの寿命をどちらも共有にしてよいか迷っている。クラスの得点表と、ぼくの寝る時間を同じ黒板に書くのは変だよね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

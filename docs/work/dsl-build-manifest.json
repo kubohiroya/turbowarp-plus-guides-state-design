@@ -11,10 +11,10 @@
   "artifacts": [
     {
       "filename": "state-design-model-4.0.sb3",
-      "bytes": 272832,
-      "sha256": "a75b98afb910766c19c16d00ca6301b055f35ec4fd118dfe246723bb35c0fb48",
+      "bytes": 272880,
+      "sha256": "d382dc454e38afcb393f6a747259c2443d5ac24df729ea955791b3f3395f427c",
       "source": "story/lessons/state-design-model.k4.yml",
-      "sourceSha256": "1e926c0251a6e2cb3d12d1824afd214563148d4bdaae8b3db6f8d4e04bad83f3",
+      "sourceSha256": "30be8fc48f81073190ac80163c526929ef5f3c2fbebbd6ae9708137f5665116f",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -28,10 +28,10 @@
     },
     {
       "filename": "state-design-scope-4.0.sb3",
-      "bytes": 272942,
-      "sha256": "4f9195a9e3cec400d41ff437c068a3a174752e18a4486683d1c6dc8a9d220f62",
+      "bytes": 273063,
+      "sha256": "d2f5d3974da92e8d59a5712c2442098ca5835db45774a34cb79bfb3ebb1d5b2d",
       "source": "story/lessons/state-design-scope.k4.yml",
-      "sourceSha256": "428d12ceaa2bd594c1ef0e58bca6c21f1d9b8aad64c724829fe3ac6028bb5ef3",
+      "sourceSha256": "77a9f2d8680fab454b085a62f1d7a3ece0e8ceb7604ca857107d52cf420582e6",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -45,10 +45,10 @@
     },
     {
       "filename": "state-design-lists-4.0.sb3",
-      "bytes": 272658,
-      "sha256": "b5867da975954330af515e738885483105dad892bcd76438fd21c12ecf268d0d",
+      "bytes": 272740,
+      "sha256": "ae7566a37a1087f78ca9c1a8a26070df4035ca69490dd74852c493d3ae197e2d",
       "source": "story/lessons/state-design-lists.k4.yml",
-      "sourceSha256": "cb6fee0ddf1fd56fa58405564c65bd2662d138d3c240000c9a66e12ca809e162",
+      "sourceSha256": "052bd40149c60a945867e1e49f8cdfdc2a33bcece2088dbe514e3e294b58552c",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -62,10 +62,10 @@
     },
     {
       "filename": "state-design-owners-4.0.sb3",
-      "bytes": 273940,
-      "sha256": "79350b81c779de4b8c7abae5cacc89cc714e4a131af9791d692fa9509d280f64",
+      "bytes": 274042,
+      "sha256": "51c9b9d9c6e0dfe4c4cdfc83af0f30fc17b4efddd8236544ea767c7747d8283b",
       "source": "story/lessons/state-design-owners.k4.yml",
-      "sourceSha256": "fb39206de1cc7ae99593255feeac225e17e3e3695c135bcdcc06914935696e2e",
+      "sourceSha256": "f3bf65974adc41aed6e1a04069b5b810bddecefeace00754f7e8b57eac147bcb",
       "sections": 4,
       "speeches": 19,
       "targets": [
@@ -79,10 +79,10 @@
     },
     {
       "filename": "state-design-reset-4.0.sb3",
-      "bytes": 272908,
-      "sha256": "696b0b31b10d1d93fe2878dd51522e152846bf590c0f6284399b92e8a80779d3",
+      "bytes": 272964,
+      "sha256": "a7f3bddbb820fd30958dae0fb9916eee6c92099ffc739927f31e7f24ec19d559",
       "source": "story/lessons/state-design-reset.k4.yml",
-      "sourceSha256": "ec7878868ffd020eaf66ffedd08b418379f8d6762a0c21bd8c28b8e27e900ed8",
+      "sourceSha256": "46d07d85dc3942829c0c9b98665093d4053a64c512c888fe1f9c385f807f7480",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -96,10 +96,10 @@
     },
     {
       "filename": "state-design-clones-4.0.sb3",
-      "bytes": 272797,
-      "sha256": "05aeb44981b4894b6157cc102ad78ade525217e4af71b3823914c6febfd4d240",
+      "bytes": 272883,
+      "sha256": "c15d79e9abd49cfff5e10e3f7cf919e2198d9909b4b2b0b154d146f1d655da51",
       "source": "story/lessons/state-design-clones.k4.yml",
-      "sourceSha256": "a12cf3f35eeb84a264b2c85743f3381cd51e6c83abc6948680dfe6f771e981cc",
+      "sourceSha256": "af7657455222130de6c5222cbaa67a9b42ecafb3cad7992376f4feabaad4e153",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -113,10 +113,10 @@
     },
     {
       "filename": "state-design-4.0.sb3",
-      "bytes": 309677,
-      "sha256": "0b8f319540589372090e0926f950a532c67dd8ff3d4833eb128863ada69d7393",
+      "bytes": 310142,
+      "sha256": "df5d6d3ffccd81c13aed2136c73af2e9941625c2b7023c47aec9d9ffc6d0b948",
       "source": "story/state-design.k4.yml",
-      "sourceSha256": "bea3b72ea6014d71c7b4075fa7a1599cb58fd00cae84f8812624f305c410f0db",
+      "sourceSha256": "484a0b8bcc5c2bf873a8b75c67d5becac14f69a9c3cc467cf59ca65462cee3e3",
       "sections": 24,
       "speeches": 109,
       "targets": [

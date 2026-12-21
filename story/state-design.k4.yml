@@ -46,7 +46,7 @@ scenes:
         styles:
           - moko
         anchor: state-design-model__want
-        text: 得点と星の寿命が、どちらも同じ「数」という名前で分からなくなった。
+        text: 得点と星の寿命が、どちらも同じ「数」という名前で分からなくなった。「数」って名前、ぼくの持ち物全部につけられそう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -266,7 +266,7 @@ scenes:
         styles:
           - moko
         anchor: state-design-scope__want
-        text: 全員の得点と、星ごとの寿命をどちらも共有にしてよいか迷っている。
+        text: 全員の得点と、星ごとの寿命をどちらも共有にしてよいか迷っている。クラスの得点表と、ぼくの寝る時間を同じ黒板に書くのは変だよね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -486,7 +486,7 @@ scenes:
         styles:
           - moko
         anchor: state-design-lists__want
-        text: 今の得点だけでなく、何回取得したかの順番も残したい。
+        text: 今の得点だけでなく、何回取得したかの順番も残したい。日記みたいに、毎回つけておきたいんだ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -702,7 +702,7 @@ scenes:
         styles:
           - moko
         anchor: state-design-owners__want
-        text: いくつものスクリプトが得点を変えていて、原因を追いにくい。
+        text: いくつものスクリプトが得点を変えていて、原因を追いにくい。みんなが勝手に点数をつける、ふしぎな学級会みたい。
         waitFor: advance
     - Pura.say:
         styles:
@@ -929,7 +929,7 @@ scenes:
         styles:
           - moko
         anchor: state-design-reset__want
-        text: やり直したのに、前の得点や取得記録が残ってしまった。
+        text: やり直したのに、前の得点や取得記録が残ってしまった。新学期なのに、去年の落書きが残ってたみたい。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1145,7 +1145,7 @@ scenes:
         styles:
           - moko
         anchor: state-design-clones__want
-        text: 一つの星の寿命を変えたら、別の星の寿命まで変わりそうで心配。
+        text: 一つの星の寿命を変えたら、別の星の寿命まで変わりそうで心配。双子の片方が髪を切ったら、もう片方も短くなったら大変だよね。
         waitFor: advance
     - Pura.say:
         styles:

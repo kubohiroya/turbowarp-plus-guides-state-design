@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 今の得点だけでなく、何回取得したかの順番も残したい。
+        text: "今の得点だけでなく、何回取得したかの順番も残したい。日記みたいに、毎回つけておきたいんだ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
