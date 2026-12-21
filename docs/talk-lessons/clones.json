@@ -6,12 +6,12 @@
   "actors": {
     "pura": {
       "name": "プラ",
-      "icon": "assets/pura-explain.png",
+      "icon": "assets/pura-explain.svg",
       "sprite": "assets/pura.sprite3"
     },
     "moko": {
       "name": "モコ",
-      "icon": "assets/moko-think.png",
+      "icon": "assets/moko-think.svg",
       "sprite": "assets/moko.sprite3"
     }
   },
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "一つの星の寿命を変えたら、別の星の寿命まで変わりそうで心配。",
+          "text": "一つの星の寿命を変えたら、別の星の寿命まで変わりそうで心配。双子の片方が髪を切ったら、もう片方も短くなったら大変だよね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -37,7 +37,7 @@
             }
           },
           "stamp": {
-            "src": "assets/moko-think.png",
+            "src": "assets/moko-think.svg",
             "alt": "やりたいことを考えるモコ"
           }
         },
@@ -338,7 +338,7 @@
             }
           },
           "stamp": {
-            "src": "assets/moko-celebrate.png",
+            "src": "assets/moko-celebrate.svg",
             "alt": "確認するポイントを整理したモコ"
           },
           "links": [
