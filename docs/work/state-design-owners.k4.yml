@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: いくつものスクリプトが得点を変えていて、原因を追いにくい。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 読むだけの処理と、実際に値を変える処理を区別したいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: そう。加点する担当と初期化する担当をはっきりさせたい。
         waitFor: advance
     - goto: feature
@@ -57,17 +57,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text: 値を表示する処理と書き換える処理を分け、更新する担当を絞れます。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-0
+        anchor: feature-0
         text: 表示係も星もプレイヤーも、全員が加点してくれたら親切。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text:
           - "誰が書いたか分からなくなるね。"
           - span: {text: "得点の更新", style: keyword}
@@ -81,17 +81,17 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-2
+        anchor: feature-2
         text: 作品全体からのキーワード検索では、得点を読むブロックと更新するブロックを区別できる。変わる値を見つけて、責任を持つスクリプトを選ぶ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-3
+        anchor: feature-3
         text: 星は取得を知らせ、得点の担当が書き換え、表示係が読む。一つの変更を矢印で追えるね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 「書き換える担当を決める」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: practice
@@ -104,27 +104,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-0
+        anchor: practice-0
         text: 作品全体からのキーワード検索で「得点」を探し、講座用スプライトの使用箇所を開こう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-1
+        anchor: practice-1
         text: Aが加点し、Rが初期化していることを確認するね。取得記録へ文字を作る部分は、得点を読んでいる。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-2
+        anchor: practice-2
         text: Rの後にAを三回実行し、得点3と記録三件を確認しよう。値の変更を、実行した担当に対応させる。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-3
+        anchor: practice-3
         text: 表示係へさらに加点を置くと二重更新になるので、表示と更新を分ける理由を説明するね。
         waitFor: advance
     - broadcastMessageAndWait: 講座の操作を確かめる
@@ -138,7 +138,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: question
+        anchor: question
         text: |-
           この場面で試すなら、どちら？
           A：表示するたびにも点数を増やす
@@ -147,23 +147,23 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: explanation
+        anchor: explanation
         text: B。読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: caution-0
+        anchor: caution-0
         text: 担当を一つにするとは、全ての処理を一つの巨大なスクリプトへまとめることではない。更新の入口を整理する。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: caution-1
+        anchor: caution-1
         text: イベントや関数で更新を依頼する場合も、誰が最終的に値を書き換えるかを追えるようにする。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: takeaway
+        anchor: takeaway
         text: |-
           操作した場所と結果を自分で確かめるね。
           読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
