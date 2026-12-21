@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 変数・リストと状態の設計：どの対象が持つか
   summary: 作品全体で共有する値とスプライト専用の値を区別し、参照範囲を確認できます。
@@ -65,7 +68,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: 得点を共有するのは自然だけど、各星の寿命を一つの変数にすると、別の星の寿命を上書きしてしまう。
+        text:
+          - "得点を共有するのは自然だけど、"
+          - span: {text: "各星の寿命を一つの変数", style: keyword}
+          - "にすると、別の星の寿命を"
+          - span: {text: "上書き", style: keyword}
+          - "してしまう。"
+        figure:
+          asset: figure_state_design_scope
+          alt: "どの対象が持つかの説明図"
+          caption: "どの対象が持つか"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -158,6 +170,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_state_design_scope:
+    kind: image
+    file: figures/scope.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

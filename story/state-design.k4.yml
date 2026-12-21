@@ -99,7 +99,20 @@ scenes:
         styles:
           - pura
         stableId: state-design-model__feature-1
-        text: 値は何を表すかが分かる名前にする。得点はゲーム全体の結果で、寿命は星がいつ消えるかを表す。
+        text:
+          - 値は何を表すかが分かる名前にする。得点は
+          - span:
+              text: ゲーム全体の結果
+              style: keyword
+          - で、寿命は
+          - span:
+              text: 星がいつ消えるか
+              style: keyword
+          - を表す。
+        figure:
+          asset: figure_state_design_model
+          alt: 値は何を表す？の説明図
+          caption: 値は何を表す？
         waitFor: advance
     - Pura.say:
         styles:
@@ -306,7 +319,20 @@ scenes:
         styles:
           - pura
         stableId: state-design-scope__feature-1
-        text: 得点を共有するのは自然だけど、各星の寿命を一つの変数にすると、別の星の寿命を上書きしてしまう。
+        text:
+          - 得点を共有するのは自然だけど、
+          - span:
+              text: 各星の寿命を一つの変数
+              style: keyword
+          - にすると、別の星の寿命を
+          - span:
+              text: 上書き
+              style: keyword
+          - してしまう。
+        figure:
+          asset: figure_state_design_scope
+          alt: どの対象が持つかの説明図
+          caption: どの対象が持つか
         waitFor: advance
     - Pura.say:
         styles:
@@ -513,7 +539,16 @@ scenes:
         styles:
           - pura
         stableId: state-design-lists__feature-1
-        text: 最後だけ欲しいなら変数一つで足りる。取った順を後で見たいなら、リストに項目を一つずつ追加する。
+        text:
+          - 最後だけ欲しいなら変数一つで足りる。取った順を後で見たいなら、
+          - span:
+              text: リストに項目を一つずつ追加
+              style: keyword
+          - する。
+        figure:
+          asset: figure_state_design_lists
+          alt: リストに順番を残すの説明図
+          caption: リストに順番を残す
         waitFor: advance
     - Pura.say:
         styles:
@@ -720,7 +755,20 @@ scenes:
         styles:
           - pura
         stableId: state-design-owners__feature-1
-        text: 誰が書いたか分からなくなるね。得点の更新は収集処理にまとめ、表示係は読むだけにしよう。
+        text:
+          - 誰が書いたか分からなくなるね。
+          - span:
+              text: 得点の更新
+              style: keyword
+          - は収集処理にまとめ、
+          - span:
+              text: 表示係は読むだけ
+              style: keyword
+          - にしよう。
+        figure:
+          asset: figure_state_design_owners
+          alt: 書き換える担当を決めるの説明図
+          caption: 書き換える担当を決める
         waitFor: advance
     - Pura.say:
         styles:
@@ -934,7 +982,16 @@ scenes:
         styles:
           - pura
         stableId: state-design-reset__feature-1
-        text: 新しく始めるなら、得点だけでなく取得記録も一緒に初期化しよう。再開と最初からは、同じ意味ではないよ。
+        text:
+          - 新しく始めるなら、得点だけでなく
+          - span:
+              text: 取得記録も一緒に初期化
+              style: keyword
+          - しよう。再開と最初からは、同じ意味ではないよ。
+        figure:
+          asset: figure_state_design_reset
+          alt: いつ初期化するかの説明図
+          caption: いつ初期化するか
         waitFor: advance
     - Pura.say:
         styles:
@@ -1141,7 +1198,16 @@ scenes:
         styles:
           - pura
         stableId: state-design-clones__feature-1
-        text: 作るときに元スプライトの寿命を決めると、クローンはその時点のスプライト専用変数の値を引き継ぐ。
+        text:
+          - 作るときに元スプライトの寿命を決めると、クローンはその時点の
+          - span:
+              text: スプライト専用変数
+              style: keyword
+          - の値を引き継ぐ。
+        figure:
+          asset: figure_state_design_clones
+          alt: クローンの個体差を見るの説明図
+          caption: クローンの個体差を見る
         waitFor: advance
     - Pura.say:
         styles:
@@ -1299,6 +1365,48 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  figure_state_design_model:
+    kind: image
+    file: lessons/figures/model.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_state_design_scope:
+    kind: image
+    file: lessons/figures/scope.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_state_design_lists:
+    kind: image
+    file: lessons/figures/lists.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_state_design_owners:
+    kind: image
+    file: lessons/figures/owners.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_state_design_reset:
+    kind: image
+    file: lessons/figures/reset.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_state_design_clones:
+    kind: image
+    file: lessons/figures/clones.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
 actors:
   Pura: PuraExplain
   Moko: MokoThink
