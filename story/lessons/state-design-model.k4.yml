@@ -106,6 +106,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-0
+        point: panel.variables
         text: 講座用スプライトの変数パネルで「得点」「寿命」と、リスト「取得記録」を開こう。
         waitFor: advance
     - Moko.say:
