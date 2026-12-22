@@ -106,12 +106,20 @@ scenes:
         anchor: practice-0
         point: {block: score}
         text: Aを二回実行して、得点と取得記録を増やそう。
+        figure:
+          asset: blocks_reset_take
+          alt: "「aキーが押されたとき」の台本。「得点を1ずつ変える」と「取得記録に追加する」が赤い枠で囲まれています。"
+          caption: "Aで増える二つ（赤い枠：得点を1ずつ変える・取得記録に追加する）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
         point: {block: reset}
         text: Rのかたまりをクリックするね。得点は0、取得記録は空になる。
+        figure:
+          asset: blocks_reset_r
+          alt: "「rキーが押されたとき」の台本。「得点を0にする」と「取得記録のすべてを削除する」の二つが赤い枠で囲まれています。"
+          caption: "最初から始めるRの初期化（赤い枠：得点を0にする・取得記録を空にする）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -172,6 +180,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_reset_take:
+    kind: image
+    file: figures/blocks/reset-take.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_reset_r:
+    kind: image
+    file: figures/blocks/reset-r.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_state_design_reset:
     kind: image
     file: figures/reset.svg

@@ -1,0 +1,87 @@
+# 会話に添えるブロック図の定義です。npm run figures:blocks で figures/blocks/*.svg を作ります
+# （Playwright が要ります。入っていなければ先に npm i --no-save playwright）。
+# 図は練習作品のブロックを Plus Editor で描き、そのまま静的な SVG に写したものです。PNG は使いません。
+#
+# anchors: 図を添えるセリフ。project: ブロックを読む作品。target: スプライト名。
+# parts: 上から並べる台本。script は帽子ブロックから下まで、block はそのブロックだけ。
+# highlight: 赤い枠で囲むブロック。opcode（カテゴリなしの名前でもよい）・hat（所属する台本の
+#            帽子ブロック）・label（値の一致）・has（値の一部）・nth（何番目か、0から）で選びます。
+output: figures/blocks
+figures:
+  model:
+    - anchors: [practice-1]
+      file: model-reset.svg
+      project: docs/work/state-design-model-4.0.sb3
+      target: 講座：値は何を表す？
+      parts: [{script: {opcode: whenkeypressed, label: r}}]
+      highlight: [{opcode: setvariableto, label: 得点}, {opcode: deletealloflist}]
+      caption: Rの初期化（赤い枠：得点を0にする・取得記録のすべてを削除する）
+      alt: 「rキーが押されたとき」の台本。「得点を0にする」と「取得記録のすべてを削除する」が赤い枠で囲まれています。
+    - anchors: [practice-2]
+      file: model-take.svg
+      project: docs/work/state-design-model-4.0.sb3
+      target: 講座：値は何を表す？
+      parts: [{script: {opcode: whenkeypressed, label: a}}, {script: {opcode: whenkeypressed, label: g}}]
+      highlight: [{opcode: changevariableby, label: 得点}, {opcode: addtolist, label: 取得記録}]
+      caption: Aで変わる二つ（赤い枠）。下のGだけが寿命を書く
+      alt: 上はAの台本で「得点を1ずつ変える」と「取得記録に追加する」が赤い枠です。下はGの台本で、寿命を2や4にするのはこちらだけです。
+  owners:
+    - anchors: [practice-1]
+      file: owners-roles.svg
+      project: docs/work/state-design-owners-4.0.sb3
+      target: 講座：書き換える担当を決める
+      parts: [{script: {opcode: whenkeypressed, label: r}}, {script: {opcode: whenkeypressed, label: a}}]
+      highlight: [{opcode: setvariableto, label: 得点}, {opcode: changevariableby, label: 得点}, {opcode: variable, label: 得点, hat: {opcode: whenkeypressed, label: a}}]
+      caption: 得点に触れる場所（赤い枠：Rの初期化・Aの加点・記録の文字で読む得点）
+      alt: 上はRの台本で「得点を0にする」が赤い枠。下はAの台本で「得点を1ずつ変える」と、取得記録へ追加する文字の中で得点を読むブロックが赤い枠です。
+  lists:
+    - anchors: [practice-2]
+      file: lists-take.svg
+      project: docs/work/state-design-lists-4.0.sb3
+      target: 講座：リストに順番を残す
+      parts: [{script: {opcode: whenkeypressed, label: a}}]
+      highlight: [{opcode: changevariableby, label: 得点}, {opcode: addtolist, label: 取得記録}]
+      caption: 現在値と履歴（赤い枠：得点を1ずつ変える・取得記録に追加する）
+      alt: 「aキーが押されたとき」の台本。現在値を変える「得点を1ずつ変える」と、履歴を残す「取得記録に追加する」が赤い枠で囲まれています。
+    - anchors: [practice-3]
+      file: lists-clear.svg
+      project: docs/work/state-design-lists-4.0.sb3
+      target: 講座：リストに順番を残す
+      parts: [{script: {opcode: whenkeypressed, label: r}}]
+      highlight: [{opcode: deletealloflist}]
+      caption: リストを空にするのはRの中のこのブロック（赤い枠）
+      alt: 「rキーが押されたとき」の台本。得点を0にした後の「取得記録のすべてを削除する」が赤い枠で囲まれています。
+  clones:
+    - anchors: [practice-0]
+      file: clones-g.svg
+      project: docs/work/state-design-clones-4.0.sb3
+      target: 講座：クローンの個体差を見る
+      parts: [{script: {opcode: whenkeypressed, label: g}}]
+      highlight: [{opcode: setvariableto, label: '2'}, {opcode: create_clone_of, nth: 0}, {opcode: setvariableto, label: '4'}, {opcode: create_clone_of, nth: 1}]
+      caption: 寿命を決めてからクローンを作る順番（赤い枠：寿命2→作る→寿命4→作る）
+      alt: 「gキーが押されたとき」の台本。左へ行って「寿命を2にする」「自分自身のクローンを作る」、右へ行って「寿命を4にする」「自分自身のクローンを作る」。この四つが赤い枠で囲まれています。
+    - anchors: [practice-3]
+      file: clones-start.svg
+      project: docs/work/state-design-clones-4.0.sb3
+      target: 講座：クローンの個体差を見る
+      parts: [{script: {opcode: start_as_clone}}]
+      highlight: [{opcode: wait}, {opcode: delete_this_clone}]
+      caption: クローンの開始処理（赤い枠：自分の寿命だけ待つ・このクローンを削除する）
+      alt: 「クローンされたとき」の台本。表示した後の「寿命秒待つ」と「このクローンを削除する」が赤い枠で囲まれています。
+  reset:
+    - anchors: [practice-0]
+      file: reset-take.svg
+      project: docs/work/state-design-reset-4.0.sb3
+      target: 講座：いつ初期化するか
+      parts: [{script: {opcode: whenkeypressed, label: a}}]
+      highlight: [{opcode: changevariableby, label: 得点}, {opcode: addtolist, label: 取得記録}]
+      caption: Aで増える二つ（赤い枠：得点を1ずつ変える・取得記録に追加する）
+      alt: 「aキーが押されたとき」の台本。「得点を1ずつ変える」と「取得記録に追加する」が赤い枠で囲まれています。
+    - anchors: [practice-1]
+      file: reset-r.svg
+      project: docs/work/state-design-reset-4.0.sb3
+      target: 講座：いつ初期化するか
+      parts: [{script: {opcode: whenkeypressed, label: r}}]
+      highlight: [{opcode: setvariableto, label: 得点}, {opcode: deletealloflist}]
+      caption: 最初から始めるRの初期化（赤い枠：得点を0にする・取得記録を空にする）
+      alt: 「rキーが押されたとき」の台本。「得点を0にする」と「取得記録のすべてを削除する」の二つが赤い枠で囲まれています。

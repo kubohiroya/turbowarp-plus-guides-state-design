@@ -170,6 +170,10 @@ scenes:
         point:
           block: reset
         text: Rのかたまりをクリックし、得点0・取得記録0件になるか見るね。
+        figure:
+          asset: blocks_model_reset
+          alt: 「rキーが押されたとき」の台本。「得点を0にする」と「取得記録のすべてを削除する」が赤い枠で囲まれています。
+          caption: Rの初期化（赤い枠：得点を0にする・取得記録のすべてを削除する）
         waitFor: advance
     - Pura.say:
         styles:
@@ -178,6 +182,10 @@ scenes:
         point:
           block: score
         text: Aを一回実行すると、得点は1、取得記録は「取得:1」の一件になる。寿命が勝手に変わっていないことも確認しよう。
+        figure:
+          asset: blocks_model_take
+          alt: 上はAの台本で「得点を1ずつ変える」と「取得記録に追加する」が赤い枠です。下はGの台本で、寿命を2や4にするのはこちらだけです。
+          caption: Aで変わる二つ（赤い枠）。下のGだけが寿命を書く
         waitFor: advance
     - Moko.say:
         styles:
@@ -624,12 +632,20 @@ scenes:
         point:
           block: change
         text: Aの中の「得点を1ずつ変える」と「取得記録に追加する」を読み、現在値と履歴の役割を比べよう。
+        figure:
+          asset: blocks_lists_take
+          alt: 「aキーが押されたとき」の台本。現在値を変える「得点を1ずつ変える」と、履歴を残す「取得記録に追加する」が赤い枠で囲まれています。
+          caption: 現在値と履歴（赤い枠：得点を1ずつ変える・取得記録に追加する）
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-lists__practice-3
         text: リストの表示を閉じてもデータが消えないことを確認し、Rを実行したときに初めて空になるかを見るね。
+        figure:
+          asset: blocks_lists_clear
+          alt: 「rキーが押されたとき」の台本。得点を0にした後の「取得記録のすべてを削除する」が赤い枠で囲まれています。
+          caption: リストを空にするのはRの中のこのブロック（赤い枠）
         waitFor: advance
     - goto: state-design-lists__more
   state-design-lists__more:
@@ -849,6 +865,10 @@ scenes:
         point:
           block: score
         text: Aが加点し、Rが初期化していることを確認するね。取得記録へ文字を作る部分は、得点を読んでいる。
+        figure:
+          asset: blocks_owners_roles
+          alt: 上はRの台本で「得点を0にする」が赤い枠。下はAの台本で「得点を1ずつ変える」と、取得記録へ追加する文字の中で得点を読むブロックが赤い枠です。
+          caption: 得点に触れる場所（赤い枠：Rの初期化・Aの加点・記録の文字で読む得点）
         waitFor: advance
     - Pura.say:
         styles:
@@ -1065,6 +1085,10 @@ scenes:
         point:
           block: score
         text: Aを二回実行して、得点と取得記録を増やそう。
+        figure:
+          asset: blocks_reset_take
+          alt: 「aキーが押されたとき」の台本。「得点を1ずつ変える」と「取得記録に追加する」が赤い枠で囲まれています。
+          caption: Aで増える二つ（赤い枠：得点を1ずつ変える・取得記録に追加する）
         waitFor: advance
     - Moko.say:
         styles:
@@ -1073,6 +1097,10 @@ scenes:
         point:
           block: reset
         text: Rのかたまりをクリックするね。得点は0、取得記録は空になる。
+        figure:
+          asset: blocks_reset_r
+          alt: 「rキーが押されたとき」の台本。「得点を0にする」と「取得記録のすべてを削除する」の二つが赤い枠で囲まれています。
+          caption: 最初から始めるRの初期化（赤い枠：得点を0にする・取得記録を空にする）
         waitFor: advance
     - Pura.say:
         styles:
@@ -1288,6 +1316,10 @@ scenes:
         point:
           block: key
         text: Gのかたまりを読み、親の寿命を2にして一つ目、4にして二つ目のクローンを作る順番を確認しよう。
+        figure:
+          asset: blocks_clones_g
+          alt: 「gキーが押されたとき」の台本。左へ行って「寿命を2にする」「自分自身のクローンを作る」、右へ行って「寿命を4にする」「自分自身のクローンを作る」。この四つが赤い枠で囲まれています。
+          caption: 寿命を決めてからクローンを作る順番（赤い枠：寿命2→作る→寿命4→作る）
         waitFor: advance
     - Moko.say:
         styles:
@@ -1310,6 +1342,10 @@ scenes:
         point:
           block: cloned
         text: クローンの開始処理が、自分の「寿命」を待って削除する流れを確認するね。親の変数だけを見て、全クローンの値が同じだと判断しない。
+        figure:
+          asset: blocks_clones_start
+          alt: 「クローンされたとき」の台本。表示した後の「寿命秒待つ」と「このクローンを削除する」が赤い枠で囲まれています。
+          caption: クローンの開始処理（赤い枠：自分の寿命だけ待つ・このクローンを削除する）
         waitFor: advance
     - goto: state-design-clones__more
   state-design-clones__more:
@@ -1402,6 +1438,18 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  blocks_model_reset:
+    kind: image
+    file: lessons/figures/blocks/model-reset.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_model_take:
+    kind: image
+    file: lessons/figures/blocks/model-take.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_state_design_model:
     kind: image
     file: lessons/figures/model.svg
@@ -1414,9 +1462,27 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  blocks_lists_take:
+    kind: image
+    file: lessons/figures/blocks/lists-take.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_lists_clear:
+    kind: image
+    file: lessons/figures/blocks/lists-clear.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_state_design_lists:
     kind: image
     file: lessons/figures/lists.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_owners_roles:
+    kind: image
+    file: lessons/figures/blocks/owners-roles.svg
     delivery: embedded
     loading: eager
     retention: story
@@ -1426,9 +1492,33 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  blocks_reset_take:
+    kind: image
+    file: lessons/figures/blocks/reset-take.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_reset_r:
+    kind: image
+    file: lessons/figures/blocks/reset-r.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_state_design_reset:
     kind: image
     file: lessons/figures/reset.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_clones_g:
+    kind: image
+    file: lessons/figures/blocks/clones-g.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_clones_start:
+    kind: image
+    file: lessons/figures/blocks/clones-start.svg
     delivery: embedded
     loading: eager
     retention: story

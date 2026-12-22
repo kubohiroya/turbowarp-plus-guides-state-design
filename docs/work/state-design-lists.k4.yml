@@ -118,11 +118,19 @@ scenes:
         anchor: practice-2
         point: {block: change}
         text: Aの中の「得点を1ずつ変える」と「取得記録に追加する」を読み、現在値と履歴の役割を比べよう。
+        figure:
+          asset: blocks_lists_take
+          alt: "「aキーが押されたとき」の台本。現在値を変える「得点を1ずつ変える」と、履歴を残す「取得記録に追加する」が赤い枠で囲まれています。"
+          caption: "現在値と履歴（赤い枠：得点を1ずつ変える・取得記録に追加する）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-3
         text: リストの表示を閉じてもデータが消えないことを確認し、Rを実行したときに初めて空になるかを見るね。
+        figure:
+          asset: blocks_lists_clear
+          alt: "「rキーが押されたとき」の台本。得点を0にした後の「取得記録のすべてを削除する」が赤い枠で囲まれています。"
+          caption: "リストを空にするのはRの中のこのブロック（赤い枠）"
         waitFor: advance
     - goto: more
   more:
@@ -172,6 +180,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_lists_take:
+    kind: image
+    file: figures/blocks/lists-take.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_lists_clear:
+    kind: image
+    file: figures/blocks/lists-clear.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_state_design_lists:
     kind: image
     file: figures/lists.svg
