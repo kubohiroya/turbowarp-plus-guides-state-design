@@ -106,6 +106,10 @@ scenes:
         anchor: practice-0
         point: {block: key}
         text: Gのかたまりを読み、親の寿命を2にして一つ目、4にして二つ目のクローンを作る順番を確認しよう。
+        figure:
+          asset: blocks_clones_g
+          alt: "「gキーが押されたとき」の台本。左へ行って「寿命を2にする」「自分自身のクローンを作る」、右へ行って「寿命を4にする」「自分自身のクローンを作る」。この四つが赤い枠で囲まれています。"
+          caption: "寿命を決めてからクローンを作る順番（赤い枠：寿命2→作る→寿命4→作る）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -123,6 +127,10 @@ scenes:
         anchor: practice-3
         point: {block: cloned}
         text: クローンの開始処理が、自分の「寿命」を待って削除する流れを確認するね。親の変数だけを見て、全クローンの値が同じだと判断しない。
+        figure:
+          asset: blocks_clones_start
+          alt: "「クローンされたとき」の台本。表示した後の「寿命秒待つ」と「このクローンを削除する」が赤い枠で囲まれています。"
+          caption: "クローンの開始処理（赤い枠：自分の寿命だけ待つ・このクローンを削除する）"
         waitFor: advance
     - goto: more
   more:
@@ -172,6 +180,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_clones_g:
+    kind: image
+    file: figures/blocks/clones-g.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_clones_start:
+    kind: image
+    file: figures/blocks/clones-start.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_state_design_clones:
     kind: image
     file: figures/clones.svg

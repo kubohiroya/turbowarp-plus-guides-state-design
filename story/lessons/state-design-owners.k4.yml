@@ -120,6 +120,10 @@ scenes:
         anchor: practice-1
         point: {block: score}
         text: Aが加点し、Rが初期化していることを確認するね。取得記録へ文字を作る部分は、得点を読んでいる。
+        figure:
+          asset: blocks_owners_roles
+          alt: "上はRの台本で「得点を0にする」が赤い枠。下はAの台本で「得点を1ずつ変える」と、取得記録へ追加する文字の中で得点を読むブロックが赤い枠です。"
+          caption: "得点に触れる場所（赤い枠：Rの初期化・Aの加点・記録の文字で読む得点）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -181,6 +185,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_owners_roles:
+    kind: image
+    file: figures/blocks/owners-roles.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_state_design_owners:
     kind: image
     file: figures/owners.svg
