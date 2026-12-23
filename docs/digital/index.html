@@ -1,0 +1,59 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0と1で何ができる？｜プラとモコ</title><link rel="stylesheet" href="lesson.css">
+<header><a href="../talk-lessons/#chapter-01">変数・リストと状態の設計</a>
+<h1>0と1で何ができる？</h1>文字と画像から音、回路、命令まで　50分 × 2</header>
+<main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../index.html">講座トップ</a></div><article><h2>まずブロックで作ってみよう</h2>
+<p>プラ「数を2で割った余りを、リストの先頭に入れてみよう」<br>モコ「9なら1だね。次は商の小数部分を切り捨てて4にするの？」</p>
+<p>変数「数」を9にし、リストを空にする。余りを先頭に挿入して商の整数部分に置き換える操作を4回繰り返そう。0〜15を4桁で表せる。0と15でも試し、下の計算機と照合しよう。後半の論理演算、メモリ、1命令ずつ進む仕組みも標準ブロックで作れる。</p></article>
+<article><h2>1　同じ文字数なら同じ容量？　15分</h2>
+<p>モコ「Aとあは、どちらも1文字だね」<br>プラ「UTF-8で保存すると何バイトかな。A、あ、Aあの順に調べよう」</p>
+<label>短い文字列 <input id="word" maxlength="20" value="Aあ"></label>
+<output id="encoded" aria-live="polite"></output>
+<p>1組は8ビットで1バイト。<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-binary-data%2Fsamples%2Futf8-byte-count.sb3" target="_blank" rel="noopener">Binary Dataの作品</a>で Hello を Aあ に変え、旗を押してバイト数を比べよう。</p>
+<details><summary>確かめ方</summary>Aは01000001で64＋1。あは3バイト。Aあは合計4バイト。文字に番号を付けることと、その番号をどのようなバイト列で保存するかを分けて説明しよう。</details></article>
+<article><h2>2　丸い印はどこへ？　15分</h2>
+<p>プラ「白黒の2階調にしたら、丸の輪郭は残るかな？」<br>モコ「画素の数を変えなくても、消える境目がありそう」</p>
+<label>1画素あたり <select id="depth"><option>1</option><option selected>2</option><option>4</option><option>8</option></select> ビット</label>
+<div class="pair"><figure><canvas width="64" height="32" id="ref" aria-label="横に明るくなる背景と灰色の丸"></canvas><figcaption>元の明るさ</figcaption></figure>
+<figure><canvas width="64" height="32" id="quant" aria-label="階調を減らした画像"></canvas><figcaption>量子化後</figcaption></figure></div>
+<output id="size" aria-live="polite"></output>
+<p>64×32画素の白黒画像。明るさを0〜1で表し、一番近い段階に丸める。誤差は元との差を二乗して平均し、平方根を取った値（RMSE）。保存量はヘッダーを除く。1ビットと8ビットで見分けやすさと容量を記録する。</p>
+<details><summary>説明例と発展</summary>1ビットは256バイト、8ビットは2,048バイト。1ビットで丸と背景が同じ白になる部分がある。<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-svg-text%2Fsamples%2Fstyle-hello-text.sb3">SVG Textの作品</a>も拡大してみよう。形を記述する方法と、画素を並べる方法の違いを説明しよう。</details></article>
+<article><h2>3　音を減らすと、何が変わる？　20分</h2>
+<p>モコ「圧縮したら必ず小さくなる？」<br>プラ「波が続くときと、途中から無音のときで試そう」</p>
+<p>材料は440 Hzと3,100 Hzを混ぜた1秒のモノラル音。毎秒48,000点の基準から等間隔に取り出し、振幅を丸め、次の標本まで同じ値を保つ。折り返しを観察するため、間引く前の高音の除去は行わない。</p>
+<label>標本化周波数 <select id="rate"><option>4000</option><option selected>8000</option><option>16000</option><option>48000</option></select> Hz</label>
+<label>1標本 <select id="pcm"><option>2</option><option>4</option><option selected>8</option></select> ビット</label>
+<label><input type="checkbox" id="silence"> 後ろの75%を無音にする</label>
+<canvas id="wave" width="720" height="180" aria-label="最初の5ミリ秒の基準波形と復元波形"></canvas>
+<p>青は元の波、橙は復元した波。横軸は最初の5ミリ秒、縦軸は振幅。</p>
+<button id="original">元の音</button><button id="sampled">復元した音</button>
+<p id="audio-note">小さな音量から試そう。音を出せないときは波形と数値を使おう。</p>
+<output id="bytes" aria-live="polite"></output>
+<p>まずビット数だけ、次に周波数だけを変えて、PCM容量と誤差（RMSE）を比べる。連長圧縮では同じ値の連続を「個数・値」各1バイトで記録し、255個で区切る。ヘッダーは含めない。</p>
+<details><summary>評価例</summary>8,000 Hz・8ビットのPCMは8,000バイト。4,000 Hzでは高い成分が別の低い音に聞こえる。連長圧縮は値が頻繁に変わると大きくなる。連長圧縮を戻すと量子化後の値は完全に戻る。標本化や量子化で失った細部は戻らない。</details></article>
+<article><h2>4　1と1を足すと？　20分</h2>
+<p>プラ「1＋1の答えを1桁に入れられる？」<br>モコ「下の桁に0を書いて、次の桁に1を渡そう」</p>
+<p>入力X・Yと下の桁から来た繰上りCiを0か1にして、全8通りを紙で予想。ANDは両方1、ORは少なくとも一方が1、XORは異なるときに1。ブロックでは「X＝1」と「Y＝1」を「かつ」「または」「ではない」で組み合わせる。</p>
+<details><summary>真理値表と全加算器の式を開く</summary>
+<div class="scroll"><table><thead><tr><th>X</th><th>Y</th><th>Ci</th><th>AND</th><th>OR</th><th>XOR</th><th>和</th><th>Co</th></tr></thead><tbody id="truth"></tbody></table></div>
+<p>P＝X XOR Y とすると、和＝P XOR Ci、次へ渡す Co＝(X AND Y) OR (P AND Ci)。Ciを0にした行が半加算器に対応する。</p></details>
+<label>入力1 <input type="number" min="0" max="15" id="a" value="9"></label>
+<label>入力2 <input type="number" min="0" max="15" id="b" value="8"></label>
+<details><summary>下位から4桁の繰上りを追う</summary>
+<table><thead><tr><th>桁</th><th>X</th><th>Y</th><th>Ci</th><th>和</th><th>Co</th></tr></thead><tbody id="add"></tbody></table>
+<p>桁0が最下位。各行のCoが次の行のCiに入る。9＋8で最後の1を捨てると、なぜ1だけ残るか説明しよう。</p></details></article>
+<article><h2>5　計算した値はいつ保存される？　30分</h2>
+<p>モコ「足したのにメモリの3番が0だよ」<br>プラ「計算結果を一時的に置くレジスタRと、保存先を見比べよう」</p>
+<p>PCは次の命令番号、Cは桁上がり。メモリの先頭は1番。命令は①1番をRに読む、②2番を加えて下位4ビットをRに残しCを更新、③Rを3番に保存、④停止。PCは実行後に1増え、5で止まる。この教材では命令列は固定。</p>
+<output id="state" aria-live="polite"></output>
+<button id="reset">初期化</button><button id="back">1つ戻る</button><button id="next">1命令進む</button>
+<div class="scroll"><table><thead><tr><th>実行済み</th><th>PC</th><th>R</th><th>C</th><th>メモリ [1,2,3]</th></tr></thead><tbody id="cpu"></tbody></table></div>
+<p>次の行を紙に書いてから進める。0＋0、7＋8、15＋1も試して、Cが変わる境界を探そう。</p>
+<a class="go" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fdigital%2Fcpu.sb3">Editorで完成例を開く</a> <a href="cpu.sb3" download>SB3を保存</a>
+<p>ステージを選び、緑の旗の下の「入力1」「入力2」を同じ整数に設定。旗を押し、実行画面でスペースを短く1回ずつ押す。1命令ごとに表と照合する。自作ではリストと変数を用意し、命令判定をPCの4から1へ降順に並べよう。昇順にすると何が起きるかな？</p>
+<details><summary>評価例・発展</summary>9＋8ではADD後にR＝1、C＝1。STORE後に初めて3番が1になる。完成例では16で割った余りと商で計算し、ブラウザー側では全加算器を4回使う。昇順の独立した「もし」だと更新したPCで次の命令まで実行する。発展では<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-text-lines%2Fsamples%2Flines-to-list.sb3">行をリストにする作品</a>を使い、4命令を1行ずつ読み込んでPC番目を参照しよう。</details>
+<label>実験メモ　予想・測定条件・結果・理由<textarea rows="5" placeholder="例　入力、命令、予想したRとメモリ、実測、違いの理由"></textarea></label>
+<p>ページを離れる前にメモを手元にコピーしよう。</p></article>
+<details><summary>教員向け　授業計画と評価</summary><p>第1時は①〜③、第2時は④⑤。中学校技術D(1)では2進表現と保存の工夫、情報Ⅰ(2)では画質や音質と容量の選択、情報Ⅰ(3)では加算と命令実行を扱う。値を答えられる段階、条件を一つ変えて再現できる段階、容量・誤差や各命令の前後を根拠に説明できる段階を区別する。J17-CSのMR・AR・SFへの導入で、実機の命令セットや汎用回路設計は範囲外。</p></details></main>
+<script type="module" src="lab.mjs"></script></html>
