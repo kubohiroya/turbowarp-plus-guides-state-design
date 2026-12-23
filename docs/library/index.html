@@ -1,0 +1,68 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>厚い本ほど返却が遅い？｜プラとモコの図書室</title>
+<link rel="stylesheet" href="../control/lesson.css">
+<style>
+header a{color:white}nav{display:flex;flex-wrap:wrap;gap:1rem}svg{width:100%;max-width:620px;display:block;margin:auto}
+pre{overflow:auto;padding:1em;background:#eef5fa;font-size:.9em}td,th{text-align:right}tr[data-skip]{background:#fff1cd}
+#summary{padding:.8rem;background:#e3f6f1;border-left:5px solid #087865}
+code{white-space:pre-wrap}#raw{white-space:pre}fieldset{border:1px solid #bed2dd;border-radius:.6rem;min-width:0}
+</style>
+<header><a href="../">変数・リストと状態の設計</a>　発展実習　50分×2
+<h1>厚い本ほど返却が遅い？</h1>
+<p>プラとモコの図書室 ｜ 架空の蔵書4冊・貸出10件。貸出期間のルールを変える前に、記録を調べよう。</p>
+<nav><a href="#analyze">① 分析と予測</a><a href="#join">② 蔵書と貸出</a><a href="#files">教材一式</a></nav></header>
+<main>
+<article id="analyze"><h2>① 30日の記録をどう扱う？</h2>
+<p>モコ「長い本なら、読むのに時間がかかるよね」<br>プラ「借りていた日数と読んだ時間は同じかな？　まず、横軸がページ数なら点がどちらに並ぶか描いてみよう」</p>
+<p>貸出1件を1行にした。蔵書IDが一致しない行と、返却までの日数が分からない行を探そう。空白は ␣ で表示する。</p>
+<button id="clean">空白を取り、英字を大文字にして蔵書と照合</button>
+<div class="scroll"><table><thead><tr><th>貸出</th><th>蔵書ID</th><th>ページ</th><th>日数</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="note" role="status"></p>
+<div id="analysis" hidden>
+<fieldset><legend>比較する条件</legend>
+<label><input id="omit" type="checkbox"> L09（30日）を一時的に除く</label>
+<label><input id="short" type="checkbox"> 120ページ以下だけを調べる</label>
+</fieldset>
+<p>黄色の行は計算対象外。日数が分かる行だけで計算する。軸の範囲は固定。点に貸出番号、緑の線に最小二乗法による予測を示す。</p>
+<svg id="plot" viewBox="0 0 450 300" role="img" aria-label="ページ数と貸出日数の散布図。数値は上の表と下の集計を参照"></svg>
+<output id="summary"></output>
+<label>予測するページ数 <input id="pages" type="range" min="80" max="200" step="10" value="140"></label>
+<output id="prediction"></output>
+<details><summary>計算を追う</summary>
+x はページ数、y は日数。平均は合計÷件数。中央値は小さい順に並べた中央の値（偶数なら中央2件の平均）。分散は平均からの差を二乗して足し、ここでは観測数 n で割る。単位は日²。共分散は x と y の平均との差を掛けた値の平均。相関係数 r は共分散÷（両方の標準偏差の積）。回帰直線の傾きは共分散÷x の分散、切片は y の平均−傾き×x の平均。縦方向の誤差の二乗和を最小にする。</details>
+<p><b>考察</b>　条件を一つずつ変え、平均と中央値、傾きの変化を説明しよう。短い本だけを調べた結果から200ページの予測をしてよい？　160ページの2件と予測値を比べよう。</p>
+<details><summary>解答例と評価の目安</summary>
+<p>日数が分かる9件は平均7.11日、中央値4日、分散67.654日²、r ≈ −0.250。L09を外すと8件で4.25日、4日、2.438日²、r ≈ 0.931。後者では予測日数＝0.0325×ページ数−0.3。160ページなら4.9日。観測値5日と4日の残差は＋0.1日と−0.9日。同じ記録で式を作ったので、新しい貸出でも確かめたい。</p>
+<p>30日は延長か誤記かを原票で確認する。都合のよい相関を得るためには除かない。短い本だけでは長い本を代表できず、同じ本の繰り返しも含む。休館日や延長の影響もあり、厚さが原因とは言えない。数値の変化と調べ直す条件を両方示せれば達成。</p></details>
+</div></article>
+<article id="join"><h2>② 「森の地図」は何回借りられた？</h2>
+<p>モコ「日数が2件分しかないから、2回？」<br>プラ「貸出番号を数えてみよう。本の名前を直すときは、どの行を書き換えればいいかな」</p>
+<p>貸出表から書名とページ数を切り離し、1冊1行の蔵書表で管理する。蔵書の主キーは蔵書ID、貸出の主キーは貸出ID。主キーは重複も空欄も不可。貸出側の蔵書IDは蔵書表を参照する外部キーで、同じ値が何度も現れる。</p>
+<table><thead><tr><th>蔵書ID</th><th>書名</th><th>ページ</th></tr></thead><tbody id="books"></tbody></table>
+<p>緑の旗を押し、スペースを1回ずつ押すとB1→B2→B3→B4の順に検索する。2回目で止め、「件数」「既知」「合計日数」を記録しよう。日数不明は作品内で ? と表す。</p>
+<p><a class="go" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Flibrary%2Flibrary.sb3">Editorで図書室を開く</a>　<a href="library.sb3" download>SB3を保存</a></p>
+<label>検索する蔵書ID <select id="key"></select></label>
+<p id="lookup"></p>
+<pre id="sql"></pre>
+<p>JOIN はIDが一致する行を組にし、WHERE は対象を絞る。GROUP BY は同じ本の行をまとめる。COUNT(*) はすべての行、COUNT(日数) は値のある行を数える。</p>
+<form id="check"><fieldset><legend>Editorの結果を入力</legend>
+<label>件数 <input id="count" type="number" required min="0"></label>
+<label>既知 <input id="known" type="number" required min="0"></label>
+<label>合計日数 <input id="sum" type="number" required min="0"></label>
+<button>SQLiteの実行結果と照合</button></fieldset></form>
+<output id="answer"></output>
+<details><summary>SQLを自分で実行し、制約を試す</summary>
+<p>配布する library.sql を新しいSQLiteのデータベースで実行する。Python 3 があれば保存先で次のコマンドでもよい。ページの照合には事前にSQLiteで計算した結果を使っている。</p>
+<pre>python -c "import sqlite3,pathlib; s,q=pathlib.Path('library.sql').read_text(encoding='utf8').split('-- query'); db=sqlite3.connect(':memory:'); db.executescript(s); print(db.execute(q).fetchall())"</pre>
+<p>WHERE の B2 を B3 に変えて再実行しよう。次は初期データの直後に下の文を一つずつ追加し、毎回新しいDBで試す。先にエラーの理由を予想しよう。</p>
+<pre>INSERT INTO loans VALUES ('L01','B2',5);
+INSERT INTO loans VALUES ('L11','B9',5);</pre>
+<p>1文目は貸出IDの重複、2文目は蔵書にないIDへの参照で拒否される。</p></details>
+<details><summary>解答例と評価の目安</summary>
+<p>B2は3件、既知2件、合計7日。平均は7÷2＝3.5日。0日と仮定すると7÷3になってしまう。書名は蔵書表のB2だけ修正すればよい。KVSでは鍵から値を取り出せる。貸出との照合や集計は別に組み立てる。関係DBでは参照制約を宣言し、表同士を結合できる。</p>
+<p>既知の数だけを増やす条件を指し示し、別の本でもSQLとの一致を確認できれば達成。発展として、未貸出の本を加えるとこの内部結合に現れない理由を説明しよう。</p></details>
+</article>
+<section id="files"><h2>配布資料</h2>
+<nav><a download href="books.csv">蔵書CSV</a><a download href="loans.csv">貸出CSV（整形前）</a><a download href="library.sql">SQLite用SQL</a><a download href="answers.json">解答JSON（ID・書名・件数・既知・合計日数）</a></nav>
+<p>この実習は架空の記録だけを使用する。実在する人の貸出履歴は不要。</p></section>
+</main><script type="module" src="lab.mjs"></script></html>
