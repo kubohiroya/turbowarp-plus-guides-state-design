@@ -13,6 +13,8 @@ with sync_playwright() as pw:
     for width in (375,1366):
         page.set_viewport_size({'width':width,'height':850})
         page.goto('http://127.0.0.1:%d/docs/library/' % server.server_port)
+        expect(page.locator('#clean')).to_be_enabled()
+        expect(page.locator('#rows tr')).to_have_count(10)
         page.click('#clean')
         expect(page.locator('#summary')).to_contain_text('-0.250')
         page.check('#omit')

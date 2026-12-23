@@ -37,8 +37,9 @@ function draw(sample,s){
   }
   $('plot').innerHTML=svg;
 }
+let cleaned=false;
 function refresh(){
-  const ready=$('clean').disabled;
+  const ready=cleaned;
   $('rows').replaceChildren();
   const sample=[];
   for(const l of data){
@@ -55,9 +56,12 @@ function refresh(){
   const x=Number($('pages').value);
   $('prediction').textContent=x+'ページ → '+(x*s.slope+s.intercept).toFixed(2)+'日'+($('short').checked && x>120?'（観測範囲外への外挿。信頼性に注意）':'');
 }
-$('clean').onclick=()=>{ $('clean').disabled=true; refresh(); };
+$('clean').onclick=()=>{ cleaned=true; $('clean').disabled=true; refresh(); };
 for(const id of ['short','omit','pages']) $(id).oninput=refresh;
+
+$('note').textContent="貸出10件を読み込みました。";
 refresh();
+$('clean').disabled=false;
 function lookup(){
   const k=$('key').value;
   $('lookup').textContent='KVSで1件取得　'+k+' → '+index.get(k)+'　貸出表と結合すると '+data.filter(l=>l.book===k).map(l=>l.loan).join('、');
@@ -74,3 +78,5 @@ $('check').onsubmit=e=>{
 $('key').value='B2';
 $('key').onchange=lookup;
 lookup();
+$('key').disabled=false;
+$('check').querySelector('fieldset').disabled=false;
