@@ -15,9 +15,9 @@ code{white-space:pre-wrap}#raw{white-space:pre}fieldset{border:1px solid #bed2dd
 <article id="analyze"><h2>① 30日の記録をどう扱う？</h2>
 <p>モコ「長い本なら、読むのに時間がかかるよね」<br>プラ「借りていた日数と読んだ時間は同じかな？　まず、横軸がページ数なら点がどちらに並ぶか描いてみよう」</p>
 <p>貸出1件を1行にした。蔵書IDが一致しない行と、返却までの日数が分からない行を探そう。空白は ␣ で表示する。</p>
-<button id="clean">空白を取り、英字を大文字にして蔵書と照合</button>
+<button id="clean" disabled>空白を取り、英字を大文字にして蔵書と照合</button>
 <div class="scroll"><table><thead><tr><th>貸出</th><th>蔵書ID</th><th>ページ</th><th>日数</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p id="note" role="status"></p>
+<p id="note" role="status">記録を読み込んでいます…</p>
 <div id="analysis" hidden>
 <fieldset><legend>比較する条件</legend>
 <label><input id="omit" type="checkbox"> L09（30日）を一時的に除く</label>
@@ -41,11 +41,11 @@ x はページ数、y は日数。平均は合計÷件数。中央値は小さ�
 <table><thead><tr><th>蔵書ID</th><th>書名</th><th>ページ</th></tr></thead><tbody id="books"></tbody></table>
 <p>緑の旗を押し、スペースを1回ずつ押すとB1→B2→B3→B4の順に検索する。2回目で止め、「件数」「既知」「合計日数」を記録しよう。日数不明は作品内で ? と表す。</p>
 <p><a class="go" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Flibrary%2Flibrary.sb3">Editorで図書室を開く</a>　<a href="library.sb3" download>SB3を保存</a></p>
-<label>検索する蔵書ID <select id="key"></select></label>
+<label>検索する蔵書ID <select id="key" disabled></select></label>
 <p id="lookup"></p>
 <pre id="sql"></pre>
 <p>JOIN はIDが一致する行を組にし、WHERE は対象を絞る。GROUP BY は同じ本の行をまとめる。COUNT(*) はすべての行、COUNT(日数) は値のある行を数える。</p>
-<form id="check"><fieldset><legend>Editorの結果を入力</legend>
+<form id="check"><fieldset disabled><legend>Editorの結果を入力</legend>
 <label>件数 <input id="count" type="number" required min="0"></label>
 <label>既知 <input id="known" type="number" required min="0"></label>
 <label>合計日数 <input id="sum" type="number" required min="0"></label>
