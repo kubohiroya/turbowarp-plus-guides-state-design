@@ -14,13 +14,27 @@
 <div id="bars"></div><button id="prev" disabled>戻る</button><button id="next" disabled>次の操作</button><button id="end" disabled>最後へ</button>
 <output id="step" aria-live="polite"></output>
 <details><summary>数え方と評価例</summary>値の取り出しを1参照、値の大小・一致を一度に判定する関数呼出しを1比較とする。添字の判定は含めない。交換1回は書込2回。最初の配列の整列は6比較、12参照、3交換、6書込。二分探索は書込0でも中央の値を読む。観測による時間の差は正しさと別に考える。</details></article>
-<article><h2>2　自分で組む → 操作履歴と照合</h2>
+<article><h2>2　自分で組む → データ構造の観察</h2>
 <p>モコ「3が二つあると、入れ替わったか見えないね」<br>プラ「等しい時は交換しない規則を決めて、どの添字に書いたか確認しよう」</p>
 <ol><li><a href="https://github.com/kubohiroya/turbowarp-structured-data-catalog/blob/main/examples/array.yaml">カタログの配列</a>で initial、read の範囲と範囲外の扱いを確認。<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-structured-data%2Fsamples%2Fedit-json-profile.sb3">構造化データの作例</a>を開き、新しい台本で JSON [3,1,3,2] を名前 A に読み込む。</li>
 <li>「読む(i)」を定義し、A のパス $[0] の 0 を i に替え、取得値を変数「値」に入れる。「比べる(x,y)」で小・等・大を変数に、「交換(i,j)」で A の $ の2要素を交換。Scratchの通常リストは1始まりなので注意。</li>
 <li>線形は左端から順に読む。二分は昇順の入力で左端0、右端は長さ−1。左端≦右端の間、両端の平均を切り捨てて読み、小さければ左端を中央+1、大きければ右端を中央−1にする。一致時は終了。整列は左から隣同士を読み、大きい方が左なら交換し、各周で右端を1つ縮める。</li>
-<li>まず記録を切って実行し、答えと最終配列を控える。同じ入力に戻し、Editorの「操作履歴」で記録して再実行。対象の台本を選び、定義呼出しと読出しを順に追う。比較関数の呼出し回数を数え、交換位置を上の棒図と照合。履歴にない内部操作は推定と明記。履歴を使えない場合は添字と値を手書きする。</li></ol>
-<p>上の完成例はブラウザ内の独立した計算。自作の台本でも記録の有無で答えが変わらないか確かめよう。</p></article>
+<li>記録しない状態で動かし、位置、比較回数、最終配列を控える。自分の台本を保存してから、次の完成例と照合しよう。</li></ol>
+<h2>Editorで完成例の配列 A を追う</h2>
+<p><a class="go" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Falgorithms%2Fobserve.sb3">観察用の完成例を開く</a>　<a href="observe.sb3" download>SB3を保存</a></p>
+<p>モコ「履歴を再生すると、また並べ替えるの？」<br>プラ「前の値を見返せるよ。作品をもう一度動かすときは緑の旗を使おう」</p>
+<ol>
+<li>実行画面を開き、数字キーの 1・2・3 で方式を選ぶ。緑の旗を押し、記録なしの答えを控える。完成例は4要素専用で、探す数の初期値は2。</li>
+<li>「コード」メニューから「データ構造の観察」を開く。「操作履歴」ボタンがある版ではそのボタンを使う。対象はステージ、データ名は半角大文字の A。履歴を残す設定で「記録開始」を押し、同じ方式のまま緑の旗を押す。配列が表示され、台本の実行が終わったら「記録終了」を押す。</li>
+<li>初期化の直後の行を選び、前後の操作や「再生」で順にたどる。選択した行の値、対応するブロック、累計を照合する。次の実行や対象変更の前に記録あり・なしの答えを比較する。パネルが使えないときは上の棒図で添字を追い、実測と区別する。</li></ol>
+<table><thead><tr><th>方式と予想</th><th>確認する時点</th><th>説明の手がかり</th></tr></thead><tbody>
+<tr><td>1　線形で2は何番？</td><td>先頭から4番目の要素を読んだ直後</td><td>添字3で一致。4比較。</td></tr>
+<tr><td>2　二分で書込は必要？</td><td>昇順に初期化した直後と中央を読んだ直後</td><td>添字1で一致。探索中の書込は0。</td></tr>
+<tr><td>3　同値の3も交換する？</td><td>最初の交換と最後の交換の直後</td><td>最初は [1,3,3,2]。6比較・3交換で [1,2,3,3]。</td></tr>
+</tbody></table>
+<p>初期化は書込1回、結果表示は配列全体の読取1回。上の棒図の集計からは両方を除く。Editorの交換1件は棒図で2か所の書込に相当する。比較は台本の変数「比較回数」で確認する。パネルの「明示比較」は専用の通知だけを数える。</p>
+<small>完成例は<a href="https://github.com/kubohiroya/turbowarp-structured-data/tree/8736afa1082f90d6c7cbf8566f6b91dd1b0e29ca">Structured Data（MPL-2.0）の公開サンプル</a>の拡張をそのまま使用。</small>
+<p>最初の棒図はブラウザ内の独立した計算。自作の台本でも記録の有無で答えが変わらないか確かめよう。</p></article>
 <article><h2>3　入力が倍になったら？</h2>
 <p>モコ「比較が少ない方が必ず速い？」<br>プラ「4、8、16個の昇順配列で最大値より大きい数を探そう。端末と入力をそろえ、履歴を切って100回の合計時間も測ろう」</p>
 <details><summary>評価例と発展課題</summary>線形の最悪時は O(n)、二分は候補を半減し O(log n)、この整列は n(n−1)/2 比較で O(n²)。整列の準備時間や描画時間も別記。二分で「存在するなら残る区間内」、整列で「右側が確定済み」が保たれる理由を説明する。さらに、中央を根として残る左右を二分探索木に描き、重複値を個数で表す。辺を追加して循環するグラフに替え、訪問済み集合で同じ頂点を展開しない手順を図示しよう。</details></article></main>
