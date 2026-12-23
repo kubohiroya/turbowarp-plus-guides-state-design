@@ -1,4 +1,4 @@
-name: Library statistics and SQL
+name: Library records and block aggregation
 on:
   workflow_dispatch:
   pull_request:

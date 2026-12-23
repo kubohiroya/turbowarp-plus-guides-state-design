@@ -26,7 +26,9 @@ with sync_playwright() as pw:
         page.click('#check button')
         expect(page.locator('#answer')).to_contain_text('一致！')
         page.select_option('#key','B3')
-        expect(page.locator('#sql')).to_contain_text("'B3'")
+        expect(page.locator('#lookup')).to_contain_text('L03、L07')
+        expect(page.locator('#answer')).to_have_text('')
+        expect(page.locator('body')).not_to_contain_text('SQLite')
         assert page.evaluate('document.documentElement.scrollWidth')<=width
     print('lesson OK',flush=True)
     editor=page.locator('a.go').get_attribute('href')
