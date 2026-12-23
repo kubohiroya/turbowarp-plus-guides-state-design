@@ -1,6 +1,5 @@
 """Generate project and reference answers from the classroom CSVs. Run under Python 3."""
 import csv
-import sqlite3
 import hashlib
 import json
 from pathlib import Path
@@ -18,14 +17,15 @@ books, loans = read('books'), read('loans')
 ids = [b['book'] for b in books]
 keys = [l['book'].strip().upper() for l in loans]
 days = [int(l['days']) if l['days'] else None for l in loans]
-db = sqlite3.connect(':memory:')
-schema, query = (root/'library.sql').read_text().split('-- query')
-db.executescript(schema)
-assert db.execute('SELECT * FROM books ORDER BY book').fetchall() == [
-    (b['book'],b['title'],int(b['pages'])) for b in books]
-assert db.execute('SELECT * FROM loans ORDER BY loan').fetchall() == [
-    (l['loan'],k,d) for l,k,d in zip(loans,keys,days)]
-answers=[db.execute(query.replace("'B2'",repr(k))).fetchone() for k in ids]
+assert len(ids)==len(set(ids)) and all(ids)
+assert len({r['loan'] for r in loans})==len(loans) and all(r['loan'] for r in loans)
+assert set(keys)<=set(ids) and all(d is None or d>=0 for d in days)
+assert all(int(b['pages'])>0 for b in books)
+answers=[]
+for b in books:
+    group=[d for k,d in zip(keys,days) if k==b['book']]
+    known=[d for d in group if d is not None]
+    answers.append((b['book'],b['title'],len(group),len(known),sum(known)))
 assert answers == [('B1','星の庭',3,3,35),('B2','森の地図',3,2,7),
                    ('B3','海の手紙',2,2,9),('B4','夜の鉄道',2,2,13)]
 (root/'answers.json').write_text(json.dumps(answers,ensure_ascii=False,indent=2)+'\n')

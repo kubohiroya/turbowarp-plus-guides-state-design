@@ -37,32 +37,26 @@ x はページ数、y は日数。平均は合計÷件数。中央値は小さ�
 </div></article>
 <article id="join"><h2>② 「森の地図」は何回借りられた？</h2>
 <p>モコ「日数が2件分しかないから、2回？」<br>プラ「貸出番号を数えてみよう。本の名前を直すときは、どの行を書き換えればいいかな」</p>
-<p>貸出表から書名とページ数を切り離し、1冊1行の蔵書表で管理する。蔵書の主キーは蔵書ID、貸出の主キーは貸出ID。主キーは重複も空欄も不可。貸出側の蔵書IDは蔵書表を参照する外部キーで、同じ値が何度も現れる。</p>
+<p>蔵書IDは本一冊につき一つ、貸出IDは貸出一回につき一つ。貸出のリストでは同じ蔵書IDが何回も現れるよ。同じ題名の本があっても、IDから探せば区別できるね。</p>
 <table><thead><tr><th>蔵書ID</th><th>書名</th><th>ページ</th></tr></thead><tbody id="books"></tbody></table>
 <p>緑の旗を押し、スペースを1回ずつ押すとB1→B2→B3→B4の順に検索する。2回目で止め、「件数」「既知」「合計日数」を記録しよう。日数不明は作品内で ? と表す。</p>
 <p><a class="go" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Flibrary%2Flibrary.sb3">Editorで図書室を開く</a>　<a href="library.sb3" download>SB3を保存</a></p>
 <label>検索する蔵書ID <select id="key" disabled></select></label>
 <p id="lookup"></p>
-<pre id="sql"></pre>
-<p>JOIN はIDが一致する行を組にし、WHERE は対象を絞る。GROUP BY は同じ本の行をまとめる。COUNT(*) はすべての行、COUNT(日数) は値のある行を数える。</p>
+<p>「貸出の蔵書ID」を先頭から調べよう。検索IDと一致したら件数を増やす。同じ行の「日数」が ? でないときだけ、既知と合計日数を更新しよう。</p>
+
 <form id="check"><fieldset disabled><legend>Editorの結果を入力</legend>
 <label>件数 <input id="count" type="number" required min="0"></label>
 <label>既知 <input id="known" type="number" required min="0"></label>
 <label>合計日数 <input id="sum" type="number" required min="0"></label>
-<button>SQLiteの実行結果と照合</button></fieldset></form>
+<button>貸出記録と照らし合わせる</button></fieldset></form>
 <output id="answer"></output>
-<details><summary>SQLを自分で実行し、制約を試す</summary>
-<p>配布する library.sql を新しいSQLiteのデータベースで実行する。Python 3 があれば保存先で次のコマンドでもよい。ページの照合には事前にSQLiteで計算した結果を使っている。</p>
-<pre>python -c "import sqlite3,pathlib; s,q=pathlib.Path('library.sql').read_text(encoding='utf8').split('-- query'); db=sqlite3.connect(':memory:'); db.executescript(s); print(db.execute(q).fetchall())"</pre>
-<p>WHERE の B2 を B3 に変えて再実行しよう。次は初期データの直後に下の文を一つずつ追加し、毎回新しいDBで試す。先にエラーの理由を予想しよう。</p>
-<pre>INSERT INTO loans VALUES ('L01','B2',5);
-INSERT INTO loans VALUES ('L11','B9',5);</pre>
-<p>1文目は貸出IDの重複、2文目は蔵書にないIDへの参照で拒否される。</p></details>
+<details><summary>モコの予想を確かめる</summary><p>モコ「最後の ? が5日だと分かったら、貸出件数も増えるのかな？」</p><p>プラ「作品のコピーで『日数』リストの10番目を5に書き換えて、もう一度B2を探そう。三つの表示のどれが変わった？　上の照合欄は変更前の記録用だよ」</p></details>
 <details><summary>解答例と評価の目安</summary>
-<p>B2は3件、既知2件、合計7日。平均は7÷2＝3.5日。0日と仮定すると7÷3になってしまう。書名は蔵書表のB2だけ修正すればよい。KVSでは鍵から値を取り出せる。貸出との照合や集計は別に組み立てる。関係DBでは参照制約を宣言し、表同士を結合できる。</p>
-<p>既知の数だけを増やす条件を指し示し、別の本でもSQLとの一致を確認できれば達成。発展として、未貸出の本を加えるとこの内部結合に現れない理由を説明しよう。</p></details>
+<p>B2は3件、既知2件、合計7日。平均は7÷2＝3.5日。0日と仮定すると7÷3になってしまう。書名は蔵書表のB2だけ修正すればよい。</p>
+<p>件数と既知を増やす条件の違いをブロックで示し、別の本でも元の記録と照合できたら達成。L10を5日に変えると、B2の件数は3件のまま、既知は3件、合計は12日になる。</p></details>
 </article>
 <section id="files"><h2>配布資料</h2>
-<nav><a download href="books.csv">蔵書CSV</a><a download href="loans.csv">貸出CSV（整形前）</a><a download href="library.sql">SQLite用SQL</a><a download href="answers.json">解答JSON（ID・書名・件数・既知・合計日数）</a></nav>
+<nav><a download href="books.csv">蔵書CSV</a><a download href="loans.csv">貸出CSV（整形前）</a><a download href="answers.json">解答JSON（ID・書名・件数・既知・合計日数）</a></nav>
 <p>この実習は架空の記録だけを使用する。実在する人の貸出履歴は不要。</p></section>
 </main><script type="module" src="lab.mjs"></script></html>

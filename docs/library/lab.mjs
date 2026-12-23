@@ -5,9 +5,9 @@ const read=async name=>{
   if(!r.ok) throw Error(name);
   return r.text();
 };
-const [books,loans,answers,sql]=await Promise.all([
+const [books,loans,answers]=await Promise.all([
   read('books.csv').then(parse),read('loans.csv').then(parse),
-  read('answers.json').then(JSON.parse),read('library.sql')
+  read('answers.json').then(JSON.parse)
 ]).catch(e=>{ $('note').textContent='教材を取得できません。再読み込みしてください。'; throw e; });
 const data=clean(books,loans);
 function row(id,values){
@@ -64,8 +64,7 @@ refresh();
 $('clean').disabled=false;
 function lookup(){
   const k=$('key').value;
-  $('lookup').textContent='KVSで1件取得　'+k+' → '+index.get(k)+'　貸出表と結合すると '+data.filter(l=>l.book===k).map(l=>l.loan).join('、');
-  $('sql').textContent=sql.split('-- query')[1].trim().replace("'B2'","'"+k+"'");
+  $('lookup').textContent='蔵書IDで探す　'+k+' → '+index.get(k)+'　対応する貸出IDは '+data.filter(l=>l.book===k).map(l=>l.loan).join('、');
   $('check').reset();
   $('answer').textContent='';
 }
@@ -73,7 +72,7 @@ $('check').onsubmit=e=>{
   e.preventDefault();
   const expected=answers.find(a=>a[0]===$('key').value).slice(2);
   const match=['count','known','sum'].every((k,i)=>$(k).valueAsNumber===expected[i]);
-  $('answer').textContent=(match?'一致！':'もう一度、検索IDと欠損の扱いを確認しよう。')+' SQLiteの結果　'+expected.join(' / ');
+  $('answer').textContent=(match?'一致！':'もう一度、検索IDと欠損の扱いを確認しよう。')+' 貸出記録の集計　'+expected.join(' / ');
 };
 $('key').value='B2';
 $('key').onchange=lookup;
