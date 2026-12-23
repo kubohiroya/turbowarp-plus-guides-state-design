@@ -26,9 +26,9 @@
   },
   "sources": {
     "scripts/build.ts": "92ae4af63b1ffe125769102d963d3d8cec7906764039a995106958503ae815af",
-    "scripts/kamishibai-loader.ts": "779d7308f028f49beef6f6dde9198f88c717cabd03559b99f68e58c868f502d4",
+    "scripts/kamishibai-loader.ts": "e4a9618a3547ea9e7807b8c9af78e6a586b10daa2cdf9378d313d67d126845eb",
     "scripts/build-dsl-lessons.ts": "c73f2d3f12b3a38fe6c20f1950ce2ff6aa3a237b9c4dbf401041c4809170c9f8",
-    "scripts/lesson-dsl.ts": "150e5215ceac9769265a4ea183071104838e5bf3d4dd65143fb45700858a83ae",
+    "scripts/lesson-dsl.ts": "eed3485a8c594de0be75649d62546563db78c10e52b952b62d79287d0e87704c",
     "story/course.json": "e5ecaed06472f2d2ccba7b18f6dfb7536f7f47cdc414c3028c2251a9fd621d40",
     "story/lessons/state-design-model.k4.yml": "b12a22eb7eb37a8c9b45091fa22a05219dc7e976f4bfd2153735ebddf67b64bc",
     "story/lessons/state-design-scope.k4.yml": "59a817f284fb07840a43fb1e2c7d1bd30f4e74586686c19c686cd2a06e401b07",
