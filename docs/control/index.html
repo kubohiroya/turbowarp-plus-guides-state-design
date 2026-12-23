@@ -1,0 +1,53 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上映会の照明と入場列｜プラとモコ</title><link rel="stylesheet" href="lesson.css">
+<header><a href="../talk-lessons/#chapter-01">変数・リストと状態の設計</a>　技術D(3) → 情報Ⅰ(3)
+<h1>上映会の照明と入場列</h1>計測と制御、モデル化とシミュレーション　50分 × 2</header>
+<main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../index.html">講座トップ</a></div><p>上映会の準備係になろう。前半は照明の切り替え、後半は受付に並ぶ人数を調べる。どちらも予想を先に書き、変える条件を一つに絞ろう。</p>
+<article><h2>1　小さなゆらぎで照明が切り替わる？　25分</h2>
+<p>モコ「明るさが49、51、48と変わったら、何度も点いたり消えたりするの？」<br>プラ「点ける境界と消す境界を少し離してみよう。間にいるときは前の状態を覚えておくんだ」</p>
+<strong>明るさを読む → 境界と比べる → 画面の照明を更新 → もう一度読む</strong>
+<p>模擬入力は 42・49・51・48・欠測・52・57・50・43・60。まず幅0で試し、次に幅5で同じ列を試す。設定を変えると消灯からやり直す。</p>
+<label>しきい値 <input id="threshold" type="range" min="20" max="80" value="50"> <b id="t"></b></label>
+<label>境界の幅（片側） <input id="band" type="range" min="0" max="15" value="0"> <b id="b"></b></label>
+<p id="rule"></p><div id="lamp" role="status">消灯</div>
+<div class="controls"><button id="step">1回読む</button><button id="all">最後まで計算</button><button id="reset">初期化</button></div>
+<output id="history"></output>
+<details><summary>結果の読み方と改造課題</summary>最初の点灯も1回に数える。しきい値50で幅0なら6回、幅5なら4回。欠測は暗さ0と区別し、直前の状態を維持する。欠測が3回続いたら警告を出す設計も考えよう。この例は仮想照明で、点灯しても次の模擬入力は変わらない。</details>
+<p><a class="go" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fcontrol%2Flamp.sb3">Editorで照明を開く</a>　<a href="lamp.sb3" download>SB3を保存</a></p>
+<p>完成例は幅5。実行画面で緑の旗を押し、スペースを短く10回押す。入力リストの −1 は欠測、記録の1は点灯、0は消灯。5回目の状態を確認し、上の幅5の結果と比べよう。ステージの「幅を5にする」を0に変えて旗から再試行。入力の順番を変えた作品も作ろう。</p></article>
+<article><h2>2　実際に測ると何が違う？　25分</h2>
+<p>プラ「同じ机でも、カメラを向ける場所で明るさが変わるよ」<br>モコ「測れなかったときと暗いときを区別しよう。端末の処理時間も測れるかな？」</p>
+<h3>カメラで仮想照明を切り替える（任意）</h3>
+<p>使用を許可された端末で、人や書類の映らない無地の紙に向ける。開始時だけカメラの許可を求め、約0.5秒ごとに画像の平均的な明るさを0〜100で計算する。このページでは映像の保存・送信はしない。マイクは使わない。停止するかページを隠すとカメラを解放する。</p>
+<button id="start">カメラ計測を開始</button><button id="stop" disabled>停止</button>
+<video id="video" muted playsinline hidden></video><output id="camera">カメラ未計測</output>
+<p>白い紙と影で上の照明表示が変わるか観察。自動露出や画角でも値が変わるので、照度計の単位ルクスとは区別する。利用できない場合は下の計測へ進もう。</p>
+<details><summary>Editorの拡張で試す場合</summary>機能拡張と配布元を確認し、利用が許可されたときだけ試す。<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-camera-source%2Fsamples%2Fcamera-preview-and-size.sb3">Camera Source</a>は旗の後に Start で映像と寸法を確認し、Stop で解放する。<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-teachable-machine%2Fsamples%2Frecognize-two-labels.sb3">Teachable Machine</a>は L でモデルを読み込み、Start で明暗分類を試す。外部ランタイムの取得が必要。分類の確信度と画素の明るさは異なる。終了時は停止する。</details>
+<h3>端末のタイマーで描画量を自動調整する</h3>
+<p>客席を示す点を描き、描画処理にかかった時間を測る。目標を超えたら次の点数を半分に、半分未満なら2倍にする。点数は128〜16,384。画面に表示されるまでの全時間は測れない。</p>
+<label>目標時間 <select id="budget"><option>0.5</option><option selected>2</option><option>8</option></select> ミリ秒</label>
+<button id="measure">8回計測する</button>
+<canvas id="load" width="480" height="120" aria-label="描画負荷を調節する点の集まり"></canvas>
+<output id="measured">端末タイマー未計測</output>
+<p>出力した点数が次の計測時間に影響する。このフィードバックと固定の模擬入力の違いを説明しよう。計測が0ならタイマーの分解能も考えよう。</p></article>
+<article><h2>3　受付を増やせば列は消える？　50分</h2>
+<p>モコ「平均で毎分1人来て、1人案内できるなら、列はできないよね？」<br>プラ「同じ人数でも、2人ずつ来たらどうなるかな。最初の12分を何度も試そう」</p>
+<p>最初の列は0人。毎分の初めに2人の候補がそれぞれ確率 p で来場し、分末までに受付1か所につき1人を案内する。ペア来場では2人が一緒に確率 p で来る。どちらも平均の到着人数は毎分 2p 人。待ち人数は「前の列＋到着人数−受付数」と0の大きい方。</p>
+<label>来場確率 p <select id="prob"><option>0.25</option><option selected>0.5</option><option>0.75</option></select></label>
+<label>到着の仕方 <select id="group"><option value="single">独立</option><option value="pair">ペア</option></select></label>
+<label>受付数 <select id="capacity"><option>1</option><option>2</option></select></label>
+<label>試行回数 <select id="trials"><option>1</option><option>10</option><option selected>100</option><option>1000</option></select></label>
+<label>実測した待ち人数（任意、各分末の12個を空白区切り）<input id="counts" placeholder="未入力なら未実測"></label>
+<p>観察する場合は許可を得た場所で、受付数と時間をそろえ、人数だけを数える。実測できない場合は空欄のまま進める。</p>
+<button id="run">試行を記録</button>
+<output id="result"></output>
+<div id="plot" role="img" aria-label="第1試行の各分末の待ち人数"></div>
+<p id="steps"></p>
+<details><summary>比較課題と評価例</summary>同じ条件で1回と1,000回を比較し、次に確率を固定して独立とペアを比べる。再現できるよう毎回同じ乱数列の先頭から使うので、試行回数を増やしても第1試行の図は変わらない。平均は待ち時間ではなく、分末の待ち人数の平均。受付2か所で必ず0になるのは毎分の到着が最大2人だから。実測との差が残るなら団体到着や案内時間のばらつきを取り入れよう。試行回数を増やしても仮定の誤りは消えない。</details></article>
+<article><h2>実験記録</h2>
+<p>実行した条件と結果を種類別に追加する。カメラは計測停止時に集計値だけを記録する。ページを離れる前に保存しよう。</p>
+<ol id="records"></ol>
+<label>予想、端末・周囲の条件、観察した差、モデルの限界、改善案<textarea id="notes" rows="5" placeholder="氏名や連絡先は書かない"></textarea></label>
+<button id="save">記録を保存（テキスト）</button>
+<details><summary>教員向け　到達範囲</summary>第1時は照明の設計と計測。第2時は手計算10分、反復試行15分、観察または仮定の変更15分、説明10分。模擬だけで判定・欠測処理・モデル比較を評価できる。端末タイマーの入出力、カメラの明暗、現地の行列観察は各々別に記録する。模擬成功を実機での達成と扱わない。センサーの誤差、フィードバックの効果、仮定の限界を記録と結び付けて評価する。</details></article></main>
+<script type="module" src="lab.mjs"></script></html>
