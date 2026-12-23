@@ -5,7 +5,7 @@
   "lessons": 6,
   "sources": {
     "glossary.lock.json": "4b1644660081b25512752f3582e28d09baf74f900d3fa3a73c90e7c34953405a",
-    "story/terms.tsv": "c6648c519d68e00de0e678fd2b31a7cea2278125da0319f0583d9edea589d943",
+    "story/terms.tsv": "a42cb4a44b8783ca351e7d33903cc3c165d23490f1684d9bed47a715f0cdc123",
     "scripts/glossary.ts": "a53112b55acc17d0193bcccf52a4215096c04f3ecd2bff52ccc08e71cb863ce0",
     "scripts/load-specialist.mjs": "ecc91256912e450c67085abf407866f11d050c34d2d11977d4c0ae2b67918865",
     "scripts/specialist-glossary.mjs": "804eb6c3cd1a95ef1dc04f1b54a8bfd9e604c25404d8aba8faec2a2af0bd49c3",
@@ -42,7 +42,7 @@
     "exercises/talk/practice.ts": "9ce67798c99fd6053dcf2f5fd08358195d83c40afae32c2106e50a50a7a6f47e"
   },
   "files": {
-    "../glossary.html": "dcb392dbac5ad5276c824db982c2b7c66926ea4f9100ecf91f1b5a5863d09155",
+    "../glossary.html": "2d9b1fceeaf2b5a69f419e900bda999b82cb5816f57e18b58ffae0634a1d7d0e",
     "scripts/state-design-model.html": "214a659a4bbf112ca008be236d365a67912d8c55dbf686ea865214c7dd0efde0",
     "scripts/state-design-scope.html": "d7390f210d773f5f304158aa8805f7784ce09e457ee664ad028a6c560288e163",
     "scripts/state-design-lists.html": "0ded9ebc51f98002ae0b8b6b829104a9f3a5c7c4580a8ae6c14f7ae81c218d34",
