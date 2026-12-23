@@ -25,13 +25,17 @@ with sync_playwright() as pw:
     page.route(project+'*',lambda r:r.fulfill(path=Path(__file__).resolve().parents[1]/'docs/algorithms/observe.sb3',
                                                 content_type='application/octet-stream'))
     page.goto(editor,wait_until='domcontentloaded',timeout=90000)
+    # An official extension opens without a review, however old its version; a review would wait here.
     page.wait_for_function("()=>window.vm?.runtime?.getTargetForStage()?.variables['方式']",timeout=90000)
     expected = [[3,4,[3,1,3,2]],[1,1,[1,2,3,3]],[-1,6,[1,2,3,3]]]
     for n,result in enumerate(expected,1):
         value = play(page,n)
         print('baseline',n,value,flush=True)
         assert value == result
-    page.locator('.tw-operation-launcher').click()
+    # コード → データ構造の観察 → 引出しで表示
+    page.get_by_text('コード',exact=True).first.click()
+    page.locator('.tw-edit-menu__command',has_text='データ構造の観察').click()
+    page.get_by_text('引出しで表示',exact=True).click()
     panel = page.locator('#tw-operation-history')
     panel.locator('#name').fill('A')
     for n,result in enumerate(expected,1):
@@ -42,6 +46,7 @@ with sync_playwright() as pw:
         events = panel.locator('#events option')
         print('events',n,events.all_text_contents(),flush=True)
         assert events.count() >= [6,3,17][n-1]
+        panel.get_by_role('tab',name='履歴',exact=True).click()
         panel.locator('#events').select_option(index=1)
         expect(panel.locator('#seek')).to_have_value('1')
         panel.locator('#play').click()
