@@ -106,7 +106,7 @@
   </section>
   <section class="unit" id="scope">
     <h2>2. どの対象が持つか</h2>
-<figure><img src="images/lesson/scope.svg" width="480" height="360" loading="lazy" alt="全体の得点・ステージと各スプライト。星の寿命・スプライト専用。同じ名前でも・変数の持ち主を確かめる。"><figcaption>値が見える範囲</figcaption></figure>
+<figure><img src="images/lesson/scope.svg" width="480" height="262" loading="lazy" alt="得点は全体で一つだけ持ち、三つの星が同じ値を読む。寿命は星ごとに2秒、4秒、3秒と別々の値を持つ。"><figcaption>値が見える範囲</figcaption></figure>
     <p>得点を共有するのは自然だけど、各星の寿命を一つの変数にすると、別の星の寿命を上書きしてしまう。</p>
     <p>全体のルールを表す状態は全体へ。個々の星だけの状態はスプライト専用の変数にする。クローンはローカル変数をそれぞれ持てる。</p>
     <p><strong>練習</strong> 変数パネルでステージの「得点」と「星の個体」の「寿命」を見比べる。</p>
@@ -114,7 +114,7 @@
   </section>
   <section class="unit" id="lists">
     <h2>3. リストに順番を残す</h2>
-<figure><img src="images/lesson/lists.svg" width="480" height="360" loading="lazy" alt="得点・合計を一つの値に。取得順・青 → 黄 → 緑。リスト・1 番目から順に残す。"><figcaption>一つの値と順序のある記録</figcaption></figure>
+<figure><img src="images/lesson/lists.svg" width="480" height="230" loading="lazy" alt="取得するたびに、変数の得点は0、1、2、3と上書きされる。リストには取得1、取得2、取得3が末尾へ順に追加される。"><figcaption>一つの値と順序のある記録</figcaption></figure>
     <p>最後だけ欲しいなら変数一つで足りる。取った順を後で見たいなら、リストに項目を一つずつ追加する。</p>
     <p>Aを3回押すと得点は3、取得記録は3項目。得点と記録は目的が違うので、リストの長さと点数を同じ意味だと決めつけない。</p>
     <p><strong>練習</strong> Aを3回押し、取得記録の項目数と順番を確認する。</p>
@@ -138,7 +138,7 @@
   </section>
   <section class="unit" id="clones">
     <h2>6. クローンの個体差を見る</h2>
-<figure><img src="images/lesson/clones.svg" width="480" height="360" loading="lazy" alt="全体・得点を共有。先に出た星・残り 1 秒。後から出た星・残り 2 秒。"><figcaption>同時に出た星の違い</figcaption></figure>
+<figure><img src="images/lesson/clones.svg" width="480" height="262" loading="lazy" alt="親の寿命を2にして一つ目を複製し、4に変えて二つ目を複製する。一つ目は2秒、二つ目は4秒で消え、親を変えても一つ目の寿命は変わらない。"><figcaption>同時に出た星の違い</figcaption></figure>
     <p>作るときに元スプライトの寿命を決めると、クローンはその時点のスプライト専用変数の値を引き継ぐ。</p>
     <p>Gで寿命の違う星を出す。寿命が短い星が先に消える。別の星を作っても、先に作ったクローンのローカル値はそのままだ。</p>
     <p><strong>練習</strong> Gを一度押し、左の星が先に消え、最後に三つとも消えることを観察する。</p>

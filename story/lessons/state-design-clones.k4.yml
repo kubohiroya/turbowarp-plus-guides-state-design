@@ -74,8 +74,8 @@ scenes:
           - "の値を引き継ぐ。"
         figure:
           asset: figure_state_design_clones
-          alt: "クローンの個体差を見るの説明図"
-          caption: "クローンの個体差を見る"
+          alt: "親の寿命を2にして一つ目を複製し、4に変えて二つ目を複製する。一つ目は2秒、二つ目は4秒で消え、親を変えても一つ目の寿命は変わらない。"
+          caption: "作った時の値を、それぞれが持つ"
         waitFor: advance
     - Pura.say:
         styles: [pura]
