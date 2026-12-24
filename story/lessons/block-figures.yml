@@ -17,14 +17,6 @@ figures:
       highlight: [{opcode: setvariableto, label: 得点}, {opcode: deletealloflist}]
       caption: Rの初期化（赤い枠：得点を0にする・取得記録のすべてを削除する）
       alt: 「rキーが押されたとき」の台本。「得点を0にする」と「取得記録のすべてを削除する」が赤い枠で囲まれています。
-    - anchors: [practice-2]
-      file: model-take.svg
-      project: docs/work/state-design-model-4.0.sb3
-      target: 講座：値は何を表す？
-      parts: [{script: {opcode: whenkeypressed, label: a}}, {script: {opcode: whenkeypressed, label: g}}]
-      highlight: [{opcode: changevariableby, label: 得点}, {opcode: addtolist, label: 取得記録}]
-      caption: Aで変わる二つ（赤い枠）。下のGだけが寿命を書く
-      alt: 上はAの台本で「得点を1ずつ変える」と「取得記録に追加する」が赤い枠です。下はGの台本で、寿命を2や4にするのはこちらだけです。
   owners:
     - anchors: [practice-1]
       file: owners-roles.svg

@@ -130,87 +130,95 @@
 <span class="ln" id="L130">130</span>        anchor: practice-2
 <span class="ln" id="L131">131</span>        point: {block: reset}
 <span class="ln" id="L132">132</span>        text: Rの後にAを三回実行し、得点3と記録三件を確認しよう。値の変更を、実行した担当に対応させる。
-<span class="ln" id="L133">133</span>        waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#state-design-owners--practice-3">会話で読む</a><span class="ln" id="L134">134</span>    - Moko.say:
-<span class="ln" id="L135">135</span>        styles: [moko]
-<span class="ln" id="L136">136</span>        anchor: practice-3
-<span class="ln" id="L137">137</span>        text: 表示係へさらに加点を置くと二重更新になるので、表示と更新を分ける理由を説明するね。
-<span class="ln" id="L138">138</span>        waitFor: advance
-</div><span class="ln" id="L139">139</span>    - broadcastMessageAndWait: 講座の操作を確かめる
-<span class="ln" id="L140">140</span>    - goto: more
-<span class="ln" id="L141">141</span><span id="scene-more"></span>  more:
-<span class="ln" id="L142">142</span>    # 4 補足
-<span class="ln" id="L143">143</span>    - stage: board
-<span class="ln" id="L144">144</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L145">145</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L146">146</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L147">147</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="question"><a class="say" href="../../talk-lessons/index.html#state-design-owners--question">会話で読む</a><span class="ln" id="L148">148</span>    - Pura.say:
-<span class="ln" id="L149">149</span>        styles: [pura]
-<span class="ln" id="L150">150</span>        anchor: question
-<span class="ln" id="L151">151</span>        text: |-
-<span class="ln" id="L152">152</span>          この場面で試すなら、どちら？
-<span class="ln" id="L153">153</span>          A：表示するたびにも点数を増やす
-<span class="ln" id="L154">154</span>          B：加点は収集処理、表示は読み取り
-<span class="ln" id="L155">155</span>          自分の答えを考えてから、ステージをクリックして説明を読もう。
-<span class="ln" id="L156">156</span>        waitFor: advance
-</div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#state-design-owners--explanation">会話で読む</a><span class="ln" id="L157">157</span>    - Pura.say:
-<span class="ln" id="L158">158</span>        styles: [pura]
-<span class="ln" id="L159">159</span>        anchor: explanation
-<span class="ln" id="L160">160</span>        text: B。読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
-<span class="ln" id="L161">161</span>        waitFor: advance
-</div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#state-design-owners--caution-0">会話で読む</a><span class="ln" id="L162">162</span>    - Pura.say:
-<span class="ln" id="L163">163</span>        styles: [pura]
-<span class="ln" id="L164">164</span>        anchor: caution-0
-<span class="ln" id="L165">165</span>        text: 担当を一つにするとは、全ての処理を一つの巨大なスクリプトへまとめることではない。更新の入口を整理する。
-<span class="ln" id="L166">166</span>        waitFor: advance
-</div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#state-design-owners--caution-1">会話で読む</a><span class="ln" id="L167">167</span>    - Moko.say:
-<span class="ln" id="L168">168</span>        styles: [moko]
-<span class="ln" id="L169">169</span>        anchor: caution-1
-<span class="ln" id="L170">170</span>        text: イベントや関数で更新を依頼する場合も、誰が最終的に値を書き換えるかを追えるようにする。
-<span class="ln" id="L171">171</span>        waitFor: advance
-</div><span class="ln" id="L172">172</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#state-design-owners--takeaway">会話で読む</a><span class="ln" id="L173">173</span>    - Moko.say:
-<span class="ln" id="L174">174</span>        styles: [moko]
-<span class="ln" id="L175">175</span>        anchor: takeaway
-<span class="ln" id="L176">176</span>        text: |-
-<span class="ln" id="L177">177</span>          操作した場所と結果を自分で確かめるね。
-<span class="ln" id="L178">178</span>          読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
-<span class="ln" id="L179">179</span>        waitFor: advance
-</div><span class="ln" id="L180">180</span>bubbleStyles:
-<span class="ln" id="L181">181</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L182">182</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L183">183</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L184">184</span>textStyles:
-<span class="ln" id="L185">185</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L186">186</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L187">187</span>assets:
-<span class="ln" id="L188">188</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
-<span class="ln" id="L189">189</span>  blocks_owners_roles:
-<span class="ln" id="L190">190</span>    kind: image
-<span class="ln" id="L191">191</span>    file: figures/blocks/owners-roles.svg
-<span class="ln" id="L192">192</span>    delivery: embedded
-<span class="ln" id="L193">193</span>    loading: eager
-<span class="ln" id="L194">194</span>    retention: story
-<span class="ln" id="L195">195</span>  figure_state_design_owners:
-<span class="ln" id="L196">196</span>    kind: image
-<span class="ln" id="L197">197</span>    file: figures/owners.svg
-<span class="ln" id="L198">198</span>    delivery: embedded
-<span class="ln" id="L199">199</span>    loading: eager
-<span class="ln" id="L200">200</span>    retention: story
-<span class="ln" id="L201">201</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L202">202</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L203">203</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L204">204</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L205">205</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L206">206</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L207">207</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L208">208</span>cover: { backdrop: board }
-<span class="ln" id="L209">209</span>controls:
-<span class="ln" id="L210">210</span>  keymaps:
-<span class="ln" id="L211">211</span>    tutorial:
-<span class="ln" id="L212">212</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L213">213</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L214">214</span>      ArrowUp: history.previousScene
-<span class="ln" id="L215">215</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L133">133</span>        figure:
+<span class="ln" id="L134">134</span>          asset: result_owners_practice_2
+<span class="ln" id="L135">135</span>          alt: &quot;得点は3、取得記録は「取得:1」「取得:2」「取得:3」の3件。&quot;
+<span class="ln" id="L136">136</span>          caption: &quot;Rの後にAを3回：得点3、記録3件&quot;
+<span class="ln" id="L137">137</span>        waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#state-design-owners--practice-3">会話で読む</a><span class="ln" id="L138">138</span>    - Moko.say:
+<span class="ln" id="L139">139</span>        styles: [moko]
+<span class="ln" id="L140">140</span>        anchor: practice-3
+<span class="ln" id="L141">141</span>        text: 表示係へさらに加点を置くと二重更新になるので、表示と更新を分ける理由を説明するね。
+<span class="ln" id="L142">142</span>        waitFor: advance
+</div><span class="ln" id="L143">143</span>    - broadcastMessageAndWait: 講座の操作を確かめる
+<span class="ln" id="L144">144</span>    - goto: more
+<span class="ln" id="L145">145</span><span id="scene-more"></span>  more:
+<span class="ln" id="L146">146</span>    # 4 補足
+<span class="ln" id="L147">147</span>    - stage: board
+<span class="ln" id="L148">148</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L149">149</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L150">150</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L151">151</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="question"><a class="say" href="../../talk-lessons/index.html#state-design-owners--question">会話で読む</a><span class="ln" id="L152">152</span>    - Pura.say:
+<span class="ln" id="L153">153</span>        styles: [pura]
+<span class="ln" id="L154">154</span>        anchor: question
+<span class="ln" id="L155">155</span>        text: |-
+<span class="ln" id="L156">156</span>          この場面で試すなら、どちら？
+<span class="ln" id="L157">157</span>          A：表示するたびにも点数を増やす
+<span class="ln" id="L158">158</span>          B：加点は収集処理、表示は読み取り
+<span class="ln" id="L159">159</span>          自分の答えを考えてから、ステージをクリックして説明を読もう。
+<span class="ln" id="L160">160</span>        waitFor: advance
+</div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#state-design-owners--explanation">会話で読む</a><span class="ln" id="L161">161</span>    - Pura.say:
+<span class="ln" id="L162">162</span>        styles: [pura]
+<span class="ln" id="L163">163</span>        anchor: explanation
+<span class="ln" id="L164">164</span>        text: B。読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
+<span class="ln" id="L165">165</span>        waitFor: advance
+</div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#state-design-owners--caution-0">会話で読む</a><span class="ln" id="L166">166</span>    - Pura.say:
+<span class="ln" id="L167">167</span>        styles: [pura]
+<span class="ln" id="L168">168</span>        anchor: caution-0
+<span class="ln" id="L169">169</span>        text: 担当を一つにするとは、全ての処理を一つの巨大なスクリプトへまとめることではない。更新の入口を整理する。
+<span class="ln" id="L170">170</span>        waitFor: advance
+</div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#state-design-owners--caution-1">会話で読む</a><span class="ln" id="L171">171</span>    - Moko.say:
+<span class="ln" id="L172">172</span>        styles: [moko]
+<span class="ln" id="L173">173</span>        anchor: caution-1
+<span class="ln" id="L174">174</span>        text: イベントや関数で更新を依頼する場合も、誰が最終的に値を書き換えるかを追えるようにする。
+<span class="ln" id="L175">175</span>        waitFor: advance
+</div><span class="ln" id="L176">176</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#state-design-owners--takeaway">会話で読む</a><span class="ln" id="L177">177</span>    - Moko.say:
+<span class="ln" id="L178">178</span>        styles: [moko]
+<span class="ln" id="L179">179</span>        anchor: takeaway
+<span class="ln" id="L180">180</span>        text: |-
+<span class="ln" id="L181">181</span>          操作した場所と結果を自分で確かめるね。
+<span class="ln" id="L182">182</span>          読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
+<span class="ln" id="L183">183</span>        waitFor: advance
+</div><span class="ln" id="L184">184</span>bubbleStyles:
+<span class="ln" id="L185">185</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L186">186</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L187">187</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L188">188</span>textStyles:
+<span class="ln" id="L189">189</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L190">190</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L191">191</span>assets:
+<span class="ln" id="L192">192</span>  result_owners_practice_2:
+<span class="ln" id="L193">193</span>    kind: image
+<span class="ln" id="L194">194</span>    file: figures/results/owners-practice-2.svg
+<span class="ln" id="L195">195</span>    delivery: embedded
+<span class="ln" id="L196">196</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+<span class="ln" id="L197">197</span>  blocks_owners_roles:
+<span class="ln" id="L198">198</span>    kind: image
+<span class="ln" id="L199">199</span>    file: figures/blocks/owners-roles.svg
+<span class="ln" id="L200">200</span>    delivery: embedded
+<span class="ln" id="L201">201</span>    loading: eager
+<span class="ln" id="L202">202</span>    retention: story
+<span class="ln" id="L203">203</span>  figure_state_design_owners:
+<span class="ln" id="L204">204</span>    kind: image
+<span class="ln" id="L205">205</span>    file: figures/owners.svg
+<span class="ln" id="L206">206</span>    delivery: embedded
+<span class="ln" id="L207">207</span>    loading: eager
+<span class="ln" id="L208">208</span>    retention: story
+<span class="ln" id="L209">209</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L210">210</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L211">211</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L212">212</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L213">213</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L214">214</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L215">215</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L216">216</span>cover: { backdrop: board }
+<span class="ln" id="L217">217</span>controls:
+<span class="ln" id="L218">218</span>  keymaps:
+<span class="ln" id="L219">219</span>    tutorial:
+<span class="ln" id="L220">220</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L221">221</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L222">222</span>      ArrowUp: history.previousScene
+<span class="ln" id="L223">223</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

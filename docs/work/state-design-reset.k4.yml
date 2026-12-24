@@ -126,6 +126,10 @@ scenes:
         anchor: practice-2
         point: {block: score}
         text: もう一度Aを実行し、1点・一件から始まることを確認しよう。初期化の後にどの処理を呼ぶかも確認する。
+        figure:
+          asset: result_reset_practice_2
+          alt: "Rの前は得点2、記録2件。Rの後にAを1回実行すると、得点1、記録1件。"
+          caption: "初期化の後は、1点・1件から始まる"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -180,6 +184,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_reset_practice_2:
+    kind: image
+    file: figures/results/reset-practice-2.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_reset_take:
     kind: image

@@ -125,9 +125,9 @@ scenes:
         point: {block: score}
         text: Aを一回実行すると、得点は1、取得記録は「取得:1」の一件になる。寿命が勝手に変わっていないことも確認しよう。
         figure:
-          asset: blocks_model_take
-          alt: "上はAの台本で「得点を1ずつ変える」と「取得記録に追加する」が赤い枠です。下はGの台本で、寿命を2や4にするのはこちらだけです。"
-          caption: "Aで変わる二つ（赤い枠）。下のGだけが寿命を書く"
+          asset: result_model_practice_2
+          alt: "得点は1、寿命は2、取得記録は「取得:1」の1件。"
+          caption: "Aを1回実行した後：得点は1、記録は1件、寿命は2のまま"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -182,16 +182,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_model_practice_2:
+    kind: image
+    file: figures/results/model-practice-2.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_model_reset:
     kind: image
     file: figures/blocks/model-reset.svg
-    delivery: embedded
-    loading: eager
-    retention: story
-  blocks_model_take:
-    kind: image
-    file: figures/blocks/model-take.svg
     delivery: embedded
     loading: eager
     retention: story
