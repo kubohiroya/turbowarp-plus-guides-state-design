@@ -121,6 +121,10 @@ scenes:
         styles: [pura]
         anchor: practice-2
         text: 左の星が約2秒、右の星が約4秒で消えることを観察しよう。二つ目を作るときに、先の星の寿命は書き換わらない。
+        figure:
+          asset: result_clones_practice_2
+          alt: "Gの約1秒後は左右に星が一つずつ。約3秒後は右の星だけが残っている。親の寿命は4。"
+          caption: "約2秒で左が消え、右はまだ残っている"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -180,6 +184,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_clones_practice_2:
+    kind: image
+    file: figures/results/clones-practice-2.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_clones_g:
     kind: image

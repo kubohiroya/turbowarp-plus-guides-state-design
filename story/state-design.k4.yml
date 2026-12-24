@@ -183,9 +183,9 @@ scenes:
           block: score
         text: Aを一回実行すると、得点は1、取得記録は「取得:1」の一件になる。寿命が勝手に変わっていないことも確認しよう。
         figure:
-          asset: blocks_model_take
-          alt: 上はAの台本で「得点を1ずつ変える」と「取得記録に追加する」が赤い枠です。下はGの台本で、寿命を2や4にするのはこちらだけです。
-          caption: Aで変わる二つ（赤い枠）。下のGだけが寿命を書く
+          asset: result_model_practice_2
+          alt: 得点は1、寿命は2、取得記録は「取得:1」の1件。
+          caption: Aを1回実行した後：得点は1、記録は1件、寿命は2のまま
         waitFor: advance
     - Moko.say:
         styles:
@@ -624,6 +624,10 @@ scenes:
         point:
           block: score
         text: Aのかたまりを二回クリックするね。得点2、リストは「取得:1」「取得:2」の順になる。
+        figure:
+          asset: result_lists_practice_1
+          alt: 得点は2、取得記録は1番目が「取得:1」、2番目が「取得:2」。
+          caption: Aを2回実行した後：現在の値と、順に残る記録
         waitFor: advance
     - Pura.say:
         styles:
@@ -877,6 +881,10 @@ scenes:
         point:
           block: reset
         text: Rの後にAを三回実行し、得点3と記録三件を確認しよう。値の変更を、実行した担当に対応させる。
+        figure:
+          asset: result_owners_practice_2
+          alt: 得点は3、取得記録は「取得:1」「取得:2」「取得:3」の3件。
+          caption: Rの後にAを3回：得点3、記録3件
         waitFor: advance
     - Moko.say:
         styles:
@@ -1109,6 +1117,10 @@ scenes:
         point:
           block: score
         text: もう一度Aを実行し、1点・一件から始まることを確認しよう。初期化の後にどの処理を呼ぶかも確認する。
+        figure:
+          asset: result_reset_practice_2
+          alt: Rの前は得点2、記録2件。Rの後にAを1回実行すると、得点1、記録1件。
+          caption: 初期化の後は、1点・1件から始まる
         waitFor: advance
     - Moko.say:
         styles:
@@ -1334,6 +1346,10 @@ scenes:
           - pura
         anchor: state-design-clones__practice-2
         text: 左の星が約2秒、右の星が約4秒で消えることを観察しよう。二つ目を作るときに、先の星の寿命は書き換わらない。
+        figure:
+          asset: result_clones_practice_2
+          alt: Gの約1秒後は左右に星が一つずつ。約3秒後は右の星だけが残っている。親の寿命は4。
+          caption: 約2秒で左が消え、右はまだ残っている
         waitFor: advance
     - Moko.say:
         styles:
@@ -1438,15 +1454,13 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  result_model_practice_2:
+    kind: image
+    file: lessons/figures/results/model-practice-2.svg
+    delivery: embedded
   blocks_model_reset:
     kind: image
     file: lessons/figures/blocks/model-reset.svg
-    delivery: embedded
-    loading: eager
-    retention: story
-  blocks_model_take:
-    kind: image
-    file: lessons/figures/blocks/model-take.svg
     delivery: embedded
     loading: eager
     retention: story
@@ -1462,6 +1476,10 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_lists_practice_1:
+    kind: image
+    file: lessons/figures/results/lists-practice-1.svg
+    delivery: embedded
   blocks_lists_take:
     kind: image
     file: lessons/figures/blocks/lists-take.svg
@@ -1480,6 +1498,10 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_owners_practice_2:
+    kind: image
+    file: lessons/figures/results/owners-practice-2.svg
+    delivery: embedded
   blocks_owners_roles:
     kind: image
     file: lessons/figures/blocks/owners-roles.svg
@@ -1492,6 +1514,10 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_reset_practice_2:
+    kind: image
+    file: lessons/figures/results/reset-practice-2.svg
+    delivery: embedded
   blocks_reset_take:
     kind: image
     file: lessons/figures/blocks/reset-take.svg
@@ -1510,6 +1536,10 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_clones_practice_2:
+    kind: image
+    file: lessons/figures/results/clones-practice-2.svg
+    delivery: embedded
   blocks_clones_g:
     kind: image
     file: lessons/figures/blocks/clones-g.svg

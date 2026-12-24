@@ -112,6 +112,10 @@ scenes:
         anchor: practice-1
         point: {block: score}
         text: Aのかたまりを二回クリックするね。得点2、リストは「取得:1」「取得:2」の順になる。
+        figure:
+          asset: result_lists_practice_1
+          alt: "得点は2、取得記録は1番目が「取得:1」、2番目が「取得:2」。"
+          caption: "Aを2回実行した後：現在の値と、順に残る記録"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -180,6 +184,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_lists_practice_1:
+    kind: image
+    file: figures/results/lists-practice-1.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_lists_take:
     kind: image
