@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "title": "プラとモコの変数・リストと状態の設計講座",
-  "issue": "kubohiroya/turbowarp-plus-guides-intro#5",
+  "issue": "kubohiroya/turbowarp-plus-guides-editor#5",
   "app": {
     "formatVersion": 1,
     "repository": "kubohiroya/turbowarp-kamishibai-app",
@@ -27,7 +27,7 @@
   "sources": {
     "scripts/build.ts": "92ae4af63b1ffe125769102d963d3d8cec7906764039a995106958503ae815af",
     "scripts/kamishibai-loader.ts": "e4a9618a3547ea9e7807b8c9af78e6a586b10daa2cdf9378d313d67d126845eb",
-    "scripts/build-dsl-lessons.ts": "1e0f3523a906476e20ba79db8fdf5b2115675c09c3dea751af7327b113a6b571",
+    "scripts/build-dsl-lessons.ts": "8ba33e8349e97cc359c98ce01338e327ad2a077a35cbc7201a13a28b6ef1de7e",
     "scripts/lesson-dsl.ts": "eed3485a8c594de0be75649d62546563db78c10e52b952b62d79287d0e87704c",
     "story/course.json": "e5ecaed06472f2d2ccba7b18f6dfb7536f7f47cdc414c3028c2251a9fd621d40",
     "story/lessons/state-design-model.k4.yml": "b12a22eb7eb37a8c9b45091fa22a05219dc7e976f4bfd2153735ebddf67b64bc",
