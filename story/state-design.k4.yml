@@ -345,8 +345,8 @@ scenes:
           - してしまう。
         figure:
           asset: figure_state_design_scope
-          alt: どの対象が持つかの説明図
-          caption: どの対象が持つか
+          alt: 得点は全体で一つだけ持ち、三つの星が同じ値を読む。寿命は星ごとに2秒、4秒、3秒と別々の値を持つ。
+          caption: 全体で一つか、星ごとに一つか
         waitFor: advance
     - Pura.say:
         styles:
@@ -564,8 +564,8 @@ scenes:
           - する。
         figure:
           asset: figure_state_design_lists
-          alt: リストに順番を残すの説明図
-          caption: リストに順番を残す
+          alt: 取得するたびに、変数の得点は0、1、2、3と上書きされる。リストには取得1、取得2、取得3が末尾へ順に追加される。
+          caption: 今の値は一つ、記録は順番に増える
         waitFor: advance
     - Pura.say:
         styles:
@@ -1264,8 +1264,8 @@ scenes:
           - の値を引き継ぐ。
         figure:
           asset: figure_state_design_clones
-          alt: クローンの個体差を見るの説明図
-          caption: クローンの個体差を見る
+          alt: 親の寿命を2にして一つ目を複製し、4に変えて二つ目を複製する。一つ目は2秒、二つ目は4秒で消え、親を変えても一つ目の寿命は変わらない。
+          caption: 作った時の値を、それぞれが持つ
         waitFor: advance
     - Pura.say:
         styles:

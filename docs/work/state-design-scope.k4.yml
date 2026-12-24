@@ -76,8 +76,8 @@ scenes:
           - "してしまう。"
         figure:
           asset: figure_state_design_scope
-          alt: "どの対象が持つかの説明図"
-          caption: "どの対象が持つか"
+          alt: "得点は全体で一つだけ持ち、三つの星が同じ値を読む。寿命は星ごとに2秒、4秒、3秒と別々の値を持つ。"
+          caption: "全体で一つか、星ごとに一つか"
         waitFor: advance
     - Pura.say:
         styles: [pura]
