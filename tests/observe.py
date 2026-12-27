@@ -32,10 +32,10 @@ with sync_playwright() as pw:
         value = play(page,n)
         print('baseline',n,value,flush=True)
         assert value == result
-    # コード → データ構造の観察 → 引出しで表示
-    page.get_by_text('コード',exact=True).first.click()
-    page.locator('.tw-edit-menu__command',has_text='データ構造の観察').click()
-    page.get_by_text('引出しで表示',exact=True).click()
+    # パネル → データ構造の観察 → 引出しで表示
+    page.get_by_text('パネル',exact=True).first.click()
+    page.get_by_role('button',name='データ構造の観察').click()
+    page.get_by_role('menuitemradio',name='引出しで表示').click()
     panel = page.locator('#tw-operation-history')
     panel.locator('#name').fill('A')
     for n,result in enumerate(expected,1):
