@@ -23,5 +23,5 @@ jobs:
           python-version: '3.12'
       - run: node tests/control.mjs
       - run: pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m playwright install --with-deps --only-shell chromium
       - run: python tests/control.py
