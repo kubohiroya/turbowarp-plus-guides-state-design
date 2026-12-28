@@ -1,0 +1,184 @@
+# 目次と用語索引の英訳。ja を原文（story の各台本、story/terms.tsv）と照合します。
+title:
+  ja: プラとモコの変数・リストと状態の設計講座
+  en: Variables, lists and state with Pura and Moko
+summary:
+  ja: 値の持ち主・書き手・初期化・クローンへの引き継ぎを、実際の変数とリストで確かめます。
+  en: Use real variables and lists to see who owns a value, who writes it, how it is reset and what clones inherit.
+units:
+  state-design-model:
+    title:
+      ja: 変数・リストと状態の設計：値は何を表す？
+      en: "Variables, lists and state: What does the value stand for?"
+    summary:
+      ja: 状態を名前・意味・持ち主・初期値に分け、操作による変化を説明できます。
+      en: Describe state by its name, meaning, owner and starting value, and explain how operations change it.
+  state-design-scope:
+    title:
+      ja: 変数・リストと状態の設計：どの対象が持つか
+      en: "Variables, lists and state: Which one owns it?"
+    summary:
+      ja: 作品全体で共有する値とスプライト専用の値を区別し、参照範囲を確認できます。
+      en: Tell values shared by the whole project from values that belong to one sprite, and check where they can be used.
+  state-design-lists:
+    title:
+      ja: 変数・リストと状態の設計：リストに順番を残す
+      en: "Variables, lists and state: Keep the order in a list"
+    summary:
+      ja: 一つの現在値と複数件の記録を区別し、リストの順番と件数を確認できます。
+      en: Tell one current value from a record of several items, and check the order and length of a list.
+  state-design-owners:
+    title:
+      ja: 変数・リストと状態の設計：書き換える担当を決める
+      en: "Variables, lists and state: Decide who writes the value"
+    summary:
+      ja: 値を表示する処理と書き換える処理を分け、更新する担当を絞れます。
+      en: Separate scripts that show a value from scripts that change it, and narrow down who updates it.
+  state-design-reset:
+    title:
+      ja: 変数・リストと状態の設計：いつ初期化するか
+      en: "Variables, lists and state: When do you reset it?"
+    summary:
+      ja: 開始・やり直しで初期化する値と残す値を決め、同じ条件から再実行できます。
+      en: Decide which values to reset and which to keep when starting or restarting, and run again from the same conditions.
+  state-design-clones:
+    title:
+      ja: 変数・リストと状態の設計：クローンの個体差を見る
+      en: "Variables, lists and state: See how clones differ"
+    summary:
+      ja: クローンが引き継ぐ専用変数と、その後の個体ごとの状態を観察できます。
+      en: Watch the sprite variables a clone inherits, and how each clone keeps its own state afterwards.
+terms:
+  state:
+    term:
+      ja: 状態
+      en: state
+    definition:
+      ja: 今どうなっているかを表す情報。ゲームなら今の得点や、星が消えるまでの時間など。
+      en: Information about how things are now. In a game, it can be the current score or the time until a star disappears.
+  owner:
+    term:
+      ja: 持ち主
+      en: owner
+    definition:
+      ja: その値を持っている対象。作品全体で一つの値を持つ場合と、星ごとに別の値を持つ場合がある。
+      en: What holds a value. There may be one value for the whole project, or a separate one for each star.
+  initial:
+    term:
+      ja: 初期値
+      en: starting value
+    definition:
+      ja: 処理を始めるときの値。例えば、試合を始めるときの得点を0と決めておく。
+      en: The value when something begins. For example, you decide that the score is 0 at the start of a game.
+  initialize:
+    term:
+      ja: 初期化
+      en: initialize
+    definition:
+      ja: 処理を始められるように、変数などを決めた値にそろえること。
+      en: To set variables and other things to chosen values so that a script is ready to start.
+  scope:
+    term:
+      ja: スコープ
+      en: scope
+    definition:
+      ja: ある変数を名前で指定して使える範囲。作品全体で使うか、特定のスプライトの中で使うかを決める。
+      en: Where you can use a variable by its name. It decides whether the whole project or just one sprite can use it.
+  share:
+    term:
+      ja: 共有
+      en: share
+    definition:
+      ja: 複数の対象が同じ値を使うこと。一方が値を書き換えると、もう一方からも新しい値が見える。
+      en: When several things use the same value. If one of them changes it, the others see the new value too.
+  global:
+    term:
+      ja: グローバル変数
+      en: global variable
+    definition:
+      ja: ステージや各スプライト、クローンが共通で使う変数。全員の合計得点などに使える。
+      en: A variable that the Stage, every sprite and every clone use in common. It works for things like everyone's total score.
+  local:
+    term:
+      ja: ローカル変数
+      en: local variable
+    definition:
+      ja: この講座では特定のスプライト専用の変数。クローンを作ると、その時点の値を引き継いで別々に持つ。
+      en: In this course, a variable that belongs to one sprite only. When you make a clone, it inherits the value at that moment and keeps its own.
+  private:
+    term:
+      ja: 専用変数
+      en: variable for this sprite only
+    definition:
+      ja: 特定のスプライトに持たせる変数。星ごとに寿命を変えたいときなどに使う。
+      en: A variable you give to one particular sprite. Use it when you want each star to have a different lifetime, for example.
+  clone:
+    term:
+      ja: クローン
+      en: clone
+    definition:
+      ja: 作品の実行中に作るスプライトの分身。元と同じコードを使いながら、別の位置や寿命を持てる。
+      en: A copy of a sprite made while the project is running. It uses the same code as the original, but can have its own position and lifetime.
+  script:
+    term:
+      ja: スクリプト
+      en: script
+    definition:
+      ja: ブロックをつないで作るひとまとまりの手順。同じスプライトにいくつも置ける。
+      en: One set of steps made by joining blocks together. A sprite can have as many as you like.
+  read:
+    term:
+      ja: 読み取り
+      en: read
+    definition:
+      ja: 変数の今の値を取り出して使うこと。読むだけなら中の値は変わらない。
+      en: To get the value a variable has now and use it. Just reading doesn't change the value.
+  write:
+    term:
+      ja: 書き込み
+      en: write
+    definition:
+      ja: 計算した得点などを変数に入れること。どの処理がいつ書くかを決めておく。
+      en: To put something, such as a new score, into a variable. Decide which script writes it, and when.
+  update:
+    term:
+      ja: 更新
+      en: update
+    definition:
+      ja: 覚えている値を新しい値に変えること。例えば、星を取るたびに得点を1増やす。
+      en: To change a remembered value to a new one. For example, adding 1 to the score each time you take a star.
+  list:
+    term:
+      ja: リスト
+      en: list
+    definition:
+      ja: 複数の値を順番に並べて覚えておく仕組み。取った星を一個ずつ記録すると、後から順番をたどれる。
+      en: A way to remember several values in order. If you record the stars you take one by one, you can look back at the order later.
+  item:
+    term:
+      ja: 項目
+      en: item
+    definition:
+      ja: 一覧に並ぶものの一つ。リストでは先頭から何番目かを指定して値を取り出せる。
+      en: One of the things in a list. You can get a value by saying how many places from the top it is.
+  current:
+    term:
+      ja: 現在値
+      en: current value
+    definition:
+      ja: 今の時点で入っている値。途中でどう変わったかも知りたいときは、別に記録を残す。
+      en: The value in it right now. If you also want to know how it changed along the way, keep a separate record.
+  resume:
+    term:
+      ja: 再開
+      en: resume
+    definition:
+      ja: 途中で止めたところから続けること。初めからやり直す場合と違い、続きに必要な値を残す。
+      en: To carry on from where you stopped. Unlike starting over, you keep the values needed to go on.
+  green-flag:
+    term:
+      ja: 緑の旗
+      en: green flag
+    definition:
+      ja: 押すと「緑の旗が押されたとき」の処理が始まるボタン。得点などを元に戻すには、そのための命令も必要になる。
+      en: The button that starts the "when green flag clicked" scripts. To put the score and so on back, you also need blocks that do it.

@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "course": "state-design",
+  "app": {
+    "version": "4.0.124",
+    "baseSha256": "b10bc849b7f7c385a184e1eebc3ce777e1de787803cd106f836cb05bb681f4f6",
+    "runtimeSha256": "9fbb0695c5d720e959317eaf4503e23dc340f892d2afb3e986679f59c334c3f3",
+    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.124/dist/builder/generated/dsl4-playback-runtime-extension.js",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "artifacts": [
+    {
+      "filename": "state-design-model-4.0.sb3",
+      "bytes": 89240,
+      "sha256": "71fcf6f02e6238d13e94ddc7e32bc6d59848867e6e3684c220c4b4f88bbff884",
+      "source": "docs/en/work/state-design-model.k4.yml",
+      "sourceSha256": "7d34c01d6368b0b98201cc7aa349aed110ed992850a3727c37ac836933f50a7c",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: What does the value stand for?",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "state-design-scope-4.0.sb3",
+      "bytes": 86035,
+      "sha256": "72dc41fbe873f5399a275ae34bd8e6b5b2f141f92089135fdf6e1241ed481a36",
+      "source": "docs/en/work/state-design-scope.k4.yml",
+      "sourceSha256": "40721ca58d11b6452fd8e6fb18a26883039be3db0e30e77bea2c0324f8b81da9",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: Which one owns it?",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "state-design-lists-4.0.sb3",
+      "bytes": 91494,
+      "sha256": "c07c9817c2a1a3b6cdef6c4419be8087fa367feec0da4669ef151f225f92ee35",
+      "source": "docs/en/work/state-design-lists.k4.yml",
+      "sourceSha256": "dd0159ac2c05f72cf163ce9906daca31a6e735c484cda4d4d2a2bab8efc95c64",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: Keep the order in a list",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "state-design-owners-4.0.sb3",
+      "bytes": 91834,
+      "sha256": "710feb7f5b062e5dbff3f9cc26fde1883ede1ae869d396ff16e3dcad4a236aeb",
+      "source": "docs/en/work/state-design-owners.k4.yml",
+      "sourceSha256": "99b01c8aabc37acc29a6c202eb5e7fd57391216d707e0b0681b6cfe02ea23c0f",
+      "sections": 4,
+      "speeches": 19,
+      "targets": [
+        "Stage",
+        "Lesson: Decide who writes the value",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 1
+    },
+    {
+      "filename": "state-design-reset-4.0.sb3",
+      "bytes": 91557,
+      "sha256": "27b9ae692f460f066c93f2f6e2ce69fdfc1aee5a1851e6f13c6217b00666299b",
+      "source": "docs/en/work/state-design-reset.k4.yml",
+      "sourceSha256": "ced70e317b012726acd1cf43dd642fe4f6578fe9409d3835d42db468072dac3f",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: When do you reset it?",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "state-design-clones-4.0.sb3",
+      "bytes": 92491,
+      "sha256": "7c3a8ba0de38ac514261671b75a63c2ccaa8f21737ef855310e4bdb574a37fc5",
+      "source": "docs/en/work/state-design-clones.k4.yml",
+      "sourceSha256": "b04dc2c1dac47556e8f8d73a9cf2824a03b288d333decc6aa44635bc8856ff22",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: See how clones differ",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "state-design-4.0.sb3",
+      "bytes": 140697,
+      "sha256": "c2e895231e9f476b459b57b41b813040a65dc10b77fa0d9d6e0851a72b9e6697",
+      "source": "docs/en/work/state-design.k4.yml",
+      "sourceSha256": "b64b81b92d9a699d5d0bc9bd076e42c3d55dacdd9d8468bcce7e38d0ed1ef9fb",
+      "sections": 24,
+      "speeches": 109,
+      "targets": [
+        "Stage",
+        "Lesson: What does the value stand for?",
+        "Lesson: Which one owns it?",
+        "Lesson: Keep the order in a list",
+        "Lesson: Decide who writes the value",
+        "Lesson: When do you reset it?",
+        "Lesson: See how clones differ",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 1
+    }
+  ]
+}

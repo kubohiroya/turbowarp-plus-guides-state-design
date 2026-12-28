@@ -10,17 +10,20 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {unzipSync,zipSync,strToU8,strFromU8} from 'fflate';
+import {Catalog,localizeResult,readUnit} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 import {results} from './result-figures.mjs';
 import {render} from './block-svg.mjs';
 import {stageSvg,text,esc} from './stage-svg.mjs';
 const {chromium}=await import('playwright').catch(()=>createRequire(import.meta.url)('playwright'));
 const editor=process.env.PLUS_EDITOR_URL||'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
-const only=new Set(process.argv.slice(2)),round=n=>Math.round(n*10)/10;
+const only=new Set(process.argv.slice(2).filter(a=>!a.startsWith('--'))),round=n=>Math.round(n*10)/10;
 const course=JSON.parse(await fs.readFile('story/course.json','utf8'));
+// --locale=en は、訳した作品（docs/en/work）を動かして story/locales/en に図だけを書く。台本は変えない。
+const locale=process.argv.find(a=>a.startsWith('--locale='))?.slice(9),work=locale?`docs/${locale}/work`:'docs/work';
 
 /** 会話用の作品から、練習用スプライトと必要な変数だけを取り出す。 */
 async function practice(id){
- const files=unzipSync(await fs.readFile(`docs/work/${id}-4.0.sb3`)),project=JSON.parse(strFromU8(files['project.json']));
+ const files=unzipSync(await fs.readFile(`${work}/${id}-4.0.sb3`)),project=JSON.parse(strFromU8(files['project.json']));
  const [stage,...sprites]=project.targets,sprite=sprites.find(t=>Object.keys(t.blocks).length);
  stage.blocks={};stage.comments={};stage.variables={};stage.lists={};sprite.comments={};sprite.layerOrder=1;
  const keep=new Set([stage,sprite].flatMap(t=>[...t.costumes,...t.sounds]).map(a=>a.md5ext));
@@ -28,38 +31,42 @@ async function practice(id){
   assets:Object.fromEntries(Object.entries(files).filter(([n])=>keep.has(n)))};
 }
 /** 変更に使う小さな道具。ブロックは practice.ts で付けた名前か、find で選んだIDで指す。 */
-export function tools(sprite){
+export function tools(sprite,say=v=>v){
  const blocks=sprite.blocks;let n=0;const marks=[];
- const id=(kind,name)=>Object.entries(sprite[kind]).find(([,v])=>v[0]===name)?.[0]??assert.fail('No '+name);
- const api={blocks,marks,mark:k=>(marks.push(k),k),
-  find:(opcode,field,nth=0)=>Object.entries(blocks).filter(([,b])=>b.opcode===opcode&&(!field||Object.values(b.fields).some(f=>f[0]===field)))[nth]?.[0]??assert.fail(opcode+' '+field),
-  set(k,input,value){const v=blocks[k].inputs[input][1];assert.ok(Array.isArray(v),k);v[1]=String(value);return api.mark(k)},
-  read(k,input,name){blocks[k].inputs[input]=[3,[12,name,id('variables',name)],[10,'']];return api.mark(k)},
-  make(opcode,inputs={},fields={}){const k='new'+ ++n;blocks[k]={opcode,next:null,parent:null,inputs,fields,shadow:false,topLevel:false};for(const i of Object.values(inputs))if(typeof i[1]==='string')blocks[i[1]].parent=k;return k},
+ const id=(kind,name)=>Object.entries(sprite[kind]).find(([,v])=>v[0]===say(name))?.[0]??assert.fail('No '+name);
+ const api={blocks,marks,say,mark:k=>(marks.push(k),k),
+  find:(opcode,field,nth=0)=>Object.entries(blocks).filter(([,b])=>b.opcode===opcode&&(!field||Object.values(b.fields).some(f=>f[0]===say(field))))[nth]?.[0]??assert.fail(opcode+' '+field),
+  set(k,input,value){const v=blocks[k].inputs[input][1];assert.ok(Array.isArray(v),k);v[1]=String(say(value));return api.mark(k)},
+  read(k,input,name){blocks[k].inputs[input]=[3,[12,say(name),id('variables',name)],[10,'']];return api.mark(k)},
+  make(opcode,inputs={},fields={}){const words=v=>Array.isArray(v)?v.map(words):say(v),k='new'+ ++n;blocks[k]={opcode,next:null,parent:null,inputs:Object.fromEntries(Object.entries(inputs).map(([i,v])=>[i,words(v)])),fields,shadow:false,topLevel:false};for(const i of Object.values(inputs))if(typeof i[1]==='string')blocks[i[1]].parent=k;return k},
   /** 上下のつながりから外す（中身は残る）。 */
   unhook(k){const b=blocks[k];if(b.parent){const p=blocks[b.parent];if(p.next===k)p.next=b.next;else for(const i of Object.values(p.inputs))if(i[1]===k)i[1]=b.next}if(b.next)blocks[b.next].parent=b.parent;b.next=b.parent=null;return k},
   remove(k){api.unhook(k);delete blocks[k]},
   after(at,k){const b=blocks[k];b.next=blocks[at].next;b.parent=at;if(b.next)blocks[b.next].parent=k;blocks[at].next=k;return k},
   last(k){while(blocks[k].next)k=blocks[k].next;return k},
-  variable:name=>[name,id('variables',name)],
-  rename(kind,from,to){const key=id(kind,from);sprite[kind][key][0]=to;const fix=v=>{if(Array.isArray(v)){if((v[0]===12||v[0]===13)&&v[2]===key)v[1]=to;v.forEach(fix)}};for(const b of Object.values(blocks)){for(const f of Object.values(b.fields))if(f[1]===key)f[0]=to;Object.values(b.inputs).forEach(fix)}},
+  variable:name=>[say(name),id('variables',name)],
+  rename(kind,from,to){const key=id(kind,from);to=say(to);sprite[kind][key][0]=to;const fix=v=>{if(Array.isArray(v)){if((v[0]===12||v[0]===13)&&v[2]===key)v[1]=to;v.forEach(fix)}};for(const b of Object.values(blocks)){for(const f of Object.values(b.fields))if(f[1]===key)f[0]=to;Object.values(b.inputs).forEach(fix)}},
  };
  return api;
 }
 const browser=await chromium.launch(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{});
 try{
- const page=await browser.newPage({viewport:{width:1700,height:1100},locale:'ja'});let bytes;
+ const page=await browser.newPage({viewport:{width:1700,height:1100},locale:locale??'ja'});let bytes;
  await page.route('https://result-figure.invalid/**',r=>r.fulfill({body:Buffer.from(bytes),headers:{'access-control-allow-origin':'*'}}));
  for(const [id,byAnchor] of Object.entries(results)){
   if(only.size&&!only.has(id))continue;
   const lesson=course.lessons.find(l=>l.id===id);assert.ok(lesson,id);
-  for(const [anchor,f] of Object.entries(byAnchor)){
-   const {project,sprite,assets}=await practice(id),t=tools(sprite);
+  const words=locale&&await readUnit(`story/locales/${locale}`,id),catalog=locale&&new Catalog(`${locale}/${id}`,words.common,words.strings,words.resultLabels);
+  // 図のための書き換え（edit）は日本語の名前で書いてあるので、訳した作品の名前に直して探す。
+  const say=v=>locale&&typeof v==='string'?catalog.text(v):v;
+  for(const [anchor,source] of Object.entries(byAnchor)){
+   const f=locale?await localizeResult('.',locale,id,anchor,source):source;
+   const {project,sprite,assets}=await practice(id),t=tools(sprite,say);
    const parts=f.edit?.(t,project)??[];
    const show=[['variables','data_variable','VARIABLE'],['lists','data_listcontents','LIST']].flatMap(([kind])=>f.show.flatMap(n=>{const e=Object.entries(sprite[kind]).find(([,v])=>v[0]===n);return e?[{name:n,id:e[0]}]:[]}));
    assert.equal(show.length,f.show.length,id+' show');
    bytes=zipSync({...assets,'project.json':strToU8(JSON.stringify(project))});
-   const url=new URL(editor);url.searchParams.set('lang','ja');url.searchParams.set('project_url','https://result-figure.invalid/project.sb3');
+   const url=new URL(editor);url.searchParams.set('lang',locale??'ja');url.searchParams.set('project_url','https://result-figure.invalid/project.sb3');
    await page.goto(url.href,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(n=>window.vm?.runtime.targets.some(t=>t.getName()===n)&&document.querySelector('.injectionDiv > svg.blocklySvg .blocklyBlockCanvas > .blocklyDraggable'),sprite.name,{timeout:180000});
    await page.waitForTimeout(1200);
@@ -86,13 +93,14 @@ try{
    await page.evaluate(()=>vm.stopAll());
    let y=10,w=300,body='';
    for(const b of drawn){const k=Math.min(1,560/b.width);body+=`<g transform="translate(4,${round(y)}) scale(${round(k*100)/100})">${b.svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace(/<rect width="\d+" height="\d+" fill="#f9f9f9"\/>/,'')}</g>`;y+=b.height*k+4;w=Math.max(w,b.width*k+8)}
-   for(const s of shots){const r=stageSvg(s);body+=`<g transform="translate(12,${round(y+4)})">${r.svg}</g>`;y+=r.height+12;w=Math.max(w,512)}
+   for(const s of shots){const r=stageSvg(s,locale?{length:'length',more:' (more below)'}:undefined);body+=`<g transform="translate(12,${round(y+4)})">${r.svg}</g>`;y+=r.height+12;w=Math.max(w,512)}
    w=Math.ceil(w);y=Math.ceil(y);
    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${y}" viewBox="0 0 ${w} ${y}" role="img" aria-label="${esc(f.alt)}"><title>${esc(f.caption)}</title><rect width="${w}" height="${y}" fill="#f9f9f9"/>${body}</svg>\n`;
    assert.ok(!/url\(|<style|<script|data:|<image/.test(svg),id+' unsupported SVG content');
    const short=id.slice(course.id.length+1),file=`figures/results/${short}-${anchor}.svg`;
-   await fs.mkdir('story/lessons/figures/results',{recursive:true});await fs.writeFile('story/lessons/'+file,svg);
-   await attach('story/'+lesson.source,anchor,'result_'+short.replaceAll('-','_')+'_'+anchor.replaceAll('-','_'),file,f);
+   const base=locale?`story/locales/${locale}/`:'story/lessons/';
+   await fs.mkdir(base+'figures/results',{recursive:true});await fs.writeFile(base+file,svg);
+   if(!locale)await attach('story/'+lesson.source,anchor,'result_'+short.replaceAll('-','_')+'_'+anchor.replaceAll('-','_'),file,f);
    console.log(id,anchor,w+'x'+y,JSON.stringify(shots.map(s=>[s.label,...s.monitors.map(m=>m.name+'='+m.value),s.sprites.length+'体:'+s.sprites.map(x=>Math.round(x.x)).join('/')])));
   }
  }

@@ -1,0 +1,135 @@
+# state-design-reset の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 変数・リストと状態の設計：いつ初期化するか
+    en: "Variables, lists and state: When do you reset it?"
+  - ja: 講座：いつ初期化するか
+    en: "Lesson: When do you reset it?"
+  - ja: 開始・やり直しで初期化する値と残す値を決め、同じ条件から再実行できます。
+    en: Decide which values to reset and which to keep when starting or restarting, and run again from the same conditions.
+lines:
+  want:
+    ja: やり直したのに、前の得点や取得記録が残ってしまった。新学期なのに、去年の落書きが残ってたみたい。
+    en: I started over, but the old score and star log were still there. It's like finding last year's scribbles on the board on the first day of school.
+  clarify:
+    ja: 新しい試合で消す状態を、初期化処理にまとめたいのかな？
+    en: So you want one reset script that clears the state you don't need in a new game?
+  answer:
+    ja: うん。得点と今回の記録は消す。設定や過去の記録は別に考えたい。
+    en: Yes. The score and this game's log should go. Settings and past records are a separate matter.
+  capability:
+    ja: 開始・やり直しで初期化する値と残す値を決め、同じ条件から再実行できます。
+    en: You can decide which values to reset and which to keep when starting or restarting, and run again from the same conditions.
+  feature-0:
+    ja: 新しいゲームなのに、前の得点でいきなり勝てた！
+    en: It's a new game, and I won right away with my old score!
+  feature-1:
+    ja: 新しく始めるなら、得点だけでなく取得記録も一緒に初期化しよう。再開と最初からは、同じ意味ではないよ。
+    en:
+      - "When you start fresh, reset not only the score, but "
+      - span:
+          text: the star log along with it
+          style: keyword
+      - . Resuming isn't the same as starting over.
+    figure:
+      alt:
+        ja: いつ初期化するかの説明図
+        en: A diagram about when to reset values
+      caption:
+        ja: いつ初期化するか
+        en: When do you reset it?
+  feature-2:
+    ja: 練習のRは得点を0、取得記録を空にする。最初から始める動作で、何を残すか・消すかを決めてコードに書く。
+    en: In the practice, R sets score to 0 and empties star log. Decide what to keep and what to clear when starting over, and write it in the code.
+  how:
+    ja: 「いつ初期化するか」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+    en: I want to try "When do you reset it?" for myself. What do I use, and what should I check?
+  practice-0:
+    ja: Aを二回実行して、得点と取得記録を増やそう。
+    en: Run A twice, so that score and star log grow.
+    figure:
+      alt:
+        ja: 「aキーが押されたとき」の台本。「得点を1ずつ変える」と「取得記録に追加する」が赤い枠で囲まれています。
+        en: The "when a key pressed" script. "change score by 1" and the block that adds to star log are outlined in red.
+      caption:
+        ja: Aで増える二つ（赤い枠：得点を1ずつ変える・取得記録に追加する）
+        en: The two things A adds to ("change score by 1" and the add block for star log outlined in red)
+  practice-1:
+    ja: Rのかたまりをクリックするね。得点は0、取得記録は空になる。
+    en: I'll click the R script. Score becomes 0, and star log becomes empty.
+    figure:
+      alt:
+        ja: 「rキーが押されたとき」の台本。「得点を0にする」と「取得記録のすべてを削除する」の二つが赤い枠で囲まれています。
+        en: The "when r key pressed" script. "set score to 0" and "delete all of star log" are outlined in red.
+      caption:
+        ja: 最初から始めるRの初期化（赤い枠：得点を0にする・取得記録を空にする）
+        en: How R resets things to start over ("set score to 0" and "delete all of star log" outlined in red)
+  practice-2:
+    ja: もう一度Aを実行し、1点・一件から始まることを確認しよう。初期化の後にどの処理を呼ぶかも確認する。
+    en: Run A again, and check that it starts from 1 point and one item. Also check which script is called after the reset.
+    figure:
+      alt:
+        ja: Rの前は得点2、記録2件。Rの後にAを1回実行すると、得点1、記録1件。
+        en: Before R, score is 2 and the log has 2 items. After R, running A once gives score 1 and 1 item.
+      caption:
+        ja: 初期化の後は、1点・1件から始まる
+        en: After the reset, it starts from 1 point and 1 item
+  practice-3:
+    ja: 本番の作品で残したい設定や最高得点は、試合ごとの状態と分けて一覧にするね。
+    en: In a real project, I'll list the settings and high score I want to keep separately from the state of each game.
+  question:
+    ja: |-
+      この場面で試すなら、どちら？
+      A：得点と取得記録を両方初期化する
+      B：得点だけ消して記録は放置する
+      自分の答えを考えてから、ステージをクリックして説明を読もう。
+    en: |-
+      Which would you try here?
+      A: Reset both score and star log
+      B: Clear only the score, and leave the log
+      Decide on your answer, then click the stage to read the explanation.
+  explanation:
+    ja: A。画面に出る値が複数なら、開始に必要な初期状態を一式で確かめよう。
+    en: A. If several values show on the screen, check the whole set of starting values together.
+  caution-0:
+    ja: 緑の旗を押すだけで、全ての変数やリストが自動的に望む初期値へ戻るとは限らない。初期化するコードを読む。
+    en: Clicking the green flag doesn't always put every variable and list back to the starting values you want. Read the code that resets them.
+  caution-1:
+    ja: 実行中の古い処理が後から書き込まないよう、終了・停止・新しい開始の順番も決める。
+    en: I'll also decide the order of ending, stopping and starting again, so that an old script that's still running doesn't write to them later.
+  takeaway:
+    ja: |-
+      操作した場所と結果を自分で確かめるね。
+      画面に出る値が複数なら、開始に必要な初期状態を一式で確かめよう。
+    en: |-
+      I'll check for myself what I used and what happened.
+      If several values show on the screen, I'll check the whole set of starting values together.
+figures:
+  figures/reset.svg:
+    - ja: いつ初期化するか
+      en: When do you reset it?
+    - ja: 開始とやり直しをそろえる
+      en: Make starting and restarting match
+    - ja: 緑の旗
+      en: Green flag
+    - ja: 得点を 0
+      en: score to 0
+    - ja: R キー
+      en: R key
+    - ja: 得点と取得記録も初期化
+      en: Resets score and star log
+    - ja: 確認
+      en: Check
+    - ja: 開始直後に前回の値がない
+      en: No old values right after starting
+resultLabels:
+  - ja: Rの前
+    en: Before R
+  - ja: Rの後にAを1回
+    en: A once after R
+  - ja: 取得:1
+    en: got:1
+  - ja: 取得:2
+    en: got:2
+  - ja: 取得:3
+    en: got:3

@@ -1,0 +1,54 @@
+# 全単元に共通する英訳。ja は原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: プラとモコ
+    en: Pura and Moko
+  - ja: プラ
+    en: Pura
+  - ja: モコ
+    en: Moko
+  - ja: 動機
+    en: Motivation
+  - ja: 機能
+    en: What it does
+  - ja: 使い方
+    en: Try it
+  - ja: 補足
+    en: More
+  - ja: ステージをクリックして進む　Space で一時停止・再生
+    en: Click the stage to continue. Press Space to pause or play.
+  - ja: 講座の操作結果
+    en: "lesson action result "
+  - ja: 講座の操作を確かめる
+    en: check lesson action
+  - ja: やりたいことを考えるモコ
+    en: Moko thinking about what to do
+  - ja: 確認するポイントを整理したモコ
+    en: Moko with the points to check worked out
+  - ja: この単元の詳しい操作と確認事項
+    en: Detailed steps for this unit (Japanese)
+  - ja: 機能ガイド：検索
+    en: "Feature guide: Search and replace"
+  - ja: 機能ガイド：ブレークポイント
+    en: "Feature guide: Blocks and breakpoints"
+  - ja: 機能ガイド：テスト
+    en: "Feature guide: Test projects"
+  - ja: 機能ガイド：変数パネル
+    en: "Feature guide: Variables panel"
+  - ja: 機能ガイド：変数の共有範囲
+    en: "Feature guide: Where variables are shared"
+  - ja: 得点
+    en: score
+  - ja: 寿命
+    en: lifetime
+  - ja: 取得記録
+    en: star log
+  - ja: "取得:"
+    en: "got:"
+  - ja: 星
+    en: star
+  - ja: この練習の変数・リストはスプライト専用です。Rは得点と記録を初期化、Aは1点と記録1件を追加。Gのクローンは寿命2秒と4秒をそれぞれ引き継ぎます。全体共有の変数とは設計上の役割を分けて考えます。
+    en: The variables and list in this practice belong to this sprite only. R resets the score and the log. A adds 1 point and 1 log item. The clones from G inherit lifetimes of 2 and 4 seconds. In your design, keep their role separate from variables for all sprites.
+lines:
+  prepare:
+    ja: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+    en: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. So that nothing touches the state of an existing project, all the variables and lists here belong to the lesson sprite only. You can run the R, A and G scripts separately from the code area.
