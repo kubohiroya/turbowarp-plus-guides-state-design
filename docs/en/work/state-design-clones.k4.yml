@@ -1,0 +1,357 @@
+# Variables, lists and state: See how clones differ
+# Generated from the Japanese source story/lessons/state-design-clones.k4.yml and story/locales/en/state-design-clones.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Variables, lists and state: See how clones differ"
+  summary: Watch the sprite variables a clone inherits, and how each clone keeps its own state afterwards.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I'm worried that if I change one star's lifetime, the others will change too. Imagine if one twin got a haircut and the other one's hair got shorter!
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: So you want to compare the value when a clone is made with what happens when you change the parent afterwards?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. I want to put out stars with lifetimes of 2 and 4 seconds at the same time, and check.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: You can watch the sprite variables a clone inherits, and how each clone keeps its own state afterwards.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: If three stars come out, do they all have to get the same lifetime?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text:
+          - "If you set the lifetime of the original sprite when you make a clone, the clone inherits the value its "
+          - span:
+              text: variables for this sprite only
+              style: keyword
+          - " have at that moment."
+        figure:
+          asset: figure_state_design_clones
+          alt: The parent's lifetime is set to 2 and the first clone is made, then set to 4 and the second is made. The first disappears after 2 seconds and the second after 4. Changing the parent doesn't change the first one's lifetime.
+          caption: Each one keeps the value from when it was made
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: G puts out stars with different lifetimes. The one with the shorter lifetime disappears first. Making another star doesn't change the local value of a clone you made earlier.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: I want to try "See how clones differ" for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. So that nothing touches the state of an existing project, all the variables and lists here belong to the lesson sprite only. You can run the R, A and G scripts separately from the code area.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        point:
+          block: key
+        text: "Read the G script, and check the order: set the parent's lifetime to 2 and make the first clone, then set it to 4 and make the second."
+        figure:
+          asset: blocks_clones_g
+          alt: The "when g key pressed" script. It goes left, runs "set lifetime to 2" and "create clone of myself", then goes right and runs "set lifetime to 4" and "create clone of myself". These four are outlined in red.
+          caption: Set the lifetime, then make the clone (lifetime 2, create, lifetime 4, create outlined in red)
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        point:
+          block: key
+        text: I'll open the Run view, then click G in the code area. One star appears on the left, and one on the right.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Watch the left star disappear after about 2 seconds, and the right one after about 4. Making the second star doesn't rewrite the first one's lifetime.
+        figure:
+          asset: result_clones_practice_2
+          alt: About 1 second after G, there is one star on each side. After about 3 seconds, only the right star is left. The parent's lifetime is 4.
+          caption: The left star is gone after about 2 seconds, and the right one is still there
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        point:
+          block: cloned
+        text: I'll check that when a clone starts, it waits for its own "lifetime" and then deletes itself. I won't look at just the parent's variable and decide that all the clones have the same value.
+        figure:
+          asset: blocks_clones_start
+          alt: The "when I start as a clone" script. After showing the sprite, "wait lifetime seconds" and "delete this clone" are outlined in red.
+          caption: What a clone does when it starts ("wait lifetime seconds" and "delete this clone" outlined in red)
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Which would you try here?
+          A: All of them keep reading one lifetime
+          B: Each star has its own local lifetime
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: B. If you separate the state of the whole from the state of each one, it's easier to handle several clones.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: A clone inherits the values of variables for this sprite only when it's made, and after that each clone has its own. A global variable would be shared instead.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: In a project that keeps making clones, I'll also design when to delete them, and a limit. This example makes just two and deletes them.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          If I separate the state of the whole from the state of each one, it's easier to handle several clones.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_clones_practice_2:
+    kind: image
+    file: figures/results/clones-practice-2.svg
+    delivery: embedded
+  blocks_clones_g:
+    kind: image
+    file: figures/blocks/clones-g.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_clones_start:
+    kind: image
+    file: figures/blocks/clones-start.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_state_design_clones:
+    kind: image
+    file: figures/clones.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

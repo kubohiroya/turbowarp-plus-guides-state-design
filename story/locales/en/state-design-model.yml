@@ -1,0 +1,130 @@
+# state-design-model の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 変数・リストと状態の設計：値は何を表す？
+    en: "Variables, lists and state: What does the value stand for?"
+  - ja: 講座：値は何を表す？
+    en: "Lesson: What does the value stand for?"
+  - ja: 状態を名前・意味・持ち主・初期値に分け、操作による変化を説明できます。
+    en: Describe state by its name, meaning, owner and starting value, and explain how operations change it.
+lines:
+  want:
+    ja: 得点と星の寿命が、どちらも同じ「数」という名前で分からなくなった。「数」って名前、ぼくの持ち物全部につけられそう。
+    en: The score and the stars' lifetime were both called "number", and I got lost. You could call everything I own "number"!
+  clarify:
+    ja: 値が何を表していて、どの操作で変わるかを整理したいのかな？
+    en: So you want to sort out what each value stands for, and which operation changes it?
+  answer:
+    ja: うん。得点は取得の合計、寿命は星が残る時間として区別したい。
+    en: Yes. The score is the total of what I've taken, and the lifetime is how long a star stays. I want to keep them apart.
+  capability:
+    ja: 状態を名前・意味・持ち主・初期値に分け、操作による変化を説明できます。
+    en: You can describe state by its name, meaning, owner and starting value, and explain how operations change it.
+  feature-0:
+    ja: 星の寿命も得点も「数字」という名前でいいかな。
+    en: Can I call both the star's lifetime and the score "number"?
+  feature-1:
+    ja: 値は何を表すかが分かる名前にする。得点はゲーム全体の結果で、寿命は星がいつ消えるかを表す。
+    en:
+      - "Choose names that say what the value stands for. The score is "
+      - span:
+          text: the result of the whole game
+          style: keyword
+      - ", and the lifetime says "
+      - span:
+          text: when a star disappears
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 値は何を表す？の説明図
+        en: A diagram about what a value stands for
+      caption:
+        ja: 値は何を表す？
+        en: What does the value stand for?
+  feature-2:
+    ja: まず状態を「名前、持ち主、初期値」で書こう。Rで得点と記録を初期化し、Aで星を取ったことにする練習を試せる。
+    en: First, write down each piece of state as name, owner and starting value. In the practice, R resets the score and the log, and A counts as taking a star.
+  how:
+    ja: 「値は何を表す？」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+    en: I want to try "What does the value stand for?" for myself. What do I use, and what should I check?
+  practice-0:
+    ja: 講座用スプライトの変数パネルで「得点」「寿命」と、リスト「取得記録」を開こう。
+    en: In the Variables panel of the lesson sprite, open "score", "lifetime" and the list "star log".
+  practice-1:
+    ja: Rのかたまりをクリックし、得点0・取得記録0件になるか見るね。
+    en: I'll click the R script and see whether score becomes 0 and star log has 0 items.
+    figure:
+      alt:
+        ja: 「rキーが押されたとき」の台本。「得点を0にする」と「取得記録のすべてを削除する」が赤い枠で囲まれています。
+        en: The "when r key pressed" script. "set score to 0" and "delete all of star log" are outlined in red.
+      caption:
+        ja: Rの初期化（赤い枠：得点を0にする・取得記録のすべてを削除する）
+        en: What R resets ("set score to 0" and "delete all of star log" outlined in red)
+  practice-2:
+    ja: Aを一回実行すると、得点は1、取得記録は「取得:1」の一件になる。寿命が勝手に変わっていないことも確認しよう。
+    en: Run A once. Score becomes 1, and star log has one item, "got:1". Check that lifetime hasn't changed by itself, too.
+    figure:
+      alt:
+        ja: 得点は1、寿命は2、取得記録は「取得:1」の1件。
+        en: Score is 1, lifetime is 2, and star log has one item, "got:1".
+      caption:
+        ja: Aを1回実行した後：得点は1、記録は1件、寿命は2のまま
+        en: "After running A once: score is 1, the log has 1 item, and lifetime is still 2"
+  practice-3:
+    ja: 各項目について「名前／意味／持ち主／初期値」を書くね。本番のゲームの得点を全体共有にするかは、次の単元で分けて考える。
+    en: For each one, I'll write name, meaning, owner and starting value. Whether the score in a real game should be shared by everything is something we'll look at in the next unit.
+  question:
+    ja: |-
+      この場面で試すなら、どちら？
+      A：得点と寿命を別の名前で持つ
+      B：数字という一つの変数に全部入れる
+      自分の答えを考えてから、ステージをクリックして説明を読もう。
+    en: |-
+      Which would you try here?
+      A: Keep score and lifetime under different names
+      B: Put everything in one variable called number
+      Decide on your answer, then click the stage to read the explanation.
+  explanation:
+    ja: A。値を分けて意味を付けると、いつ変えるべきか考えやすい。
+    en: A. If you keep values apart and give each a meaning, it's easier to think about when it should change.
+  caution-0:
+    ja: この例の持ち主は講座用スプライト。全体の得点を設計する場合に、同じスコープをそのまま採用する必要はない。
+    en: The owner in this example is the lesson sprite. When you design a score for a whole game, you don't have to use the same scope.
+  caution-1:
+    ja: 名前が同じでも所属や用途が違えば別の値。単位や初期値も一緒に説明する。
+    en: Even with the same name, values are different if they belong to different things or have different uses. I'll explain the unit and the starting value too.
+  takeaway:
+    ja: |-
+      操作した場所と結果を自分で確かめるね。
+      値を分けて意味を付けると、いつ変えるべきか考えやすい。
+    en: |-
+      I'll check for myself what I used and what happened.
+      If I keep values apart and give each a meaning, it's easier to think about when it should change.
+figures:
+  figures/model.svg:
+    - ja: 値は何を表す？
+      en: What does the value stand for?
+    - ja: 一つの値に一つの意味
+      en: One meaning for one value
+    - ja: 得点
+      en: score
+    - ja: プレイヤーの結果
+      en: The player's result
+    - ja: 寿命
+      en: lifetime
+    - ja: 各星が消えるまで
+      en: Until each star disappears
+    - ja: 確認場所
+      en: Where to check
+    - ja: 表示と判断を分ける
+      en: Separate showing from deciding
+resultLabels:
+  - ja: Aを1回
+    en: A once
+  - ja: 取得:1
+    en: got:1
+  - ja: 取得:2
+    en: got:2
+  - ja: 取得:3
+    en: got:3

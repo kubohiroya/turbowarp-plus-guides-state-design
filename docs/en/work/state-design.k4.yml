@@ -1,0 +1,1579 @@
+# The whole course, generated from the translated units. You can edit it inside the project.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+variables:
+  title: Variables, lists and state with Pura and Moko
+  summary: Use real variables and lists to see who owns a value, who writes it, how it is reset and what clones inherit.
+scenes:
+  state-design-model__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: What does the value stand for?
+          1 Motivation
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-model__want
+        text: The score and the stars' lifetime were both called "number", and I got lost. You could call everything I own "number"!
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-model__clarify
+        text: So you want to sort out what each value stands for, and which operation changes it?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-model__answer
+        text: Yes. The score is the total of what I've taken, and the lifetime is how long a star stays. I want to keep them apart.
+        waitFor: advance
+    - goto: state-design-model__feature
+  state-design-model__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: What does the value stand for?
+          2 What it does
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-model__capability
+        text: You can describe state by its name, meaning, owner and starting value, and explain how operations change it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-model__feature-0
+        text: Can I call both the star's lifetime and the score "number"?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-model__feature-1
+        text:
+          - "Choose names that say what the value stands for. The score is "
+          - span:
+              text: the result of the whole game
+              style: keyword
+          - ", and the lifetime says "
+          - span:
+              text: when a star disappears
+              style: keyword
+          - .
+        figure:
+          asset: figure_state_design_model
+          alt: A diagram about what a value stands for
+          caption: What does the value stand for?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-model__feature-2
+        text: First, write down each piece of state as name, owner and starting value. In the practice, R resets the score and the log, and A counts as taking a star.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-model__how
+        text: I want to try "What does the value stand for?" for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: state-design-model__practice
+  state-design-model__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: What does the value stand for?
+          3 Try it
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-model__prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. So that nothing touches the state of an existing project, all the variables and lists here belong to the lesson sprite only. You can run the R, A and G scripts separately from the code area.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-model__practice-0
+        point: panel.variables
+        text: In the Variables panel of the lesson sprite, open "score", "lifetime" and the list "star log".
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-model__practice-1
+        point:
+          block: reset
+        text: I'll click the R script and see whether score becomes 0 and star log has 0 items.
+        figure:
+          asset: blocks_model_reset
+          alt: The "when r key pressed" script. "set score to 0" and "delete all of star log" are outlined in red.
+          caption: What R resets ("set score to 0" and "delete all of star log" outlined in red)
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-model__practice-2
+        point:
+          block: score
+        text: Run A once. Score becomes 1, and star log has one item, "got:1". Check that lifetime hasn't changed by itself, too.
+        figure:
+          asset: result_model_practice_2
+          alt: Score is 1, lifetime is 2, and star log has one item, "got:1".
+          caption: "After running A once: score is 1, the log has 1 item, and lifetime is still 2"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-model__practice-3
+        text: For each one, I'll write name, meaning, owner and starting value. Whether the score in a real game should be shared by everything is something we'll look at in the next unit.
+        waitFor: advance
+    - goto: state-design-model__more
+  state-design-model__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: What does the value stand for?
+          4 More
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-model__question
+        text: |-
+          Which would you try here?
+          A: Keep score and lifetime under different names
+          B: Put everything in one variable called number
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-model__explanation
+        text: A. If you keep values apart and give each a meaning, it's easier to think about when it should change.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-model__caution-0
+        text: The owner in this example is the lesson sprite. When you design a score for a whole game, you don't have to use the same scope.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-model__caution-1
+        text: Even with the same name, values are different if they belong to different things or have different uses. I'll explain the unit and the starting value too.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-model__takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          If I keep values apart and give each a meaning, it's easier to think about when it should change.
+        waitFor: advance
+    - goto: state-design-scope__motivation
+  state-design-scope__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: Which one owns it?
+          1 Motivation
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-scope__want
+        text: I'm not sure whether everyone's score and each star's lifetime should both be shared. It would be odd to write the class scoreboard and my bedtime on the same blackboard.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-scope__clarify
+        text: So you want to decide whether several things need to read the same value, or each one needs its own?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-scope__answer
+        text: Yes. My idea is one score for everything, and a lifetime for each star. I want to compare that.
+        waitFor: advance
+    - goto: state-design-scope__feature
+  state-design-scope__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: Which one owns it?
+          2 What it does
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-scope__capability
+        text: You can tell values shared by the whole project from values that belong to one sprite, and check where they can be used.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-scope__feature-0
+        text: I want to make everything global, and give every star a score!
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-scope__feature-1
+        text:
+          - "Sharing the score makes sense. But if "
+          - span:
+              text: one variable holds the lifetime of every star
+              style: keyword
+          - ", one star will "
+          - span:
+              text: overwrite
+              style: keyword
+          - " another star's lifetime."
+        figure:
+          asset: figure_state_design_scope
+          alt: "There is just one score for everything, and three stars read the same value. Lifetimes are separate for each star: 2, 4 and 3 seconds."
+          caption: One for everything, or one for each star?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-scope__feature-2
+        text: State that stands for a rule of the whole game goes with the whole project. State of a single star goes in a variable for that sprite only. Each clone can have its own local variable.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-scope__how
+        text: I want to try "Which one owns it?" for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: state-design-scope__practice
+  state-design-scope__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: Which one owns it?
+          3 Try it
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-scope__prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. So that nothing touches the state of an existing project, all the variables and lists here belong to the lesson sprite only. You can run the R, A and G scripts separately from the code area.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-scope__practice-0
+        point: sprite.list
+        text: Select the lesson sprite and check where its variables belong. To run safely on its own, this practice keeps both score and lifetime for this sprite only.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-scope__practice-1
+        point: sprite.list
+        text: I'll select the Stage too, and compare it with the list of variables for all sprites. In a project that has none, the Stage's list is empty.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-scope__practice-2
+        text: When you design this for your own project, write down who reads and writes the score, and decide whether it needs to be shared by everything.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-scope__practice-3
+        text: If I really change the scope of a variable, I'll save a copy first, and check the effect on the blocks that use it and on the clones.
+        waitFor: advance
+    - goto: state-design-scope__more
+  state-design-scope__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: Which one owns it?
+          4 More
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-scope__question
+        text: |-
+          Which would you try here?
+          A: One score and one lifetime for everything
+          B: The score for everything, a lifetime for each star
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-scope__explanation
+        text: B. Even with the same name, a value works differently depending on what owns it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-scope__caution-0
+        text: This practice doesn't create or change any of your global variables. The variables it adds for this sprite don't prove that a shared version is done.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-scope__caution-1
+        text: A variable for all sprites that others are using might not be changeable to one sprite only. I'll check where it's used first.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-scope__takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          Even with the same name, a value works differently depending on what owns it.
+        waitFor: advance
+    - goto: state-design-lists__motivation
+  state-design-lists__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: Keep the order in a list
+          1 Motivation
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-lists__want
+        text: I want to keep not just the score now, but the order in which I took the stars. I'd like to note each one down, like a diary.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-lists__clarify
+        text: So you want the total in one variable, and a new item in a list for each star you take?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-lists__answer
+        text: Yes. If I take two, I want to see a score of 2 and two items in the log.
+        waitFor: advance
+    - goto: state-design-lists__feature
+  state-design-lists__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: Keep the order in a list
+          2 What it does
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-lists__capability
+        text: You can tell one current value from a record of several items, and check the order and length of a list.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-lists__feature-0
+        text: I'll save every star I take in "last star". Perfect!
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-lists__feature-1
+        text:
+          - "If you only need the last one, one variable is enough. If you want to look back at the order, "
+          - span:
+              text: add an item to a list each time
+              style: keyword
+          - .
+        figure:
+          asset: figure_state_design_lists
+          alt: "Each time you take a star, the variable score is overwritten: 0, 1, 2, 3. In the list, got:1, got:2 and got:3 are added to the end in order."
+          caption: There's one current value, and the record grows in order
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-lists__feature-2
+        text: Press A three times and score is 3, and star log has 3 items. The score and the log have different purposes, so don't assume that the length of the list means the same as the points.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-lists__how
+        text: I want to try "Keep the order in a list" for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: state-design-lists__practice
+  state-design-lists__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: Keep the order in a list
+          3 Try it
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-lists__prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. So that nothing touches the state of an existing project, all the variables and lists here belong to the lesson sprite only. You can run the R, A and G scripts separately from the code area.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-lists__practice-0
+        point:
+          block: reset
+        text: Run R to reset score and star log.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-lists__practice-1
+        point:
+          block: score
+        text: I'll click the A script twice. Score is 2, and the list is "got:1" then "got:2".
+        figure:
+          asset: result_lists_practice_1
+          alt: Score is 2. In star log, item 1 is "got:1" and item 2 is "got:2".
+          caption: "After running A twice: the current value, and the record in order"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-lists__practice-2
+        point:
+          block: change
+        text: Read "change score by 1" and the add block for star log in A, and compare the roles of the current value and the history.
+        figure:
+          asset: blocks_lists_take
+          alt: The "when a key pressed" script. "change score by 1", which changes the current value, and the block that adds to star log, which keeps the history, are outlined in red.
+          caption: The current value and the history ("change score by 1" and the add block for star log outlined in red)
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-lists__practice-3
+        text: I'll check that closing the list display doesn't delete the data, and that it only becomes empty when I run R.
+        figure:
+          asset: blocks_lists_clear
+          alt: The "when r key pressed" script. After setting score to 0, "delete all of star log" is outlined in red.
+          caption: This block in R empties the list (outlined in red)
+        waitFor: advance
+    - goto: state-design-lists__more
+  state-design-lists__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: Keep the order in a list
+          4 More
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-lists__question
+        text: |-
+          Which would you try here?
+          A: Add to a list in the order you took them
+          B: Overwrite one variable every time
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-lists__explanation
+        text: A. It depends on whether you need just the last value, or several values and their order.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-lists__caution-0
+        text: The length of the list isn't always the same as the score. In a real game where the score goes up and down, decide what each one means.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-lists__caution-1
+        text: When scripts running at the same time add items, the order may not always be the same. I'll also think about recording the time or the kind.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-lists__takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          It depends on whether I need just the last value, or several values and their order.
+        waitFor: advance
+    - goto: state-design-owners__motivation
+  state-design-owners__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: Decide who writes the value
+          1 Motivation
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-owners__want
+        text: Lots of scripts change the score, and it's hard to find the cause of a problem. It's like a strange class meeting where everyone hands out points as they please.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-owners__clarify
+        text: So you want to tell scripts that only read the value from those that really change it?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-owners__answer
+        text: Yes. I want to make it clear who adds points and who resets.
+        waitFor: advance
+    - goto: state-design-owners__feature
+  state-design-owners__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: Decide who writes the value
+          2 What it does
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-owners__capability
+        text: You can separate scripts that show a value from scripts that change it, and narrow down who updates it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-owners__feature-0
+        text: "The display, the stars and the player: how kind it would be if they all added points!"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-owners__feature-1
+        text:
+          - "Then you couldn't tell who wrote what. Let's keep "
+          - span:
+              text: updating the score
+              style: keyword
+          - " in the script that collects stars, and have "
+          - span:
+              text: the display only read it
+              style: keyword
+          - .
+        figure:
+          asset: figure_state_design_owners
+          alt: A diagram about deciding who writes the value
+          caption: Decide who writes the value
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-owners__feature-2
+        point: project.search
+        text: When you search the whole project, you can tell blocks that read the score from blocks that update it. Find what changes, and choose the script that's responsible for it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-owners__feature-3
+        text: A star reports that it was taken, the score keeper changes the score, and the display reads it. I can follow one change with arrows.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-owners__how
+        text: I want to try "Decide who writes the value" for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: state-design-owners__practice
+  state-design-owners__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: Decide who writes the value
+          3 Try it
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-owners__prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. So that nothing touches the state of an existing project, all the variables and lists here belong to the lesson sprite only. You can run the R, A and G scripts separately from the code area.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-owners__practice-0
+        point: project.search
+        text: Search the whole project for "score", and open the places where the lesson sprite uses it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-owners__practice-1
+        point:
+          block: score
+        text: I'll check that A adds points and R resets them. The part that makes the text for star log reads the score.
+        figure:
+          asset: blocks_owners_roles
+          alt: The R script is at the top, with "set score to 0" outlined in red. Below is the A script, with "change score by 1" and the block that reads score inside the text for star log outlined in red.
+          caption: The places that touch score (the reset in R, the points in A and the score read for the log text outlined in red)
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-owners__practice-2
+        point:
+          block: reset
+        text: Run A three times after R, and check that score is 3 and the log has three items. Match each change of the value with the script that made it.
+        figure:
+          asset: result_owners_practice_2
+          alt: 'Score is 3, and star log has three items: "got:1", "got:2" and "got:3".'
+          caption: "A three times after R: score 3, three items in the log"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-owners__practice-3
+        text: If the display added points too, the score would be updated twice. I'll explain why we keep showing and updating separate.
+        waitFor: advance
+    - broadcastMessageAndWait: state-design-owners__check lesson action
+    - goto: state-design-owners__more
+  state-design-owners__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: Decide who writes the value
+          4 More
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-owners__question
+        text: |-
+          Which would you try here?
+          A: Add points each time it's displayed too
+          B: Points in the collecting script, the display only reads
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-owners__explanation
+        text: B. If you separate reading from writing, it's easier to find where a value went wrong.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-owners__caution-0
+        text: Having one script in charge doesn't mean putting everything into one giant script. It means tidying up where updates come in.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-owners__caution-1
+        text: Even when an event or a function asks for an update, I'll make sure we can trace who finally changes the value.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-owners__takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          If I separate reading from writing, it's easier to find where a value went wrong.
+        waitFor: advance
+    - goto: state-design-reset__motivation
+  state-design-reset__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: When do you reset it?
+          1 Motivation
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-reset__want
+        text: I started over, but the old score and star log were still there. It's like finding last year's scribbles on the board on the first day of school.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-reset__clarify
+        text: So you want one reset script that clears the state you don't need in a new game?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-reset__answer
+        text: Yes. The score and this game's log should go. Settings and past records are a separate matter.
+        waitFor: advance
+    - goto: state-design-reset__feature
+  state-design-reset__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: When do you reset it?
+          2 What it does
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-reset__capability
+        text: You can decide which values to reset and which to keep when starting or restarting, and run again from the same conditions.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-reset__feature-0
+        text: It's a new game, and I won right away with my old score!
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-reset__feature-1
+        text:
+          - "When you start fresh, reset not only the score, but "
+          - span:
+              text: the star log along with it
+              style: keyword
+          - . Resuming isn't the same as starting over.
+        figure:
+          asset: figure_state_design_reset
+          alt: A diagram about when to reset values
+          caption: When do you reset it?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-reset__feature-2
+        text: In the practice, R sets score to 0 and empties star log. Decide what to keep and what to clear when starting over, and write it in the code.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-reset__how
+        text: I want to try "When do you reset it?" for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: state-design-reset__practice
+  state-design-reset__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: When do you reset it?
+          3 Try it
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-reset__prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. So that nothing touches the state of an existing project, all the variables and lists here belong to the lesson sprite only. You can run the R, A and G scripts separately from the code area.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-reset__practice-0
+        point:
+          block: score
+        text: Run A twice, so that score and star log grow.
+        figure:
+          asset: blocks_reset_take
+          alt: The "when a key pressed" script. "change score by 1" and the block that adds to star log are outlined in red.
+          caption: The two things A adds to ("change score by 1" and the add block for star log outlined in red)
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-reset__practice-1
+        point:
+          block: reset
+        text: I'll click the R script. Score becomes 0, and star log becomes empty.
+        figure:
+          asset: blocks_reset_r
+          alt: The "when r key pressed" script. "set score to 0" and "delete all of star log" are outlined in red.
+          caption: How R resets things to start over ("set score to 0" and "delete all of star log" outlined in red)
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-reset__practice-2
+        point:
+          block: score
+        text: Run A again, and check that it starts from 1 point and one item. Also check which script is called after the reset.
+        figure:
+          asset: result_reset_practice_2
+          alt: Before R, score is 2 and the log has 2 items. After R, running A once gives score 1 and 1 item.
+          caption: After the reset, it starts from 1 point and 1 item
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-reset__practice-3
+        text: In a real project, I'll list the settings and high score I want to keep separately from the state of each game.
+        waitFor: advance
+    - goto: state-design-reset__more
+  state-design-reset__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: When do you reset it?
+          4 More
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-reset__question
+        text: |-
+          Which would you try here?
+          A: Reset both score and star log
+          B: Clear only the score, and leave the log
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-reset__explanation
+        text: A. If several values show on the screen, check the whole set of starting values together.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-reset__caution-0
+        text: Clicking the green flag doesn't always put every variable and list back to the starting values you want. Read the code that resets them.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-reset__caution-1
+        text: I'll also decide the order of ending, stopping and starting again, so that an old script that's still running doesn't write to them later.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-reset__takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          If several values show on the screen, I'll check the whole set of starting values together.
+        waitFor: advance
+    - goto: state-design-clones__motivation
+  state-design-clones__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: See how clones differ
+          1 Motivation
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-clones__want
+        text: I'm worried that if I change one star's lifetime, the others will change too. Imagine if one twin got a haircut and the other one's hair got shorter!
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-clones__clarify
+        text: So you want to compare the value when a clone is made with what happens when you change the parent afterwards?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-clones__answer
+        text: Yes. I want to put out stars with lifetimes of 2 and 4 seconds at the same time, and check.
+        waitFor: advance
+    - goto: state-design-clones__feature
+  state-design-clones__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: See how clones differ
+          2 What it does
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-clones__capability
+        text: You can watch the sprite variables a clone inherits, and how each clone keeps its own state afterwards.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-clones__feature-0
+        text: If three stars come out, do they all have to get the same lifetime?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-clones__feature-1
+        text:
+          - "If you set the lifetime of the original sprite when you make a clone, the clone inherits the value its "
+          - span:
+              text: variables for this sprite only
+              style: keyword
+          - " have at that moment."
+        figure:
+          asset: figure_state_design_clones
+          alt: The parent's lifetime is set to 2 and the first clone is made, then set to 4 and the second is made. The first disappears after 2 seconds and the second after 4. Changing the parent doesn't change the first one's lifetime.
+          caption: Each one keeps the value from when it was made
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-clones__feature-2
+        text: G puts out stars with different lifetimes. The one with the shorter lifetime disappears first. Making another star doesn't change the local value of a clone you made earlier.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-clones__how
+        text: I want to try "See how clones differ" for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: state-design-clones__practice
+  state-design-clones__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: See how clones differ
+          3 Try it
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-clones__prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. So that nothing touches the state of an existing project, all the variables and lists here belong to the lesson sprite only. You can run the R, A and G scripts separately from the code area.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-clones__practice-0
+        point:
+          block: key
+        text: "Read the G script, and check the order: set the parent's lifetime to 2 and make the first clone, then set it to 4 and make the second."
+        figure:
+          asset: blocks_clones_g
+          alt: The "when g key pressed" script. It goes left, runs "set lifetime to 2" and "create clone of myself", then goes right and runs "set lifetime to 4" and "create clone of myself". These four are outlined in red.
+          caption: Set the lifetime, then make the clone (lifetime 2, create, lifetime 4, create outlined in red)
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-clones__practice-1
+        point:
+          block: key
+        text: I'll open the Run view, then click G in the code area. One star appears on the left, and one on the right.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-clones__practice-2
+        text: Watch the left star disappear after about 2 seconds, and the right one after about 4. Making the second star doesn't rewrite the first one's lifetime.
+        figure:
+          asset: result_clones_practice_2
+          alt: About 1 second after G, there is one star on each side. After about 3 seconds, only the right star is left. The parent's lifetime is 4.
+          caption: The left star is gone after about 2 seconds, and the right one is still there
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-clones__practice-3
+        point:
+          block: cloned
+        text: I'll check that when a clone starts, it waits for its own "lifetime" and then deletes itself. I won't look at just the parent's variable and decide that all the clones have the same value.
+        figure:
+          asset: blocks_clones_start
+          alt: The "when I start as a clone" script. After showing the sprite, "wait lifetime seconds" and "delete this clone" are outlined in red.
+          caption: What a clone does when it starts ("wait lifetime seconds" and "delete this clone" outlined in red)
+        waitFor: advance
+    - goto: state-design-clones__more
+  state-design-clones__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Variables, lists and state: See how clones differ
+          4 More
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-clones__question
+        text: |-
+          Which would you try here?
+          A: All of them keep reading one lifetime
+          B: Each star has its own local lifetime
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-clones__explanation
+        text: B. If you separate the state of the whole from the state of each one, it's easier to handle several clones.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-clones__caution-0
+        text: A clone inherits the values of variables for this sprite only when it's made, and after that each clone has its own. A global variable would be shared instead.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-clones__caution-1
+        text: In a project that keeps making clones, I'll also design when to delete them, and a limit. This example makes just two and deletes them.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-clones__takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          If I separate the state of the whole from the state of each one, it's easier to handle several clones.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  result_model_practice_2:
+    kind: image
+    file: lessons/figures/results/model-practice-2.svg
+    delivery: embedded
+  blocks_model_reset:
+    kind: image
+    file: lessons/figures/blocks/model-reset.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_state_design_model:
+    kind: image
+    file: lessons/figures/model.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_state_design_scope:
+    kind: image
+    file: lessons/figures/scope.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  result_lists_practice_1:
+    kind: image
+    file: lessons/figures/results/lists-practice-1.svg
+    delivery: embedded
+  blocks_lists_take:
+    kind: image
+    file: lessons/figures/blocks/lists-take.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_lists_clear:
+    kind: image
+    file: lessons/figures/blocks/lists-clear.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_state_design_lists:
+    kind: image
+    file: lessons/figures/lists.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  result_owners_practice_2:
+    kind: image
+    file: lessons/figures/results/owners-practice-2.svg
+    delivery: embedded
+  blocks_owners_roles:
+    kind: image
+    file: lessons/figures/blocks/owners-roles.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_state_design_owners:
+    kind: image
+    file: lessons/figures/owners.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  result_reset_practice_2:
+    kind: image
+    file: lessons/figures/results/reset-practice-2.svg
+    delivery: embedded
+  blocks_reset_take:
+    kind: image
+    file: lessons/figures/blocks/reset-take.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_reset_r:
+    kind: image
+    file: lessons/figures/blocks/reset-r.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_state_design_reset:
+    kind: image
+    file: lessons/figures/reset.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  result_clones_practice_2:
+    kind: image
+    file: lessons/figures/results/clones-practice-2.svg
+    delivery: embedded
+  blocks_clones_g:
+    kind: image
+    file: lessons/figures/blocks/clones-g.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_clones_start:
+    kind: image
+    file: lessons/figures/blocks/clones-start.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_state_design_clones:
+    kind: image
+    file: lessons/figures/clones.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

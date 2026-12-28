@@ -1,0 +1,135 @@
+# state-design-owners の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 変数・リストと状態の設計：書き換える担当を決める
+    en: "Variables, lists and state: Decide who writes the value"
+  - ja: 講座：書き換える担当を決める
+    en: "Lesson: Decide who writes the value"
+  - ja: 値を表示する処理と書き換える処理を分け、更新する担当を絞れます。
+    en: Separate scripts that show a value from scripts that change it, and narrow down who updates it.
+  - ja: 作品全体検索をクリックしよう。値を書く場所を見つけましょう。
+    en: Click the search box for the whole project, and find the places that write the value.
+lines:
+  want:
+    ja: いくつものスクリプトが得点を変えていて、原因を追いにくい。みんなが勝手に点数をつける、ふしぎな学級会みたい。
+    en: Lots of scripts change the score, and it's hard to find the cause of a problem. It's like a strange class meeting where everyone hands out points as they please.
+  clarify:
+    ja: 読むだけの処理と、実際に値を変える処理を区別したいのかな？
+    en: So you want to tell scripts that only read the value from those that really change it?
+  answer:
+    ja: そう。加点する担当と初期化する担当をはっきりさせたい。
+    en: Yes. I want to make it clear who adds points and who resets.
+  capability:
+    ja: 値を表示する処理と書き換える処理を分け、更新する担当を絞れます。
+    en: You can separate scripts that show a value from scripts that change it, and narrow down who updates it.
+  feature-0:
+    ja: 表示係も星もプレイヤーも、全員が加点してくれたら親切。
+    en: "The display, the stars and the player: how kind it would be if they all added points!"
+  feature-1:
+    ja: 誰が書いたか分からなくなるね。得点の更新は収集処理にまとめ、表示係は読むだけにしよう。
+    en:
+      - "Then you couldn't tell who wrote what. Let's keep "
+      - span:
+          text: updating the score
+          style: keyword
+      - " in the script that collects stars, and have "
+      - span:
+          text: the display only read it
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 書き換える担当を決めるの説明図
+        en: A diagram about deciding who writes the value
+      caption:
+        ja: 書き換える担当を決める
+        en: Decide who writes the value
+  feature-2:
+    ja: 作品全体からのキーワード検索では、得点を読むブロックと更新するブロックを区別できる。変わる値を見つけて、責任を持つスクリプトを選ぶ。
+    en: When you search the whole project, you can tell blocks that read the score from blocks that update it. Find what changes, and choose the script that's responsible for it.
+  feature-3:
+    ja: 星は取得を知らせ、得点の担当が書き換え、表示係が読む。一つの変更を矢印で追えるね。
+    en: A star reports that it was taken, the score keeper changes the score, and the display reads it. I can follow one change with arrows.
+  how:
+    ja: 「書き換える担当を決める」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+    en: I want to try "Decide who writes the value" for myself. What do I use, and what should I check?
+  practice-0:
+    ja: 作品全体からのキーワード検索で「得点」を探し、講座用スプライトの使用箇所を開こう。
+    en: Search the whole project for "score", and open the places where the lesson sprite uses it.
+  practice-1:
+    ja: Aが加点し、Rが初期化していることを確認するね。取得記録へ文字を作る部分は、得点を読んでいる。
+    en: I'll check that A adds points and R resets them. The part that makes the text for star log reads the score.
+    figure:
+      alt:
+        ja: 上はRの台本で「得点を0にする」が赤い枠。下はAの台本で「得点を1ずつ変える」と、取得記録へ追加する文字の中で得点を読むブロックが赤い枠です。
+        en: The R script is at the top, with "set score to 0" outlined in red. Below is the A script, with "change score by 1" and the block that reads score inside the text for star log outlined in red.
+      caption:
+        ja: 得点に触れる場所（赤い枠：Rの初期化・Aの加点・記録の文字で読む得点）
+        en: The places that touch score (the reset in R, the points in A and the score read for the log text outlined in red)
+  practice-2:
+    ja: Rの後にAを三回実行し、得点3と記録三件を確認しよう。値の変更を、実行した担当に対応させる。
+    en: Run A three times after R, and check that score is 3 and the log has three items. Match each change of the value with the script that made it.
+    figure:
+      alt:
+        ja: 得点は3、取得記録は「取得:1」「取得:2」「取得:3」の3件。
+        en: 'Score is 3, and star log has three items: "got:1", "got:2" and "got:3".'
+      caption:
+        ja: Rの後にAを3回：得点3、記録3件
+        en: "A three times after R: score 3, three items in the log"
+  practice-3:
+    ja: 表示係へさらに加点を置くと二重更新になるので、表示と更新を分ける理由を説明するね。
+    en: If the display added points too, the score would be updated twice. I'll explain why we keep showing and updating separate.
+  question:
+    ja: |-
+      この場面で試すなら、どちら？
+      A：表示するたびにも点数を増やす
+      B：加点は収集処理、表示は読み取り
+      自分の答えを考えてから、ステージをクリックして説明を読もう。
+    en: |-
+      Which would you try here?
+      A: Add points each time it's displayed too
+      B: Points in the collecting script, the display only reads
+      Decide on your answer, then click the stage to read the explanation.
+  explanation:
+    ja: B。読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
+    en: B. If you separate reading from writing, it's easier to find where a value went wrong.
+  caution-0:
+    ja: 担当を一つにするとは、全ての処理を一つの巨大なスクリプトへまとめることではない。更新の入口を整理する。
+    en: Having one script in charge doesn't mean putting everything into one giant script. It means tidying up where updates come in.
+  caution-1:
+    ja: イベントや関数で更新を依頼する場合も、誰が最終的に値を書き換えるかを追えるようにする。
+    en: Even when an event or a function asks for an update, I'll make sure we can trace who finally changes the value.
+  takeaway:
+    ja: |-
+      操作した場所と結果を自分で確かめるね。
+      読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
+    en: |-
+      I'll check for myself what I used and what happened.
+      If I separate reading from writing, it's easier to find where a value went wrong.
+figures:
+  figures/owners.svg:
+    - ja: 書き換える担当を決める
+      en: Decide who writes the value
+    - ja: 読む側と書く側
+      en: Who reads and who writes
+    - ja: 星
+      en: Star
+    - ja: 取得を知らせる
+      en: Reports that it was taken
+    - ja: 得点の担当
+      en: Score keeper
+    - ja: 受け取って加点する
+      en: Receives it and adds points
+    - ja: 表示
+      en: Display
+    - ja: 得点を読んで見せる
+      en: Reads the score and shows it
+resultLabels:
+  - ja: Rの後にAを3回
+    en: A three times after R
+  - ja: 取得:1
+    en: got:1
+  - ja: 取得:2
+    en: got:2
+  - ja: 取得:3
+    en: got:3

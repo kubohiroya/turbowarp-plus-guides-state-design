@@ -1,0 +1,113 @@
+# state-design-scope の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: 変数・リストと状態の設計：どの対象が持つか
+    en: "Variables, lists and state: Which one owns it?"
+  - ja: 講座：どの対象が持つか
+    en: "Lesson: Which one owns it?"
+  - ja: 作品全体で共有する値とスプライト専用の値を区別し、参照範囲を確認できます。
+    en: Tell values shared by the whole project from values that belong to one sprite, and check where they can be used.
+lines:
+  want:
+    ja: 全員の得点と、星ごとの寿命をどちらも共有にしてよいか迷っている。クラスの得点表と、ぼくの寝る時間を同じ黒板に書くのは変だよね。
+    en: I'm not sure whether everyone's score and each star's lifetime should both be shared. It would be odd to write the class scoreboard and my bedtime on the same blackboard.
+  clarify:
+    ja: 複数の対象が同じ値を読む必要があるか、個体ごとに別の値が必要かを決めたいのかな？
+    en: So you want to decide whether several things need to read the same value, or each one needs its own?
+  answer:
+    ja: そう。得点は全体、寿命は星ごと、という案で比較したい。
+    en: Yes. My idea is one score for everything, and a lifetime for each star. I want to compare that.
+  capability:
+    ja: 作品全体で共有する値とスプライト専用の値を区別し、参照範囲を確認できます。
+    en: You can tell values shared by the whole project from values that belong to one sprite, and check where they can be used.
+  feature-0:
+    ja: 全部グローバルにして、すべての星に点数を持たせたい！
+    en: I want to make everything global, and give every star a score!
+  feature-1:
+    ja: 得点を共有するのは自然だけど、各星の寿命を一つの変数にすると、別の星の寿命を上書きしてしまう。
+    en:
+      - "Sharing the score makes sense. But if "
+      - span:
+          text: one variable holds the lifetime of every star
+          style: keyword
+      - ", one star will "
+      - span:
+          text: overwrite
+          style: keyword
+      - " another star's lifetime."
+    figure:
+      alt:
+        ja: 得点は全体で一つだけ持ち、三つの星が同じ値を読む。寿命は星ごとに2秒、4秒、3秒と別々の値を持つ。
+        en: "There is just one score for everything, and three stars read the same value. Lifetimes are separate for each star: 2, 4 and 3 seconds."
+      caption:
+        ja: 全体で一つか、星ごとに一つか
+        en: One for everything, or one for each star?
+  feature-2:
+    ja: 全体のルールを表す状態は全体へ。個々の星だけの状態はスプライト専用の変数にする。クローンはローカル変数をそれぞれ持てる。
+    en: State that stands for a rule of the whole game goes with the whole project. State of a single star goes in a variable for that sprite only. Each clone can have its own local variable.
+  how:
+    ja: 「どの対象が持つか」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+    en: I want to try "Which one owns it?" for myself. What do I use, and what should I check?
+  practice-0:
+    ja: 講座用スプライトを選び、変数の所属を確認しよう。練習では安全に単独で動くよう、得点も寿命も専用の変数だよ。
+    en: Select the lesson sprite and check where its variables belong. To run safely on its own, this practice keeps both score and lifetime for this sprite only.
+  practice-1:
+    ja: ステージも選んで、全体の変数一覧と見比べるね。項目がない作品では、ステージの一覧は空になる。
+    en: I'll select the Stage too, and compare it with the list of variables for all sprites. In a project that has none, the Stage's list is empty.
+  practice-2:
+    ja: 自分の作品へ組み込む設計では、誰が得点を読み書きするかを書き、全体共有が必要かを決めよう。
+    en: When you design this for your own project, write down who reads and writes the score, and decide whether it needs to be shared by everything.
+  practice-3:
+    ja: 変数のスコープを実際に変更する場合は、先にコピーを保存し、参照しているブロックとクローンへの影響を確認するね。
+    en: If I really change the scope of a variable, I'll save a copy first, and check the effect on the blocks that use it and on the clones.
+  question:
+    ja: |-
+      この場面で試すなら、どちら？
+      A：得点も寿命も全体に一つ
+      B：得点は全体、寿命は各星
+      自分の答えを考えてから、ステージをクリックして説明を読もう。
+    en: |-
+      Which would you try here?
+      A: One score and one lifetime for everything
+      B: The score for everything, a lifetime for each star
+      Decide on your answer, then click the stage to read the explanation.
+  explanation:
+    ja: B。同じ名前の値でも、どの対象が持っているかで動きが変わる。
+    en: B. Even with the same name, a value works differently depending on what owns it.
+  caution-0:
+    ja: この練習は既存のグローバル変数を自動で作成・変更しない。追加された専用変数を、全体共有の実装が済んだ証拠にはしない。
+    en: This practice doesn't create or change any of your global variables. The variables it adds for this sprite don't prove that a shared version is done.
+  caution-1:
+    ja: 他の対象から使われている全体変数は、スプライト専用へ変更できない場合がある。まず参照先を確認する。
+    en: A variable for all sprites that others are using might not be changeable to one sprite only. I'll check where it's used first.
+  takeaway:
+    ja: |-
+      操作した場所と結果を自分で確かめるね。
+      同じ名前の値でも、どの対象が持っているかで動きが変わる。
+    en: |-
+      I'll check for myself what I used and what happened.
+      Even with the same name, a value works differently depending on what owns it.
+figures:
+  figures/scope.svg:
+    - ja: 全体で一つか、星ごとに一つか
+      en: One for everything, or one for each star?
+    - ja: 得点 3
+      en: score 3
+    - ja: 全体で一つ
+      en: one for all
+    - ja: 星 ア
+      en: Star A
+    - ja: 寿命 2秒
+      en: lifetime 2 s
+    - ja: 星 イ
+      en: Star B
+    - ja: 寿命 4秒
+      en: lifetime 4 s
+    - ja: 星 ウ
+      en: Star C
+    - ja: 寿命 3秒
+      en: lifetime 3 s
+    - ja: 得点はみんなで読む。寿命は自分の値だけを使う
+      en: Everyone reads the score. Each star uses only its own lifetime
+    - ja: 点線：同じ得点を読む
+      en: "Dotted line: reads the same score"
