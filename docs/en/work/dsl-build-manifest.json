@@ -2,17 +2,17 @@
   "version": 1,
   "course": "state-design",
   "app": {
-    "version": "4.0.137",
-    "baseSha256": "9f23db7e1f7323c1c91d837589bc57620961bd0b829824352351b5fd2a7ea171",
-    "runtimeSha256": "1c30c634b2d7207c86a3fd9e950608a0dfb144e11626d089cb4aa010c6f5fcc4",
-    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.137/dist/builder/generated/dsl4-playback-runtime-extension.js",
+    "version": "4.0.138",
+    "baseSha256": "157e8c17c685a83bcb3416f335863f3403798d1fbec85538a2b85853f86a8bd0",
+    "runtimeSha256": "61addcfea22b96ecff2b40202ed679f014a422161335705afae6c6dbfb5377a8",
+    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.138/dist/builder/generated/dsl4-playback-runtime-extension.js",
     "requiredCapability": "direct-story-start-v1"
   },
   "artifacts": [
     {
       "filename": "state-design-model-4.0.sb3",
       "bytes": 89239,
-      "sha256": "89612a304eedea60d7f23ed2743815aadfea8d3ca79f05e86bc09df1a6c20f75",
+      "sha256": "25a32a444a81603f870280b27e2583ac94bce3cd883cd18f03b494505362d81d",
       "source": "docs/en/work/state-design-model.k4.yml",
       "sourceSha256": "7d34c01d6368b0b98201cc7aa349aed110ed992850a3727c37ac836933f50a7c",
       "sections": 4,
@@ -28,8 +28,8 @@
     },
     {
       "filename": "state-design-scope-4.0.sb3",
-      "bytes": 86033,
-      "sha256": "5dbad27dec18ea8fb351c22bd14450e79c2adece7c8969f9f76bcd8bd7a34eaf",
+      "bytes": 86034,
+      "sha256": "fd4700af509c4df539cf8ebec23b373628e31a1fb2d895d1519ad8289f09a8b4",
       "source": "docs/en/work/state-design-scope.k4.yml",
       "sourceSha256": "40721ca58d11b6452fd8e6fb18a26883039be3db0e30e77bea2c0324f8b81da9",
       "sections": 4,
@@ -45,8 +45,8 @@
     },
     {
       "filename": "state-design-lists-4.0.sb3",
-      "bytes": 91492,
-      "sha256": "68ff5247935d907207f4921cb923a39dbb92757daba2ee5069d1a7d208b2a0f4",
+      "bytes": 91495,
+      "sha256": "81ee0400c3fc194a2fe558f0af5419e36959090cac6026901ac91956daa336b6",
       "source": "docs/en/work/state-design-lists.k4.yml",
       "sourceSha256": "dd0159ac2c05f72cf163ce9906daca31a6e735c484cda4d4d2a2bab8efc95c64",
       "sections": 4,
@@ -62,8 +62,8 @@
     },
     {
       "filename": "state-design-owners-4.0.sb3",
-      "bytes": 91833,
-      "sha256": "af32e25fdf0f0f75a027018a6becd0040c79c8856b6ae4484854deaeba89b529",
+      "bytes": 91834,
+      "sha256": "cc95e79d01e083df3a7379eb21be14a163d77ce37752196a9c8c2df7e947ec49",
       "source": "docs/en/work/state-design-owners.k4.yml",
       "sourceSha256": "99b01c8aabc37acc29a6c202eb5e7fd57391216d707e0b0681b6cfe02ea23c0f",
       "sections": 4,
@@ -79,8 +79,8 @@
     },
     {
       "filename": "state-design-reset-4.0.sb3",
-      "bytes": 91556,
-      "sha256": "8e506dbcf1d06892fc95709488bc2e6e4f60ec5377d9d63f43283901259091e5",
+      "bytes": 91557,
+      "sha256": "e91bd2af4260389be2a07bf38d6196aac5a03fca205cb8d0857d90e67f0ca7e9",
       "source": "docs/en/work/state-design-reset.k4.yml",
       "sourceSha256": "ced70e317b012726acd1cf43dd642fe4f6578fe9409d3835d42db468072dac3f",
       "sections": 4,
@@ -96,8 +96,8 @@
     },
     {
       "filename": "state-design-clones-4.0.sb3",
-      "bytes": 92487,
-      "sha256": "76ce004fe10d88ed2a446ff4d0091f5ac7679d0d5afccbab739722872f709ffd",
+      "bytes": 92490,
+      "sha256": "93c2b5a66fe675b1d50173c72be4b13b34c2e76fdb8e1178c4b9cbf1e2a5847d",
       "source": "docs/en/work/state-design-clones.k4.yml",
       "sourceSha256": "b04dc2c1dac47556e8f8d73a9cf2824a03b288d333decc6aa44635bc8856ff22",
       "sections": 4,
@@ -113,8 +113,8 @@
     },
     {
       "filename": "state-design-4.0.sb3",
-      "bytes": 140697,
-      "sha256": "a4d3010e71e67b9ae12bc5fbd6d015e5918fbd7a34c85b60d6a339ca2e69b957",
+      "bytes": 140698,
+      "sha256": "6ea57808c046d85a26af908868570c9117e22dd492ec93a83123c9fd044e380e",
       "source": "docs/en/work/state-design.k4.yml",
       "sourceSha256": "b64b81b92d9a699d5d0bc9bd076e42c3d55dacdd9d8468bcce7e38d0ed1ef9fb",
       "sections": 24,
