@@ -95,6 +95,7 @@ def branch(condition,yes,no):
     return block('control_if_else',CONDITION=condition,SUBSTACK=yes,SUBSTACK2=no)
 
 
+# Leave room for arguments shown on the right (the editor's automatic argument layout).
 for i in range(1,4):
     script(20,740+140*i,block('event_whenkeypressed',{'KEY_OPTION':[str(i),None]}),put('方式',i))
 script(20,20,block('event_whenflagclicked'),put('比較回数',0),put('位置',-1),
@@ -108,18 +109,18 @@ define(620,20,'2通りの探索',put('左',0),put('右',3),
        block('control_repeat_until',CONDITION=cmp('or',cmp('gt','左','右'),cmp('gt','位置',-1)),
              SUBSTACK=stack(branch(cmp('equals','方式',2),put('i',mid),put('i','左')),
                             call('i番を読む'),call('探す数と比べる'))))
-define(620,510,'探す数と比べる',inc('比較回数'),
+define(620,740,'探す数と比べる',inc('比較回数'),
        branch(cmp('equals','値','探す数'),put('位置','i'),
               branch(cmp('and',cmp('equals','方式',2),cmp('gt','値','探す数')),
                      put('右',plus('i',-1)),put('左',plus('i',1)))))
-define(620,1010,'i番を読む',put('値',read('i')))
+define(620,1390,'i番を読む',put('値',read('i')))
 define(1450,20,'隣を比べて整列',put('右',3),
        block('control_repeat',TIMES=3,SUBSTACK=stack(put('i',0),
              block('control_repeat',TIMES='右',SUBSTACK=stack(call('i番を読む'),put('j',plus('i',1)),
                    put('隣',read('j')),inc('比較回数'),
                    block('control_if',CONDITION=cmp('gt','値','隣'),SUBSTACK=call('交換')),inc('i'))),
              inc('右',-1))))
-define(1450,670,'交換',block(ops+'swapItems',NAME='A',PATH='$',A='i',B='j'))
+define(1450,960,'交換',block(ops+'swapItems',NAME='A',PATH='$',A='i',B='j'))
 svg = """<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360">
 <rect width="480" height="360" fill="#edf6f7"/>
 <g font-family="sans-serif" fill="#133552">
