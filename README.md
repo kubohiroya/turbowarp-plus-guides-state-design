@@ -24,6 +24,10 @@
 - 練習用スプライトのブロックは `point: {block: call, input: count}` のように指します。ブロック ID は [exercises/talk/practice.ts](exercises/talk/practice.ts) などで `named('call', ...)` と付け、関数の入力名は `procedure(..., {inputs: ['count', 'gap']})` で付けます。`input` を省略するとブロック本体を囲みます。ブロックと入力名は生成時に照合します。
 - 指すのは操作する場所を伝える行です。答えを考えさせる問いかけの行や、自分で探してもらう行には付けません。
 
+### 機能拡張を使う見本
+
+練習用スプライトには、機能拡張のブロックを入れられません。機能拡張を使う例は `docs/samples/choices.sb3`（英語版は `docs/en/samples/`）に置き、「補足」の台詞の参考から Plus Editor で開きます。中身と機能拡張の版は `scripts/build-samples.mjs` で決めます。直したら `npm run build:samples` で作り直し、`npm run figures:blocks` で図も描き直します。
+
 ### 操作した結果の図
 
 操作や編集の結果を言う台詞には、変更後のブロックと、実行後の変数・ステージを描いた図を付けます。操作する場所は `point` で指し、結果はこの図で見せます。

@@ -279,6 +279,22 @@ scenes:
         anchor: caution-1
         text: Even with the same name, values are different if they belong to different things or have different uses. I'll explain the unit and the starting value too.
         waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: choices
+        text: When a state can only be waiting, moving or finished, you can also give that set of values a name. With "define choices" from the extension TurboWarp-Named-Values, you pick the value from a menu. Scratch can't open a project that uses this extension.
+        figure:
+          asset: blocks_model_choices
+          alt: 'Above, the declaration "define choices states as waiting,moving,finished split by ,". Below, a script that sets the variable "state" to "states: moving" when the green flag is clicked. The value is picked from a menu.'
+          caption: Decide first which values the state can have, then pick from a menu
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: choices-pick
+        text: So I won't mix up "finished" and "finish" and end up with a game that never ends. I'll open the sample from the references and pick another value for "state" from the menu.
+        waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
@@ -300,6 +316,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  blocks_model_choices:
+    kind: image
+    file: figures/blocks/model-choices.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   result_model_practice_2:
     kind: image
     file: figures/results/model-practice-2.svg

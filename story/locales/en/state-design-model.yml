@@ -7,6 +7,12 @@ strings:
     en: "Lesson: What does the value stand for?"
   - ja: 状態を名前・意味・持ち主・初期値に分け、操作による変化を説明できます。
     en: Describe state by its name, meaning, owner and starting value, and explain how operations change it.
+  - ja: 見本をPlus Editorで開く
+    en: Open the sample in Plus Editor (its words are in Japanese)
+  - ja: 機能ガイド：選択肢に名前を付け、ブロックで選ぶ
+    en: "Feature guide: Name a set of choices and pick from it in blocks"
+  - ja: 機能ガイド：表のセルの値を選択肢から選ぶ
+    en: "Feature guide: Choose the value of a cell from a menu"
 lines:
   want:
     ja: 得点と星の寿命が、どちらも同じ「数」という名前で分からなくなった。「数」って名前、ぼくの持ち物全部につけられそう。
@@ -94,6 +100,19 @@ lines:
   caution-1:
     ja: 名前が同じでも所属や用途が違えば別の値。単位や初期値も一緒に説明する。
     en: Even with the same name, values are different if they belong to different things or have different uses. I'll explain the unit and the starting value too.
+  choices:
+    ja: 状態の値が「待機・移動・終了」のように決まっているなら、その集まりに名前を付けておく方法もある。機能拡張「TurboWarp-Named-Values」の「選択肢」を使うと、値をメニューから選べるよ。この機能拡張を使った作品はScratchでは開けない。
+    en: When a state can only be waiting, moving or finished, you can also give that set of values a name. With "define choices" from the extension TurboWarp-Named-Values, you pick the value from a menu. Scratch can't open a project that uses this extension.
+    figure:
+      alt:
+        ja: 上は「選択肢 状態の種類 = 待機,移動,終了」の宣言。下は、緑の旗が押されたとき、変数「状態」を「状態の種類：移動」にする台本。値はメニューから選んでいる。
+        en: 'Above, the declaration "define choices states as waiting,moving,finished split by ,". Below, a script that sets the variable "state" to "states: moving" when the green flag is clicked. The value is picked from a menu.'
+      caption:
+        ja: 状態に入れてよい値を先に決め、メニューから選ぶ
+        en: Decide first which values the state can have, then pick from a menu
+  choices-pick:
+    ja: 「終了」と「終わり」を書き間違えて、いつまでも終わらないゲームを防げるね。参考の見本を開いて、「状態」に入れる値をメニューで選び直してみるよ。
+    en: So I won't mix up "finished" and "finish" and end up with a game that never ends. I'll open the sample from the references and pick another value for "state" from the menu.
   takeaway:
     ja: |-
       操作した場所と結果を自分で確かめるね。

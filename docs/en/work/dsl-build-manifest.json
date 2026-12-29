@@ -11,12 +11,12 @@
   "artifacts": [
     {
       "filename": "state-design-model-4.0.sb3",
-      "bytes": 89239,
-      "sha256": "25a32a444a81603f870280b27e2583ac94bce3cd883cd18f03b494505362d81d",
+      "bytes": 92976,
+      "sha256": "e3698b13ae8d5cd15d85a6dead0e1d5f1d10889d9f93268eef9c7af4b5749008",
       "source": "docs/en/work/state-design-model.k4.yml",
-      "sourceSha256": "7d34c01d6368b0b98201cc7aa349aed110ed992850a3727c37ac836933f50a7c",
+      "sourceSha256": "3f174dd1028610b6c5dcafbd28771313bbc01e5c79f53e731c386ace5a8123d4",
       "sections": 4,
-      "speeches": 18,
+      "speeches": 20,
       "targets": [
         "Stage",
         "Lesson: What does the value stand for?",
@@ -113,12 +113,12 @@
     },
     {
       "filename": "state-design-4.0.sb3",
-      "bytes": 140698,
-      "sha256": "6ea57808c046d85a26af908868570c9117e22dd492ec93a83123c9fd044e380e",
+      "bytes": 144197,
+      "sha256": "b2f6dae3d63cf39dd83beca3b31c5b0bc346d4461c7fa516d7c23e5f3e988358",
       "source": "docs/en/work/state-design.k4.yml",
-      "sourceSha256": "b64b81b92d9a699d5d0bc9bd076e42c3d55dacdd9d8468bcce7e38d0ed1ef9fb",
+      "sourceSha256": "247337d5e09c97fe87d759644c0a815d3d20a78208c601e58630d94f22ed8d6a",
       "sections": 24,
-      "speeches": 109,
+      "speeches": 111,
       "targets": [
         "Stage",
         "Lesson: What does the value stand for?",

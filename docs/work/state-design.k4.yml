@@ -244,6 +244,22 @@ scenes:
         anchor: state-design-model__caution-1
         text: 名前が同じでも所属や用途が違えば別の値。単位や初期値も一緒に説明する。
         waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: state-design-model__choices
+        text: 状態の値が「待機・移動・終了」のように決まっているなら、その集まりに名前を付けておく方法もある。機能拡張「TurboWarp-Named-Values」の「選択肢」を使うと、値をメニューから選べるよ。この機能拡張を使った作品はScratchでは開けない。
+        figure:
+          asset: blocks_model_choices
+          alt: 上は「選択肢 状態の種類 = 待機,移動,終了」の宣言。下は、緑の旗が押されたとき、変数「状態」を「状態の種類：移動」にする台本。値はメニューから選んでいる。
+          caption: 状態に入れてよい値を先に決め、メニューから選ぶ
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: state-design-model__choices-pick
+        text: 「終了」と「終わり」を書き間違えて、いつまでも終わらないゲームを防げるね。参考の見本を開いて、「状態」に入れる値をメニューで選び直してみるよ。
+        waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
@@ -1454,6 +1470,12 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  blocks_model_choices:
+    kind: image
+    file: lessons/figures/blocks/model-choices.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   result_model_practice_2:
     kind: image
     file: lessons/figures/results/model-practice-2.svg

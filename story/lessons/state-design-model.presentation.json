@@ -73,6 +73,23 @@
     "explanation": {},
     "caution-0": {},
     "caution-1": {},
+    "choices": {
+      "links": [
+        {
+          "label": "見本をPlus Editorで開く",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?project_url=https://kubohiroya.github.io/turbowarp-plus-guides-state-design/samples/choices.sb3"
+        },
+        {
+          "label": "機能ガイド：選択肢に名前を付け、ブロックで選ぶ",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/sprites/#choices"
+        },
+        {
+          "label": "機能ガイド：表のセルの値を選択肢から選ぶ",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/sprites/#list-choices"
+        }
+      ]
+    },
+    "choices-pick": {},
     "takeaway": {
       "stamp": {
         "src": "assets/moko-celebrate.svg",

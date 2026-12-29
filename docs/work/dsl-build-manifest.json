@@ -11,12 +11,12 @@
   "artifacts": [
     {
       "filename": "state-design-model-4.0.sb3",
-      "bytes": 91141,
-      "sha256": "bf157e7cec873e300056362ac523687ccfc20dab390849ead70700d7a906cdb5",
+      "bytes": 94439,
+      "sha256": "ad384f8d8e6744effbf7f11b0e62785601c9c5c07bbf74fc70a157fab1e2d682",
       "source": "story/lessons/state-design-model.k4.yml",
-      "sourceSha256": "e5f7b1fa0fe528403e5f2db87bd055f8f1e5a2a4af4ff13b475aa690c97870eb",
+      "sourceSha256": "83ba3d6b4b45ed682c58b5e37f6642acefee8eec8af435f81483ca2251b77c1c",
       "sections": 4,
-      "speeches": 18,
+      "speeches": 20,
       "targets": [
         "Stage",
         "講座：値は何を表す？",
@@ -113,12 +113,12 @@
     },
     {
       "filename": "state-design-4.0.sb3",
-      "bytes": 141644,
-      "sha256": "4ba8065648cd28afa8c8c62c01ab275af25ce5663f63ebf6b630169d78739bfd",
+      "bytes": 144701,
+      "sha256": "285acfdd44e060bff2e1b4fadb5c0dc514841e44799b8386d5465dc65b832f9a",
       "source": "story/state-design.k4.yml",
-      "sourceSha256": "3a46fc67d2017e96cbcb0dcd40c69ad7b3334ec7ea27b0221d09f3c1ab6a633d",
+      "sourceSha256": "0847af3ef599b1da2a5d029e244b096c7d640dacbfe5dcb3e977527fb117f003",
       "sections": 24,
-      "speeches": 109,
+      "speeches": 111,
       "targets": [
         "Stage",
         "講座：値は何を表す？",

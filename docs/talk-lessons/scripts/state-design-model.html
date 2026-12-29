@@ -166,52 +166,72 @@
 <span class="ln" id="L166">166</span>        anchor: caution-1
 <span class="ln" id="L167">167</span>        text: 名前が同じでも所属や用途が違えば別の値。単位や初期値も一緒に説明する。
 <span class="ln" id="L168">168</span>        waitFor: advance
-</div><span class="ln" id="L169">169</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#state-design-model--takeaway">会話で読む</a><span class="ln" id="L170">170</span>    - Moko.say:
-<span class="ln" id="L171">171</span>        styles: [moko]
-<span class="ln" id="L172">172</span>        anchor: takeaway
-<span class="ln" id="L173">173</span>        text: |-
-<span class="ln" id="L174">174</span>          操作した場所と結果を自分で確かめるね。
-<span class="ln" id="L175">175</span>          値を分けて意味を付けると、いつ変えるべきか考えやすい。
-<span class="ln" id="L176">176</span>        waitFor: advance
-</div><span class="ln" id="L177">177</span>bubbleStyles:
-<span class="ln" id="L178">178</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L179">179</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L180">180</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L181">181</span>textStyles:
-<span class="ln" id="L182">182</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L183">183</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L184">184</span>assets:
-<span class="ln" id="L185">185</span>  result_model_practice_2:
-<span class="ln" id="L186">186</span>    kind: image
-<span class="ln" id="L187">187</span>    file: figures/results/model-practice-2.svg
-<span class="ln" id="L188">188</span>    delivery: embedded
-<span class="ln" id="L189">189</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
-<span class="ln" id="L190">190</span>  blocks_model_reset:
-<span class="ln" id="L191">191</span>    kind: image
-<span class="ln" id="L192">192</span>    file: figures/blocks/model-reset.svg
-<span class="ln" id="L193">193</span>    delivery: embedded
-<span class="ln" id="L194">194</span>    loading: eager
-<span class="ln" id="L195">195</span>    retention: story
-<span class="ln" id="L196">196</span>  figure_state_design_model:
-<span class="ln" id="L197">197</span>    kind: image
-<span class="ln" id="L198">198</span>    file: figures/model.svg
-<span class="ln" id="L199">199</span>    delivery: embedded
-<span class="ln" id="L200">200</span>    loading: eager
-<span class="ln" id="L201">201</span>    retention: story
-<span class="ln" id="L202">202</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L203">203</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L204">204</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L205">205</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L206">206</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L207">207</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L208">208</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L209">209</span>cover: { backdrop: board }
-<span class="ln" id="L210">210</span>controls:
-<span class="ln" id="L211">211</span>  keymaps:
-<span class="ln" id="L212">212</span>    tutorial:
-<span class="ln" id="L213">213</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L214">214</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L215">215</span>      ArrowUp: history.previousScene
-<span class="ln" id="L216">216</span>      ArrowDown: navigation.nextScene
+</div><div class="action" id="choices"><a class="say" href="../../talk-lessons/index.html#state-design-model--choices">会話で読む</a><span class="ln" id="L169">169</span>    - Pura.say:
+<span class="ln" id="L170">170</span>        styles: [pura]
+<span class="ln" id="L171">171</span>        anchor: choices
+<span class="ln" id="L172">172</span>        text: 状態の値が「待機・移動・終了」のように決まっているなら、その集まりに名前を付けておく方法もある。機能拡張「TurboWarp-Named-Values」の「選択肢」を使うと、値をメニューから選べるよ。この機能拡張を使った作品はScratchでは開けない。
+<span class="ln" id="L173">173</span>        figure:
+<span class="ln" id="L174">174</span>          asset: blocks_model_choices
+<span class="ln" id="L175">175</span>          alt: &quot;上は「選択肢 状態の種類 = 待機,移動,終了」の宣言。下は、緑の旗が押されたとき、変数「状態」を「状態の種類：移動」にする台本。値はメニューから選んでいる。&quot;
+<span class="ln" id="L176">176</span>          caption: &quot;状態に入れてよい値を先に決め、メニューから選ぶ&quot;
+<span class="ln" id="L177">177</span>        waitFor: advance
+</div><div class="action" id="choices-pick"><a class="say" href="../../talk-lessons/index.html#state-design-model--choices-pick">会話で読む</a><span class="ln" id="L178">178</span>    - Moko.say:
+<span class="ln" id="L179">179</span>        styles: [moko]
+<span class="ln" id="L180">180</span>        anchor: choices-pick
+<span class="ln" id="L181">181</span>        text: 「終了」と「終わり」を書き間違えて、いつまでも終わらないゲームを防げるね。参考の見本を開いて、「状態」に入れる値をメニューで選び直してみるよ。
+<span class="ln" id="L182">182</span>        waitFor: advance
+</div><span class="ln" id="L183">183</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#state-design-model--takeaway">会話で読む</a><span class="ln" id="L184">184</span>    - Moko.say:
+<span class="ln" id="L185">185</span>        styles: [moko]
+<span class="ln" id="L186">186</span>        anchor: takeaway
+<span class="ln" id="L187">187</span>        text: |-
+<span class="ln" id="L188">188</span>          操作した場所と結果を自分で確かめるね。
+<span class="ln" id="L189">189</span>          値を分けて意味を付けると、いつ変えるべきか考えやすい。
+<span class="ln" id="L190">190</span>        waitFor: advance
+</div><span class="ln" id="L191">191</span>bubbleStyles:
+<span class="ln" id="L192">192</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L193">193</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L194">194</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L195">195</span>textStyles:
+<span class="ln" id="L196">196</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L197">197</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L198">198</span>assets:
+<span class="ln" id="L199">199</span>  blocks_model_choices:
+<span class="ln" id="L200">200</span>    kind: image
+<span class="ln" id="L201">201</span>    file: figures/blocks/model-choices.svg
+<span class="ln" id="L202">202</span>    delivery: embedded
+<span class="ln" id="L203">203</span>    loading: eager
+<span class="ln" id="L204">204</span>    retention: story
+<span class="ln" id="L205">205</span>  result_model_practice_2:
+<span class="ln" id="L206">206</span>    kind: image
+<span class="ln" id="L207">207</span>    file: figures/results/model-practice-2.svg
+<span class="ln" id="L208">208</span>    delivery: embedded
+<span class="ln" id="L209">209</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+<span class="ln" id="L210">210</span>  blocks_model_reset:
+<span class="ln" id="L211">211</span>    kind: image
+<span class="ln" id="L212">212</span>    file: figures/blocks/model-reset.svg
+<span class="ln" id="L213">213</span>    delivery: embedded
+<span class="ln" id="L214">214</span>    loading: eager
+<span class="ln" id="L215">215</span>    retention: story
+<span class="ln" id="L216">216</span>  figure_state_design_model:
+<span class="ln" id="L217">217</span>    kind: image
+<span class="ln" id="L218">218</span>    file: figures/model.svg
+<span class="ln" id="L219">219</span>    delivery: embedded
+<span class="ln" id="L220">220</span>    loading: eager
+<span class="ln" id="L221">221</span>    retention: story
+<span class="ln" id="L222">222</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L223">223</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L224">224</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L225">225</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L226">226</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L227">227</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L228">228</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L229">229</span>cover: { backdrop: board }
+<span class="ln" id="L230">230</span>controls:
+<span class="ln" id="L231">231</span>  keymaps:
+<span class="ln" id="L232">232</span>    tutorial:
+<span class="ln" id="L233">233</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L234">234</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L235">235</span>      ArrowUp: history.previousScene
+<span class="ln" id="L236">236</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>
