@@ -5,23 +5,23 @@
   "app": {
     "formatVersion": 1,
     "repository": "kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.139",
-    "tag": "v4.0.139",
-    "commit": "e9e5c9c8c85a7ce21cafa94a24b7c54a7a3e0227",
-    "publishedAt": "2026-12-29T20:19:33Z",
-    "sourceIdentity": "sha256:5d2e5ca1c8ed75318a76aa142e3ff55a67daa5bb6733904c4af9650e81e1031c",
+    "version": "4.0.140",
+    "tag": "v4.0.140",
+    "commit": "986a9d1fb465079570cb2b7b1c7e7f1428ddf216",
+    "publishedAt": "2026-12-29T22:35:48Z",
+    "sourceIdentity": "sha256:4e68da74d4175dcda26fdb4e799406d7b6059f3ec1eae4c447b1b6959305672f",
     "artifact": {
-      "filename": "kamishibai-4.0.139.sb3",
-      "sha256": "741dc32828892dcb468c03ba2f79fa1fd82edc233307660e05719a4a2b8b538a",
-      "size": 1828525,
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.139/kamishibai-4.0.139.sb3"
+      "filename": "kamishibai-4.0.140.sb3",
+      "sha256": "30ab3ecd61013394f4568ad34a3ca9e110299090d9ebaaf3c07f715f95e00efe",
+      "size": 1828609,
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.140/kamishibai-4.0.140.sb3"
     }
   },
   "runtime": {
-    "version": "4.0.139",
-    "baseSha256": "741dc32828892dcb468c03ba2f79fa1fd82edc233307660e05719a4a2b8b538a",
-    "runtimeSha256": "a9d9a3165428439bf9b6ea85ef9ab901fe87a1903ca4d0c318f4d24bc91dc014",
-    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.139/dist/builder/generated/dsl4-playback-runtime-extension.js",
+    "version": "4.0.140",
+    "baseSha256": "30ab3ecd61013394f4568ad34a3ca9e110299090d9ebaaf3c07f715f95e00efe",
+    "runtimeSha256": "2089f3e8e7b5d808ab0dda294c28d0b9c2268cf0207fc3d12edb1a9d4ea5f7ec",
+    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.140/dist/builder/generated/dsl4-playback-runtime-extension.js",
     "requiredCapability": "direct-story-start-v1"
   },
   "sources": {
@@ -40,8 +40,8 @@
   },
   "artifact": {
     "filename": "state-design-4.0.sb3",
-    "bytes": 144702,
-    "sha256": "daa3006baff9e1a285e5fc020fad85d3e81997bc67d66fa61f646917da7a1dd9",
+    "bytes": 144697,
+    "sha256": "6d56d3cc1c6491e8391ce53048454b7c2c5899582f3d3232acbeb94963d58f55",
     "source": "story/state-design.k4.yml",
     "sourceSha256": "0847af3ef599b1da2a5d029e244b096c7d640dacbfe5dcb3e977527fb117f003",
     "sections": 24,
@@ -63,8 +63,8 @@
   "artifacts": [
     {
       "filename": "state-design-model-4.0.sb3",
-      "bytes": 94437,
-      "sha256": "bc8599462630c4809ac604478c97129ff3653c3b4d3f8f349d7cbb0e2f2ec414",
+      "bytes": 94435,
+      "sha256": "26062874778fad9ceaff4ed9b1825058ce0403b78cf04f20b0e8e8f71333ad95",
       "source": "story/lessons/state-design-model.k4.yml",
       "sourceSha256": "83ba3d6b4b45ed682c58b5e37f6642acefee8eec8af435f81483ca2251b77c1c",
       "sections": 4,
@@ -80,8 +80,8 @@
     },
     {
       "filename": "state-design-scope-4.0.sb3",
-      "bytes": 87354,
-      "sha256": "8bc3d57e754d5f49ece217eb55bdc1162ba2eed5ae4c1d850c713c9af5eec21d",
+      "bytes": 87349,
+      "sha256": "def675667cca9b0f56153858c0d67b90ce140c37b760b1252483043e142b16a4",
       "source": "story/lessons/state-design-scope.k4.yml",
       "sourceSha256": "5330cd2a5ce8707d1e57b06994e401c4a00f9b99ef96625bf12092e4c5c0115b",
       "sections": 4,
@@ -97,8 +97,8 @@
     },
     {
       "filename": "state-design-lists-4.0.sb3",
-      "bytes": 92787,
-      "sha256": "5e93d2daeac62b8db212d91bdcbbd547a013bd831faf273ec8f055551e51b978",
+      "bytes": 92784,
+      "sha256": "f8fa1cd18f24968913cd11655c2e37a269991c8d8be1d0882750328b6139e279",
       "source": "story/lessons/state-design-lists.k4.yml",
       "sourceSha256": "439753e8451b75eef4b8e908f8d8b4e008699b0c50ea2dbc541707afba6880e3",
       "sections": 4,
@@ -114,8 +114,8 @@
     },
     {
       "filename": "state-design-owners-4.0.sb3",
-      "bytes": 93314,
-      "sha256": "5654afbfe29c4102f2ba058331d6b6096d532128426f05f678ceb9d7157ba032",
+      "bytes": 93312,
+      "sha256": "8912d3bb95f4f6feef8e8f4a8c47cb844604be41811c4e850ebc4e343b72c93e",
       "source": "story/lessons/state-design-owners.k4.yml",
       "sourceSha256": "4804d757e47bb3a6dbfa2f9f578a07e22c42c192f2b4faabbaaeeb540879f0c9",
       "sections": 4,
@@ -131,8 +131,8 @@
     },
     {
       "filename": "state-design-reset-4.0.sb3",
-      "bytes": 92897,
-      "sha256": "e2ae82ba4d9da1933657493962991b8746d54935a4e6c44fb93ab787b92f6508",
+      "bytes": 92892,
+      "sha256": "469c5342cf01ed0c6cb973b7a9028290842cb87badfac860d2f6bc7da0cd8b2b",
       "source": "story/lessons/state-design-reset.k4.yml",
       "sourceSha256": "435482e38cf732dd406606ce8b36c93db2373477d5bd322d056236a8c1d73b31",
       "sections": 4,
@@ -148,8 +148,8 @@
     },
     {
       "filename": "state-design-clones-4.0.sb3",
-      "bytes": 93706,
-      "sha256": "7fe6e00111bdc8992189a4859b5d43f3e32c16ec609d298db825b41fea176650",
+      "bytes": 93703,
+      "sha256": "6de9b45dfb62f89b36ac9c7707a7c1230b98e8c619be9291f1198db115db0451",
       "source": "story/lessons/state-design-clones.k4.yml",
       "sourceSha256": "ab4d1dec6976c5386f332d1811fa32b8e685ac63a80061548b1ad7ba09574601",
       "sections": 4,
@@ -165,8 +165,8 @@
     },
     {
       "filename": "state-design-4.0.sb3",
-      "bytes": 144702,
-      "sha256": "daa3006baff9e1a285e5fc020fad85d3e81997bc67d66fa61f646917da7a1dd9",
+      "bytes": 144697,
+      "sha256": "6d56d3cc1c6491e8391ce53048454b7c2c5899582f3d3232acbeb94963d58f55",
       "source": "story/state-design.k4.yml",
       "sourceSha256": "0847af3ef599b1da2a5d029e244b096c7d640dacbfe5dcb3e977527fb117f003",
       "sections": 24,
