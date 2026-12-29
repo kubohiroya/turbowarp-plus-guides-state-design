@@ -322,6 +322,50 @@
           }
         },
         {
+          "id": "choices",
+          "actor": "pura",
+          "text": "状態の値が「待機・移動・終了」のように決まっているなら、その集まりに名前を付けておく方法もある。機能拡張「TurboWarp-Named-Values」の「選択肢」を使うと、値をメニューから選べるよ。この機能拡張を使った作品はScratchでは開けない。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "見本をPlus Editorで開く",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?project_url=https://kubohiroya.github.io/turbowarp-plus-guides-state-design/samples/choices.sb3"
+            },
+            {
+              "label": "機能ガイド：選択肢に名前を付け、ブロックで選ぶ",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/sprites/#choices"
+            },
+            {
+              "label": "機能ガイド：表のセルの値を選択肢から選ぶ",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/sprites/#list-choices"
+            }
+          ]
+        },
+        {
+          "id": "choices-pick",
+          "actor": "moko",
+          "text": "「終了」と「終わり」を書き間違えて、いつまでも終わらないゲームを防げるね。参考の見本を開いて、「状態」に入れる値をメニューで選び直してみるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "takeaway",
           "actor": "moko",
           "text": "操作した場所と結果を自分で確かめるね。\n値を分けて意味を付けると、いつ変えるべきか考えやすい。",
