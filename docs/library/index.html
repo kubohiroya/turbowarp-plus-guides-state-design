@@ -13,7 +13,7 @@ code{white-space:pre-wrap}#raw{white-space:pre}fieldset{border:1px solid #bed2dd
 <nav><a href="#analyze">① 分析と予測</a><a href="#join">② 蔵書と貸出</a><a href="#files">教材一式</a></nav></header>
 <main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../index.html">講座トップ</a></div>
 <article id="analyze"><h2>① 30日の記録をどう扱う？</h2>
-<p>モコ「長い本なら、読むのに時間がかかるよね」<br>プラ「借りていた日数と読んだ時間は同じかな？　まず、横軸がページ数なら点がどちらに並ぶか描いてみよう」</p>
+<p>モコ「長い本なら、読むのに時間がかかるよね」<br>プラ「借りていた日数と読んだ時間は同じでしょうか？　まず、横軸がページ数なら点がどちらに並ぶか描いてみましょう」</p>
 <p>貸出1件を1行にした。蔵書IDが一致しない行と、返却までの日数が分からない行を探そう。空白は ␣ で表示する。</p>
 <button id="clean" disabled>空白を取り、英字を大文字にして蔵書と照合</button>
 <div class="scroll"><table><thead><tr><th>貸出</th><th>蔵書ID</th><th>ページ</th><th>日数</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -36,8 +36,8 @@ x はページ数、y は日数。平均は合計÷件数。中央値は小さ�
 <p>30日は延長か誤記かを原票で確認する。都合のよい相関を得るためには除かない。短い本だけでは長い本を代表できず、同じ本の繰り返しも含む。休館日や延長の影響もあり、厚さが原因とは言えない。数値の変化と調べ直す条件を両方示せれば達成。</p></details>
 </div></article>
 <article id="join"><h2>② 「森の地図」は何回借りられた？</h2>
-<p>モコ「日数が2件分しかないから、2回？」<br>プラ「貸出番号を数えてみよう。本の名前を直すときは、どの行を書き換えればいいかな」</p>
-<p>蔵書IDは本一冊につき一つ、貸出IDは貸出一回につき一つ。貸出のリストでは同じ蔵書IDが何回も現れるよ。同じ題名の本があっても、IDから探せば区別できるね。</p>
+<p>モコ「日数が2件分しかないから、2回？」<br>プラ「貸出番号を数えてみましょう。本の名前を直すときは、どの行を書き換えればいいでしょうか」</p>
+<p>蔵書IDは本一冊につき一つ、貸出IDは貸出一回につき一つ。貸出のリストでは同じ蔵書IDが何回も現れますよ。同じ題名の本があっても、IDから探せば区別できますね。</p>
 <table><thead><tr><th>蔵書ID</th><th>書名</th><th>ページ</th></tr></thead><tbody id="books"></tbody></table>
 <p>緑の旗を押し、スペースを1回ずつ押すとB1→B2→B3→B4の順に検索する。2回目で止め、「件数」「既知」「合計日数」を記録しよう。日数不明は作品内で ? と表す。</p>
 <p><a class="go" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Flibrary%2Flibrary.sb3">Editorで図書室を開く</a>　<a href="library.sb3" download>SB3を保存</a></p>
@@ -51,7 +51,7 @@ x はページ数、y は日数。平均は合計÷件数。中央値は小さ�
 <label>合計日数 <input id="sum" type="number" required min="0"></label>
 <button>貸出記録と照らし合わせる</button></fieldset></form>
 <output id="answer"></output>
-<details><summary>モコの予想を確かめる</summary><p>モコ「最後の ? が5日だと分かったら、貸出件数も増えるのかな？」</p><p>プラ「作品のコピーで『日数』リストの10番目を5に書き換えて、もう一度B2を探そう。三つの表示のどれが変わった？　上の照合欄は変更前の記録用だよ」</p></details>
+<details><summary>モコの予想を確かめる</summary><p>モコ「最後の ? が5日だと分かったら、貸出件数も増えるのかな？」</p><p>プラ「作品のコピーで『日数』リストの10番目を5に書き換えて、もう一度B2を探しましょう。三つの表示のどれが変わりましたか？　上の照合欄は変更前の記録用ですよ」</p></details>
 <details><summary>解答例と評価の目安</summary>
 <p>B2は3件、既知2件、合計7日。平均は7÷2＝3.5日。0日と仮定すると7÷3になってしまう。書名は蔵書表のB2だけ修正すればよい。</p>
 <p>件数と既知を増やす条件の違いをブロックで示し、別の本でも元の記録と照合できたら達成。L10を5日に変えると、B2の件数は3件のまま、既知は3件、合計は12日になる。</p></details>
