@@ -4,7 +4,7 @@
 <h1>上映会の照明と入場列</h1>計測と制御、モデル化とシミュレーション　50分 × 2</header>
 <main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../index.html">講座トップ</a></div><p>上映会の準備係になろう。前半は照明の切り替え、後半は受付に並ぶ人数を調べる。どちらも予想を先に書き、変える条件を一つに絞ろう。</p>
 <article><h2>1　小さなゆらぎで照明が切り替わる？　25分</h2>
-<p>モコ「明るさが49、51、48と変わったら、何度も点いたり消えたりするの？」<br>プラ「点ける境界と消す境界を少し離してみよう。間にいるときは前の状態を覚えておくんだ」</p>
+<p>モコ「明るさが49、51、48と変わったら、何度も点いたり消えたりするの？」<br>プラ「点ける境界と消す境界を少し離してみましょう。間にいるときは前の状態を覚えておくんですよ」</p>
 <strong>明るさを読む → 境界と比べる → 画面の照明を更新 → もう一度読む</strong>
 <p>模擬入力は 42・49・51・48・欠測・52・57・50・43・60。まず幅0で試し、次に幅5で同じ列を試す。設定を変えると消灯からやり直す。</p>
 <label>しきい値 <input id="threshold" type="range" min="20" max="80" value="50"> <b id="t"></b></label>
@@ -16,7 +16,7 @@
 <p><a class="go" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-state-design%2Fcontrol%2Flamp.sb3">Editorで照明を開く</a>　<a href="lamp.sb3" download>SB3を保存</a></p>
 <p>完成例は幅5。実行画面で緑の旗を押し、スペースを短く10回押す。入力リストの −1 は欠測、記録の1は点灯、0は消灯。5回目の状態を確認し、上の幅5の結果と比べよう。ステージの「幅を5にする」を0に変えて旗から再試行。入力の順番を変えた作品も作ろう。</p></article>
 <article><h2>2　実際に測ると何が違う？　25分</h2>
-<p>プラ「同じ机でも、カメラを向ける場所で明るさが変わるよ」<br>モコ「測れなかったときと暗いときを区別しよう。端末の処理時間も測れるかな？」</p>
+<p>プラ「同じ机でも、カメラを向ける場所で明るさが変わりますよ」<br>モコ「測れなかったときと暗いときを区別しよう。端末の処理時間も測れるかな？」</p>
 <h3>カメラで仮想照明を切り替える（任意）</h3>
 <p>使用を許可された端末で、人や書類の映らない無地の紙に向ける。開始時だけカメラの許可を求め、約0.5秒ごとに画像の平均的な明るさを0〜100で計算する。このページでは映像の保存・送信はしない。マイクは使わない。停止するかページを隠すとカメラを解放する。</p>
 <button id="start">カメラ計測を開始</button><button id="stop" disabled>停止</button>
@@ -31,7 +31,7 @@
 <output id="measured">端末タイマー未計測</output>
 <p>出力した点数が次の計測時間に影響する。このフィードバックと固定の模擬入力の違いを説明しよう。計測が0ならタイマーの分解能も考えよう。</p></article>
 <article><h2>3　受付を増やせば列は消える？　50分</h2>
-<p>モコ「平均で毎分1人来て、1人案内できるなら、列はできないよね？」<br>プラ「同じ人数でも、2人ずつ来たらどうなるかな。最初の12分を何度も試そう」</p>
+<p>モコ「平均で毎分1人来て、1人案内できるなら、列はできないよね？」<br>プラ「同じ人数でも、2人ずつ来たらどうなるでしょうか。最初の12分を何度も試しましょう」</p>
 <p>最初の列は0人。毎分の初めに2人の候補がそれぞれ確率 p で来場し、分末までに受付1か所につき1人を案内する。ペア来場では2人が一緒に確率 p で来る。どちらも平均の到着人数は毎分 2p 人。待ち人数は「前の列＋到着人数−受付数」と0の大きい方。</p>
 <label>来場確率 p <select id="prob"><option>0.25</option><option selected>0.5</option><option>0.75</option></select></label>
 <label>到着の仕方 <select id="group"><option value="single">独立</option><option value="pair">ペア</option></select></label>
