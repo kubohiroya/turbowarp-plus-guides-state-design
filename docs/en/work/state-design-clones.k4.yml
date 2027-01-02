@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I'm worried that if I change one star's lifetime, the others will change too. Imagine if one twin got a haircut and the other one's hair got shorter!
+        text: If I change one star's lifetime, I bet the others will change too. Like one twin getting a haircut and the other one's hair getting shorter.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you want to compare the value when a clone is made with what happens when you change the parent afterwards?
+        text: I can see why you are worried. Would you like to compare the value when a clone is made with what happens when you change the parent afterwards?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to put out stars with lifetimes of 2 and 4 seconds at the same time, and check.
+        text: Yeah. I want to put out stars with lifetimes of 2 and 4 seconds at the same time, and see what happens.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,20 +110,20 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can watch the sprite variables a clone inherits, and how each clone keeps its own state afterwards.
+        text: Then let us watch the sprite variables a clone inherits, and how each clone keeps its own state afterwards.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: If three stars come out, do they all have to get the same lifetime?
+        text: If three stars come out, do they all have to get the same lifetime? Exactly equal, like sharing out snacks?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "If you set the lifetime of the original sprite when you make a clone, the clone inherits the value its "
+          - "No, they can be different. If you set the lifetime of the original sprite when you make a clone, the clone inherits the value its "
           - span:
               text: variables for this sprite only
               style: keyword
@@ -137,13 +137,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: G puts out stars with different lifetimes. The one with the shorter lifetime disappears first. Making another star doesn't change the local value of a clone you made earlier.
+        text: "G puts out stars with different lifetimes, and the one with the shorter lifetime disappears first. Please do not worry: making another star does not change the local value of a clone you made earlier."
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to try "See how clones differ" for myself. What do I use, and what should I check?
+        text: I'll try "See how clones differ", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -179,7 +179,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. So that nothing touches the state of an existing project, all the variables and lists here belong to the lesson sprite only. You can run the R, A and G scripts separately from the code area.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. All the variables and lists in this practice are for the lesson sprite only, so they do not touch the state of your own project. You can run each of the R, A and G scripts on its own from the code area.
         waitFor: advance
     - Pura.say:
         styles:
@@ -187,7 +187,7 @@ scenes:
         anchor: practice-0
         point:
           block: key
-        text: "Read the G script, and check the order: set the parent's lifetime to 2 and make the first clone, then set it to 4 and make the second."
+        text: Please read the G script, and check the order. It sets the parent's lifetime to 2 and makes the first clone, then sets it to 4 and makes the second.
         figure:
           asset: blocks_clones_g
           alt: The "when g key pressed" script. It goes left, runs "set lifetime to 2" and "create clone of myself", then goes right and runs "set lifetime to 4" and "create clone of myself". These four are outlined in red.
@@ -199,13 +199,13 @@ scenes:
         anchor: practice-1
         point:
           block: key
-        text: I'll open the Run view, then click G in the code area. One star appears on the left, and one on the right.
+        text: I open the Run view, then click G in the code area. One star on the left, and one on the right!
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: Watch the left star disappear after about 2 seconds, and the right one after about 4. Making the second star doesn't rewrite the first one's lifetime.
+        text: Please watch the left star disappear after about 2 seconds, and the right one after about 4. Making the second star does not rewrite the first one's lifetime.
         figure:
           asset: result_clones_practice_2
           alt: About 1 second after G, there is one star on each side. After about 3 seconds, only the right star is left. The parent's lifetime is 4.
@@ -217,7 +217,7 @@ scenes:
         anchor: practice-3
         point:
           block: cloned
-        text: I'll check that when a clone starts, it waits for its own "lifetime" and then deletes itself. I won't look at just the parent's variable and decide that all the clones have the same value.
+        text: When a clone starts, it waits for its own "lifetime" and then deletes itself. I nearly looked at just the parent's variable and thought "they all have the same value".
         figure:
           asset: blocks_clones_start
           alt: The "when I start as a clone" script. After showing the sprite, "wait lifetime seconds" and "delete this clone" are outlined in red.
@@ -260,25 +260,25 @@ scenes:
           Which would you try here?
           A: All of them keep reading one lifetime
           B: Each star has its own local lifetime
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: B. If you separate the state of the whole from the state of each one, it's easier to handle several clones.
+        text: The answer is B. If you separate the state of the whole from the state of each one, it is easier to handle several clones.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: A clone inherits the values of variables for this sprite only when it's made, and after that each clone has its own. A global variable would be shared instead.
+        text: A clone inherits the values of variables for this sprite only when it is made, and after that each clone has its own. The way the values quietly branch apart is just so... excuse me. Please note that a global variable would be shared instead.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: In a project that keeps making clones, I'll also design when to delete them, and a limit. This example makes just two and deletes them.
+        text: In a project that keeps making clones, I have to decide when to delete them, and how many at most. This one just makes two and deletes them, so it's easy.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -286,8 +286,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          If I separate the state of the whole from the state of each one, it's easier to handle several clones.
+          I'll run it and check for myself.
+          Keep the state of the whole apart from the state of each star. Then lots of clones don't scare me!
         waitFor: advance
 bubbleStyles:
   pura:

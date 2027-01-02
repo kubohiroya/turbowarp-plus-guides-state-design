@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../../talk-lessons/index.html#state-design-lists--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: &quot;今の得点だけでなく、何回取得したかの順番も残したい。日記みたいに、毎回つけておきたいんだ。&quot;
+<span class="ln" id="L38">38</span>        text: &quot;今の得点だけじゃなくて、何をどの順番で取ったかも残したい。日記みたいに、毎回つけときたいんだ。ほんとの日記は三日で終わったけど。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../../talk-lessons/index.html#state-design-lists--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 合計を一つの変数で持ち、取得ごとの記録をリストへ追加したいのかな？
+<span class="ln" id="L43">43</span>        text: &quot;記録はプログラムに任せれば続きますよ。合計を一つの変数で持ち、取得ごとの記録をリストへ追加したい、ということでよいですか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../../talk-lessons/index.html#state-design-lists--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: うん。二回取ったら、得点2と記録二件を見たい。
+<span class="ln" id="L48">48</span>        text: &quot;それそれ。二回取ったら、得点2と記録二件が見たい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -58,20 +58,20 @@
 <div class="action" id="capability"><a class="say" href="../../talk-lessons/index.html#state-design-lists--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
-<span class="ln" id="L61">61</span>        text: 一つの現在値と複数件の記録を区別し、リストの順番と件数を確認できます。
+<span class="ln" id="L61">61</span>        text: &quot;分かりました。一つの現在値と複数件の記録を区別し、リストの順番と件数を確認できるようになりましょう。&quot;
 <span class="ln" id="L62">62</span>        waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../../talk-lessons/index.html#state-design-lists--feature-0">会話で読む</a><span class="ln" id="L63">63</span>    - Moko.say:
 <span class="ln" id="L64">64</span>        styles: [moko]
 <span class="ln" id="L65">65</span>        anchor: feature-0
-<span class="ln" id="L66">66</span>        text: 取った星を全部「最後の星」に保存すれば完璧だよ。
+<span class="ln" id="L66">66</span>        text: &quot;取った星を全部「最後の星」に保存すればいいや。変数一つで完璧！&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../../talk-lessons/index.html#state-design-lists--feature-1">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
 <span class="ln" id="L70">70</span>        anchor: feature-1
 <span class="ln" id="L71">71</span>        text:
-<span class="ln" id="L72">72</span>          - &quot;最後だけ欲しいなら変数一つで足りる。取った順を後で見たいなら、&quot;
+<span class="ln" id="L72">72</span>          - &quot;最後だけ欲しいなら、変数一つで足ります。でも、入れるたびに前の値は消えてしまいます。取った順を後で見たいなら、&quot;
 <span class="ln" id="L73">73</span>          - span: {text: &quot;リストに項目を一つずつ追加&quot;, style: keyword}
-<span class="ln" id="L74">74</span>          - &quot;する。&quot;
+<span class="ln" id="L74">74</span>          - &quot;しましょう。&quot;
 <span class="ln" id="L75">75</span>        figure:
 <span class="ln" id="L76">76</span>          asset: figure_state_design_lists
 <span class="ln" id="L77">77</span>          alt: &quot;取得するたびに、変数の得点は0、1、2、3と上書きされる。リストには取得1、取得2、取得3が末尾へ順に追加される。&quot;
@@ -80,12 +80,12 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../talk-lessons/index.html#state-design-lists--feature-2">会話で読む</a><span class="ln" id="L80">80</span>    - Pura.say:
 <span class="ln" id="L81">81</span>        styles: [pura]
 <span class="ln" id="L82">82</span>        anchor: feature-2
-<span class="ln" id="L83">83</span>        text: Aを3回押すと得点は3、取得記録は3項目。得点と記録は目的が違うので、リストの長さと点数を同じ意味だと決めつけない。
+<span class="ln" id="L83">83</span>        text: &quot;Aを3回押すと得点は3、取得記録は3項目になります。ただ、得点と記録は目的が違うので、リストの長さと点数を同じ意味だと決めつけないでくださいね。&quot;
 <span class="ln" id="L84">84</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../../talk-lessons/index.html#state-design-lists--how">会話で読む</a><span class="ln" id="L85">85</span>    - Moko.say:
 <span class="ln" id="L86">86</span>        styles: [moko]
 <span class="ln" id="L87">87</span>        anchor: how
-<span class="ln" id="L88">88</span>        text: 「リストに順番を残す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+<span class="ln" id="L88">88</span>        text: &quot;「リストに順番を残す」、ぼくもやってみたい。どこを触って、何を見ればいいの？&quot;
 <span class="ln" id="L89">89</span>        waitFor: advance
 </div><span class="ln" id="L90">90</span>    - goto: practice
 <span class="ln" id="L91">91</span><span id="scene-practice"></span>  practice:
@@ -99,19 +99,19 @@
 <span class="ln" id="L99">99</span>        styles: [pura]
 <span class="ln" id="L100">100</span>        anchor: prepare
 <span class="ln" id="L101">101</span>        point: code.workspace
-<span class="ln" id="L102">102</span>        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+<span class="ln" id="L102">102</span>        text: &quot;講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。&quot;
 <span class="ln" id="L103">103</span>        waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../../talk-lessons/index.html#state-design-lists--practice-0">会話で読む</a><span class="ln" id="L104">104</span>    - Pura.say:
 <span class="ln" id="L105">105</span>        styles: [pura]
 <span class="ln" id="L106">106</span>        anchor: practice-0
 <span class="ln" id="L107">107</span>        point: {block: reset}
-<span class="ln" id="L108">108</span>        text: Rを実行して、得点と取得記録を初期化しよう。
+<span class="ln" id="L108">108</span>        text: &quot;まずRを実行して、得点と取得記録を初期化してください。&quot;
 <span class="ln" id="L109">109</span>        waitFor: advance
 </div><div class="action" id="practice-1"><a class="say" href="../../talk-lessons/index.html#state-design-lists--practice-1">会話で読む</a><span class="ln" id="L110">110</span>    - Moko.say:
 <span class="ln" id="L111">111</span>        styles: [moko]
 <span class="ln" id="L112">112</span>        anchor: practice-1
 <span class="ln" id="L113">113</span>        point: {block: score}
-<span class="ln" id="L114">114</span>        text: Aのかたまりを二回クリックするね。得点2、リストは「取得:1」「取得:2」の順になる。
+<span class="ln" id="L114">114</span>        text: &quot;Aのかたまりを二回クリック。得点は2で、リストは「取得:1」「取得:2」の順に並んだ！ ぼくより日記が得意だ。&quot;
 <span class="ln" id="L115">115</span>        figure:
 <span class="ln" id="L116">116</span>          asset: result_lists_practice_1
 <span class="ln" id="L117">117</span>          alt: &quot;得点は2、取得記録は1番目が「取得:1」、2番目が「取得:2」。&quot;
@@ -121,7 +121,7 @@
 <span class="ln" id="L121">121</span>        styles: [pura]
 <span class="ln" id="L122">122</span>        anchor: practice-2
 <span class="ln" id="L123">123</span>        point: {block: change}
-<span class="ln" id="L124">124</span>        text: Aの中の「得点を1ずつ変える」と「取得記録に追加する」を読み、現在値と履歴の役割を比べよう。
+<span class="ln" id="L124">124</span>        text: &quot;次に、Aの中の「得点を1ずつ変える」と「取得記録に追加する」を読み、現在値と履歴の役割を比べてみましょう。&quot;
 <span class="ln" id="L125">125</span>        figure:
 <span class="ln" id="L126">126</span>          asset: blocks_lists_take
 <span class="ln" id="L127">127</span>          alt: &quot;「aキーが押されたとき」の台本。現在値を変える「得点を1ずつ変える」と、履歴を残す「取得記録に追加する」が赤い枠で囲まれています。&quot;
@@ -130,7 +130,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#state-design-lists--practice-3">会話で読む</a><span class="ln" id="L130">130</span>    - Moko.say:
 <span class="ln" id="L131">131</span>        styles: [moko]
 <span class="ln" id="L132">132</span>        anchor: practice-3
-<span class="ln" id="L133">133</span>        text: リストの表示を閉じてもデータが消えないことを確認し、Rを実行したときに初めて空になるかを見るね。
+<span class="ln" id="L133">133</span>        text: &quot;リストの表示を閉じても、データは消えてない。よかった！ Rを実行したら、そこで初めて空になったよ。&quot;
 <span class="ln" id="L134">134</span>        figure:
 <span class="ln" id="L135">135</span>          asset: blocks_lists_clear
 <span class="ln" id="L136">136</span>          alt: &quot;「rキーが押されたとき」の台本。得点を0にした後の「取得記録のすべてを削除する」が赤い枠で囲まれています。&quot;
@@ -148,33 +148,33 @@
 <span class="ln" id="L148">148</span>        styles: [pura]
 <span class="ln" id="L149">149</span>        anchor: question
 <span class="ln" id="L150">150</span>        text: |-
-<span class="ln" id="L151">151</span>          この場面で試すなら、どちら？
+<span class="ln" id="L151">151</span>          この場面で試すなら、どちらでしょうか？
 <span class="ln" id="L152">152</span>          A：取った順をリストに追加する
 <span class="ln" id="L153">153</span>          B：一つの変数を毎回上書きする
-<span class="ln" id="L154">154</span>          自分の答えを考えてから、ステージをクリックして説明を読もう。
+<span class="ln" id="L154">154</span>          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
 <span class="ln" id="L155">155</span>        waitFor: advance
 </div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#state-design-lists--explanation">会話で読む</a><span class="ln" id="L156">156</span>    - Pura.say:
 <span class="ln" id="L157">157</span>        styles: [pura]
 <span class="ln" id="L158">158</span>        anchor: explanation
-<span class="ln" id="L159">159</span>        text: A。最後の値だけか、複数の値と並び順が必要かで使い分ける。
+<span class="ln" id="L159">159</span>        text: &quot;答えはAです。最後の値だけでよいか、複数の値と並び順が必要かで使い分けましょう。&quot;
 <span class="ln" id="L160">160</span>        waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#state-design-lists--caution-0">会話で読む</a><span class="ln" id="L161">161</span>    - Pura.say:
 <span class="ln" id="L162">162</span>        styles: [pura]
 <span class="ln" id="L163">163</span>        anchor: caution-0
-<span class="ln" id="L164">164</span>        text: リストの件数が得点と同じとは限らない。得点が増減する本番のルールでは、それぞれの意味を決める。
+<span class="ln" id="L164">164</span>        text: &quot;念のため、リストの件数が得点と同じとは限りません。得点が増減する本番のルールでは、それぞれの意味を決めてください。&quot;
 <span class="ln" id="L165">165</span>        waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#state-design-lists--caution-1">会話で読む</a><span class="ln" id="L166">166</span>    - Moko.say:
 <span class="ln" id="L167">167</span>        styles: [moko]
 <span class="ln" id="L168">168</span>        anchor: caution-1
-<span class="ln" id="L169">169</span>        text: 並行する処理が追加する場合、順序が常に同じとは限らない。時刻や種類を残す設計も検討しよう。
+<span class="ln" id="L169">169</span>        text: &quot;いくつもの処理が並行して書き込んだら、順番が毎回同じとは限らないよね？ 時刻とか種類も一緒に残すといいのかも。&quot;
 <span class="ln" id="L170">170</span>        waitFor: advance
 </div><span class="ln" id="L171">171</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#state-design-lists--takeaway">会話で読む</a><span class="ln" id="L172">172</span>    - Moko.say:
 <span class="ln" id="L173">173</span>        styles: [moko]
 <span class="ln" id="L174">174</span>        anchor: takeaway
 <span class="ln" id="L175">175</span>        text: |-
-<span class="ln" id="L176">176</span>          操作した場所と結果を自分で確かめるね。
-<span class="ln" id="L177">177</span>          最後の値だけか、複数の値と並び順が必要かで使い分ける。
+<span class="ln" id="L176">176</span>          ぼくも動かして確かめるね。
+<span class="ln" id="L177">177</span>          最後の一個だけでいいなら変数。いっぱい順番どおりに残すならリスト。日記はリストだ！
 <span class="ln" id="L178">178</span>        waitFor: advance
 </div><span class="ln" id="L179">179</span>bubbleStyles:
 <span class="ln" id="L180">180</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

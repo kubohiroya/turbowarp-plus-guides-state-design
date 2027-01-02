@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../../talk-lessons/index.html#state-design-owners--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: &quot;いくつものスクリプトが得点を変えていて、原因を追いにくい。みんなが勝手に点数をつける、ふしぎな学級会みたい。&quot;
+<span class="ln" id="L38">38</span>        text: &quot;いろんなスクリプトが得点を変えてて、だれのせいか分かんない。みんなが勝手に点数をつける、ふしぎな学級会みたい。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../../talk-lessons/index.html#state-design-owners--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 読むだけの処理と、実際に値を変える処理を区別したいのかな？
+<span class="ln" id="L43">43</span>        text: &quot;にぎやかな学級会ですね。まず、読むだけの処理と、実際に値を変える処理を区別してみましょうか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../../talk-lessons/index.html#state-design-owners--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: そう。加点する担当と初期化する担当をはっきりさせたい。
+<span class="ln" id="L48">48</span>        text: &quot;うん。点を足す係と、0に戻す係をはっきりさせたい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -58,22 +58,22 @@
 <div class="action" id="capability"><a class="say" href="../../talk-lessons/index.html#state-design-owners--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
-<span class="ln" id="L61">61</span>        text: 値を表示する処理と書き換える処理を分け、更新する担当を絞れます。
+<span class="ln" id="L61">61</span>        text: &quot;ここでは、値を表示する処理と書き換える処理を分け、更新する担当を絞る方法をお伝えします。&quot;
 <span class="ln" id="L62">62</span>        waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../../talk-lessons/index.html#state-design-owners--feature-0">会話で読む</a><span class="ln" id="L63">63</span>    - Moko.say:
 <span class="ln" id="L64">64</span>        styles: [moko]
 <span class="ln" id="L65">65</span>        anchor: feature-0
-<span class="ln" id="L66">66</span>        text: 表示係も星もプレイヤーも、全員が加点してくれたら親切。
+<span class="ln" id="L66">66</span>        text: &quot;表示係も星もプレイヤーも、全員が加点してくれたら親切じゃない？ ぼくは寝てるだけで高得点！&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../../talk-lessons/index.html#state-design-owners--feature-1">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
 <span class="ln" id="L70">70</span>        anchor: feature-1
 <span class="ln" id="L71">71</span>        text:
-<span class="ln" id="L72">72</span>          - &quot;誰が書いたか分からなくなるね。&quot;
+<span class="ln" id="L72">72</span>          - &quot;ご親切ですが、誰が書いたか分からなくなってしまいます。&quot;
 <span class="ln" id="L73">73</span>          - span: {text: &quot;得点の更新&quot;, style: keyword}
 <span class="ln" id="L74">74</span>          - &quot;は収集処理にまとめ、&quot;
 <span class="ln" id="L75">75</span>          - span: {text: &quot;表示係は読むだけ&quot;, style: keyword}
-<span class="ln" id="L76">76</span>          - &quot;にしよう。&quot;
+<span class="ln" id="L76">76</span>          - &quot;にしましょう。&quot;
 <span class="ln" id="L77">77</span>        figure:
 <span class="ln" id="L78">78</span>          asset: figure_state_design_owners
 <span class="ln" id="L79">79</span>          alt: &quot;書き換える担当を決めるの説明図&quot;
@@ -83,17 +83,17 @@
 <span class="ln" id="L83">83</span>        styles: [pura]
 <span class="ln" id="L84">84</span>        anchor: feature-2
 <span class="ln" id="L85">85</span>        point: project.search
-<span class="ln" id="L86">86</span>        text: 作品全体からのキーワード検索では、得点を読むブロックと更新するブロックを区別できる。変わる値を見つけて、責任を持つスクリプトを選ぶ。
+<span class="ln" id="L86">86</span>        text: &quot;作品全体からのキーワード検索では、得点を読むブロックと更新するブロックを区別できます。変わる値を見つけて、責任を持つスクリプトを選んでください。&quot;
 <span class="ln" id="L87">87</span>        waitFor: advance
 </div><div class="action" id="feature-3"><a class="say" href="../../talk-lessons/index.html#state-design-owners--feature-3">会話で読む</a><span class="ln" id="L88">88</span>    - Moko.say:
 <span class="ln" id="L89">89</span>        styles: [moko]
 <span class="ln" id="L90">90</span>        anchor: feature-3
-<span class="ln" id="L91">91</span>        text: 星は取得を知らせ、得点の担当が書き換え、表示係が読む。一つの変更を矢印で追えるね。
+<span class="ln" id="L91">91</span>        text: &quot;星が「取られたよ」って知らせて、得点の担当が書き換えて、表示係が読む。お店の注文みたいに、矢印で順番に追えるね。&quot;
 <span class="ln" id="L92">92</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../../talk-lessons/index.html#state-design-owners--how">会話で読む</a><span class="ln" id="L93">93</span>    - Moko.say:
 <span class="ln" id="L94">94</span>        styles: [moko]
 <span class="ln" id="L95">95</span>        anchor: how
-<span class="ln" id="L96">96</span>        text: 「書き換える担当を決める」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+<span class="ln" id="L96">96</span>        text: &quot;「書き換える担当を決める」、ぼくもやってみたい。どこを触って、何を見ればいいの？&quot;
 <span class="ln" id="L97">97</span>        waitFor: advance
 </div><span class="ln" id="L98">98</span>    - goto: practice
 <span class="ln" id="L99">99</span><span id="scene-practice"></span>  practice:
@@ -107,19 +107,19 @@
 <span class="ln" id="L107">107</span>        styles: [pura]
 <span class="ln" id="L108">108</span>        anchor: prepare
 <span class="ln" id="L109">109</span>        point: code.workspace
-<span class="ln" id="L110">110</span>        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+<span class="ln" id="L110">110</span>        text: &quot;講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。&quot;
 <span class="ln" id="L111">111</span>        waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../../talk-lessons/index.html#state-design-owners--practice-0">会話で読む</a><span class="ln" id="L112">112</span>    - Pura.say:
 <span class="ln" id="L113">113</span>        styles: [pura]
 <span class="ln" id="L114">114</span>        anchor: practice-0
 <span class="ln" id="L115">115</span>        point: project.search
-<span class="ln" id="L116">116</span>        text: 作品全体からのキーワード検索で「得点」を探し、講座用スプライトの使用箇所を開こう。
+<span class="ln" id="L116">116</span>        text: &quot;作品全体からのキーワード検索で「得点」を探し、講座用スプライトの使用箇所を開いてください。&quot;
 <span class="ln" id="L117">117</span>        waitFor: advance
 </div><div class="action" id="practice-1"><a class="say" href="../../talk-lessons/index.html#state-design-owners--practice-1">会話で読む</a><span class="ln" id="L118">118</span>    - Moko.say:
 <span class="ln" id="L119">119</span>        styles: [moko]
 <span class="ln" id="L120">120</span>        anchor: practice-1
 <span class="ln" id="L121">121</span>        point: {block: score}
-<span class="ln" id="L122">122</span>        text: Aが加点し、Rが初期化していることを確認するね。取得記録へ文字を作る部分は、得点を読んでいる。
+<span class="ln" id="L122">122</span>        text: &quot;点を足してるのがAで、初期化してるのがR。取得記録の文字を作るとこは、得点を読んでるだけだ。&quot;
 <span class="ln" id="L123">123</span>        figure:
 <span class="ln" id="L124">124</span>          asset: blocks_owners_roles
 <span class="ln" id="L125">125</span>          alt: &quot;上はRの台本で「得点を0にする」が赤い枠。下はAの台本で「得点を1ずつ変える」と、取得記録へ追加する文字の中で得点を読むブロックが赤い枠です。&quot;
@@ -129,7 +129,7 @@
 <span class="ln" id="L129">129</span>        styles: [pura]
 <span class="ln" id="L130">130</span>        anchor: practice-2
 <span class="ln" id="L131">131</span>        point: {block: reset}
-<span class="ln" id="L132">132</span>        text: Rの後にAを三回実行し、得点3と記録三件を確認しよう。値の変更を、実行した担当に対応させる。
+<span class="ln" id="L132">132</span>        text: &quot;Rの後にAを三回実行し、得点3と記録三件を確認してください。値の変更を、実行した担当に対応させてみましょう。&quot;
 <span class="ln" id="L133">133</span>        figure:
 <span class="ln" id="L134">134</span>          asset: result_owners_practice_2
 <span class="ln" id="L135">135</span>          alt: &quot;得点は3、取得記録は「取得:1」「取得:2」「取得:3」の3件。&quot;
@@ -138,7 +138,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#state-design-owners--practice-3">会話で読む</a><span class="ln" id="L138">138</span>    - Moko.say:
 <span class="ln" id="L139">139</span>        styles: [moko]
 <span class="ln" id="L140">140</span>        anchor: practice-3
-<span class="ln" id="L141">141</span>        text: 表示係へさらに加点を置くと二重更新になるので、表示と更新を分ける理由を説明するね。
+<span class="ln" id="L141">141</span>        text: &quot;ここで表示係まで点を足したら、二重更新になっちゃう。だから、見せる係と変える係は別々なんだ。&quot;
 <span class="ln" id="L142">142</span>        waitFor: advance
 </div><span class="ln" id="L143">143</span>    - broadcastMessageAndWait: 講座の操作を確かめる
 <span class="ln" id="L144">144</span>    - goto: more
@@ -153,33 +153,33 @@
 <span class="ln" id="L153">153</span>        styles: [pura]
 <span class="ln" id="L154">154</span>        anchor: question
 <span class="ln" id="L155">155</span>        text: |-
-<span class="ln" id="L156">156</span>          この場面で試すなら、どちら？
+<span class="ln" id="L156">156</span>          この場面で試すなら、どちらでしょうか？
 <span class="ln" id="L157">157</span>          A：表示するたびにも点数を増やす
 <span class="ln" id="L158">158</span>          B：加点は収集処理、表示は読み取り
-<span class="ln" id="L159">159</span>          自分の答えを考えてから、ステージをクリックして説明を読もう。
+<span class="ln" id="L159">159</span>          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
 <span class="ln" id="L160">160</span>        waitFor: advance
 </div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#state-design-owners--explanation">会話で読む</a><span class="ln" id="L161">161</span>    - Pura.say:
 <span class="ln" id="L162">162</span>        styles: [pura]
 <span class="ln" id="L163">163</span>        anchor: explanation
-<span class="ln" id="L164">164</span>        text: B。読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
+<span class="ln" id="L164">164</span>        text: &quot;答えはBです。読み取りと書き込みを分けると、値がおかしくなった場所を探しやすくなります。&quot;
 <span class="ln" id="L165">165</span>        waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#state-design-owners--caution-0">会話で読む</a><span class="ln" id="L166">166</span>    - Pura.say:
 <span class="ln" id="L167">167</span>        styles: [pura]
 <span class="ln" id="L168">168</span>        anchor: caution-0
-<span class="ln" id="L169">169</span>        text: 担当を一つにするとは、全ての処理を一つの巨大なスクリプトへまとめることではない。更新の入口を整理する。
+<span class="ln" id="L169">169</span>        text: &quot;大事なことなので、もう一つ。担当を一つにするとは、全ての処理を一つの巨大なスクリプトへまとめることではありません。更新の入口を整理することです。&quot;
 <span class="ln" id="L170">170</span>        waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#state-design-owners--caution-1">会話で読む</a><span class="ln" id="L171">171</span>    - Moko.say:
 <span class="ln" id="L172">172</span>        styles: [moko]
 <span class="ln" id="L173">173</span>        anchor: caution-1
-<span class="ln" id="L174">174</span>        text: イベントや関数で更新を依頼する場合も、誰が最終的に値を書き換えるかを追えるようにする。
+<span class="ln" id="L174">174</span>        text: &quot;イベントとか関数で「得点変えといて」って頼んだときも、最後にだれが書き換えたか、たどれるようにしとくね。犯人さがしは短いほうがいい。&quot;
 <span class="ln" id="L175">175</span>        waitFor: advance
 </div><span class="ln" id="L176">176</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#state-design-owners--takeaway">会話で読む</a><span class="ln" id="L177">177</span>    - Moko.say:
 <span class="ln" id="L178">178</span>        styles: [moko]
 <span class="ln" id="L179">179</span>        anchor: takeaway
 <span class="ln" id="L180">180</span>        text: |-
-<span class="ln" id="L181">181</span>          操作した場所と結果を自分で確かめるね。
-<span class="ln" id="L182">182</span>          読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
+<span class="ln" id="L181">181</span>          ぼくも動かして確かめるね。
+<span class="ln" id="L182">182</span>          読む係と書く係を分けとく。そしたら、値がおかしいとき、書く係だけ見ればいい！
 <span class="ln" id="L183">183</span>        waitFor: advance
 </div><span class="ln" id="L184">184</span>bubbleStyles:
 <span class="ln" id="L185">185</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

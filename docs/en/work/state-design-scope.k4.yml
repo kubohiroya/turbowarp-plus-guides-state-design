@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I'm not sure whether everyone's score and each star's lifetime should both be shared. It would be odd to write the class scoreboard and my bedtime on the same blackboard.
+        text: Should everyone's score and each star's lifetime both be shared? It'd be odd to write the class scoreboard and my bedtime on the same blackboard.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you want to decide whether several things need to read the same value, or each one needs its own?
+        text: Your bedtime is certainly yours alone. Shall we think about whether several things need to read the same value, or each one needs its own?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. My idea is one score for everything, and a lifetime for each star. I want to compare that.
+        text: Yeah. One score for everything, and one lifetime for each star. How about that?
         waitFor: advance
     - goto: feature
   feature:
@@ -110,13 +110,13 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can tell values shared by the whole project from values that belong to one sprite, and check where they can be used.
+        text: That is a good idea. Let us compare them as we tell values shared by the whole project from values that belong to one sprite, and check where they can be used.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: I want to make everything global, and give every star a score!
+        text: Sorting them out is a pain. I'll just make everything global, and give every star a score!
         waitFor: advance
     - Pura.say:
         styles:
@@ -141,13 +141,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: State that stands for a rule of the whole game goes with the whole project. State of a single star goes in a variable for that sprite only. Each clone can have its own local variable.
+        text: State that stands for a rule of the whole game goes with the whole project. State of a single star goes in a variable for that sprite only. Each clone can have its own local variable. The same name, but separate contents! It is such a clever... excuse me.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to try "Which one owns it?" for myself. What do I use, and what should I check?
+        text: I want to try "Which one owns it?", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -183,33 +183,33 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. So that nothing touches the state of an existing project, all the variables and lists here belong to the lesson sprite only. You can run the R, A and G scripts separately from the code area.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. All the variables and lists in this practice are for the lesson sprite only, so they do not touch the state of your own project. You can run each of the R, A and G scripts on its own from the code area.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
         point: sprite.list
-        text: Select the lesson sprite and check where its variables belong. To run safely on its own, this practice keeps both score and lifetime for this sprite only.
+        text: Please select the lesson sprite and check where its variables belong. To run safely on its own, this practice keeps both score and lifetime for this sprite only.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-1
         point: sprite.list
-        text: I'll select the Stage too, and compare it with the list of variables for all sprites. In a project that has none, the Stage's list is empty.
+        text: I select the Stage too, and compare it with the list of variables for all sprites. In a project that has none, the Stage's list is empty. If it were a fridge, that'd be sad.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: When you design this for your own project, write down who reads and writes the score, and decide whether it needs to be shared by everything.
+        text: When you design this for your own project, please write down who reads and writes the score, and decide whether it needs to be shared by everything.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-3
-        text: If I really change the scope of a variable, I'll save a copy first, and check the effect on the blocks that use it and on the clones.
+        text: If I really change the scope of a variable, I'll save a copy first. Then I'll check what happens to the blocks that use it and to the clones.
         waitFor: advance
     - goto: more
   more:
@@ -248,19 +248,19 @@ scenes:
           Which would you try here?
           A: One score and one lifetime for everything
           B: The score for everything, a lifetime for each star
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: B. Even with the same name, a value works differently depending on what owns it.
+        text: The answer is B. Even with the same name, a value works differently depending on what owns it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: This practice doesn't create or change any of your global variables. The variables it adds for this sprite don't prove that a shared version is done.
+        text: Please note that this practice does not create or change any of your global variables. Please do not take the variables it adds for this sprite as proof that a shared version is done.
         waitFor: advance
     - Moko.say:
         styles:
@@ -274,8 +274,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          Even with the same name, a value works differently depending on what owns it.
+          I'll run it and check for myself.
+          Even with the same name, a value works differently depending on who owns it. It's like pudding: the owner matters!
         waitFor: advance
 bubbleStyles:
   pura:

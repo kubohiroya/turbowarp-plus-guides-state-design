@@ -9,24 +9,24 @@ strings:
     en: Tell one current value from a record of several items, and check the order and length of a list.
 lines:
   want:
-    ja: 今の得点だけでなく、何回取得したかの順番も残したい。日記みたいに、毎回つけておきたいんだ。
-    en: I want to keep not just the score now, but the order in which I took the stars. I'd like to note each one down, like a diary.
+    ja: 今の得点だけじゃなくて、何をどの順番で取ったかも残したい。日記みたいに、毎回つけときたいんだ。ほんとの日記は三日で終わったけど。
+    en: I want to keep not just the score now, but the order in which I took the stars. Like a diary, one note each time. My real diary lasted three days, though.
   clarify:
-    ja: 合計を一つの変数で持ち、取得ごとの記録をリストへ追加したいのかな？
-    en: So you want the total in one variable, and a new item in a list for each star you take?
+    ja: 記録はプログラムに任せれば続きますよ。合計を一つの変数で持ち、取得ごとの記録をリストへ追加したい、ということでよいですか？
+    en: A program will keep it going for you. So you want the total in one variable, and a new item in a list for each star you take. Is that right?
   answer:
-    ja: うん。二回取ったら、得点2と記録二件を見たい。
-    en: Yes. If I take two, I want to see a score of 2 and two items in the log.
+    ja: それそれ。二回取ったら、得点2と記録二件が見たい。
+    en: That's it. If I take two, I want to see a score of 2 and two items in the log.
   capability:
-    ja: 一つの現在値と複数件の記録を区別し、リストの順番と件数を確認できます。
-    en: You can tell one current value from a record of several items, and check the order and length of a list.
+    ja: 分かりました。一つの現在値と複数件の記録を区別し、リストの順番と件数を確認できるようになりましょう。
+    en: Certainly. Let us learn to tell one current value from a record of several items, and to check the order and length of a list.
   feature-0:
-    ja: 取った星を全部「最後の星」に保存すれば完璧だよ。
-    en: I'll save every star I take in "last star". Perfect!
+    ja: 取った星を全部「最後の星」に保存すればいいや。変数一つで完璧！
+    en: I'll just save every star I take in "last star". One variable, perfect!
   feature-1:
-    ja: 最後だけ欲しいなら変数一つで足りる。取った順を後で見たいなら、リストに項目を一つずつ追加する。
+    ja: 最後だけ欲しいなら、変数一つで足ります。でも、入れるたびに前の値は消えてしまいます。取った順を後で見たいなら、リストに項目を一つずつ追加しましょう。
     en:
-      - "If you only need the last one, one variable is enough. If you want to look back at the order, "
+      - "If you only need the last one, one variable is enough. But each new value replaces the one before. If you want to look back at the order, please "
       - span:
           text: add an item to a list each time
           style: keyword
@@ -39,17 +39,17 @@ lines:
         ja: 今の値は一つ、記録は順番に増える
         en: There's one current value, and the record grows in order
   feature-2:
-    ja: Aを3回押すと得点は3、取得記録は3項目。得点と記録は目的が違うので、リストの長さと点数を同じ意味だと決めつけない。
-    en: Press A three times and score is 3, and star log has 3 items. The score and the log have different purposes, so don't assume that the length of the list means the same as the points.
+    ja: Aを3回押すと得点は3、取得記録は3項目になります。ただ、得点と記録は目的が違うので、リストの長さと点数を同じ意味だと決めつけないでくださいね。
+    en: Press A three times and score is 3, and star log has 3 items. But the score and the log have different purposes, so please do not assume that the length of the list means the same as the points.
   how:
-    ja: 「リストに順番を残す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
-    en: I want to try "Keep the order in a list" for myself. What do I use, and what should I check?
+    ja: 「リストに順番を残す」、ぼくもやってみたい。どこを触って、何を見ればいいの？
+    en: I want to try "Keep the order in a list", too. What do I touch, and what do I look at?
   practice-0:
-    ja: Rを実行して、得点と取得記録を初期化しよう。
-    en: Run R to reset score and star log.
+    ja: まずRを実行して、得点と取得記録を初期化してください。
+    en: First, please run R to reset score and star log.
   practice-1:
-    ja: Aのかたまりを二回クリックするね。得点2、リストは「取得:1」「取得:2」の順になる。
-    en: I'll click the A script twice. Score is 2, and the list is "got:1" then "got:2".
+    ja: Aのかたまりを二回クリック。得点は2で、リストは「取得:1」「取得:2」の順に並んだ！ ぼくより日記が得意だ。
+    en: I click the A script twice. Score is 2, and the list is "got:1" then "got:2"! It's better at diaries than me.
     figure:
       alt:
         ja: 得点は2、取得記録は1番目が「取得:1」、2番目が「取得:2」。
@@ -58,8 +58,8 @@ lines:
         ja: Aを2回実行した後：現在の値と、順に残る記録
         en: "After running A twice: the current value, and the record in order"
   practice-2:
-    ja: Aの中の「得点を1ずつ変える」と「取得記録に追加する」を読み、現在値と履歴の役割を比べよう。
-    en: Read "change score by 1" and the add block for star log in A, and compare the roles of the current value and the history.
+    ja: 次に、Aの中の「得点を1ずつ変える」と「取得記録に追加する」を読み、現在値と履歴の役割を比べてみましょう。
+    en: Next, please read "change score by 1" and the add block for star log in A, and compare the roles of the current value and the history.
     figure:
       alt:
         ja: 「aキーが押されたとき」の台本。現在値を変える「得点を1ずつ変える」と、履歴を残す「取得記録に追加する」が赤い枠で囲まれています。
@@ -68,8 +68,8 @@ lines:
         ja: 現在値と履歴（赤い枠：得点を1ずつ変える・取得記録に追加する）
         en: The current value and the history ("change score by 1" and the add block for star log outlined in red)
   practice-3:
-    ja: リストの表示を閉じてもデータが消えないことを確認し、Rを実行したときに初めて空になるかを見るね。
-    en: I'll check that closing the list display doesn't delete the data, and that it only becomes empty when I run R.
+    ja: リストの表示を閉じても、データは消えてない。よかった！ Rを実行したら、そこで初めて空になったよ。
+    en: I closed the list display, and the data is still there. Phew! It only became empty when I ran R.
     figure:
       alt:
         ja: 「rキーが押されたとき」の台本。得点を0にした後の「取得記録のすべてを削除する」が赤い枠で囲まれています。
@@ -79,31 +79,31 @@ lines:
         en: This block in R empties the list (outlined in red)
   question:
     ja: |-
-      この場面で試すなら、どちら？
+      この場面で試すなら、どちらでしょうか？
       A：取った順をリストに追加する
       B：一つの変数を毎回上書きする
-      自分の答えを考えてから、ステージをクリックして説明を読もう。
+      自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
     en: |-
       Which would you try here?
       A: Add to a list in the order you took them
       B: Overwrite one variable every time
-      Decide on your answer, then click the stage to read the explanation.
+      Please decide on your answer, then click the stage to read the explanation.
   explanation:
-    ja: A。最後の値だけか、複数の値と並び順が必要かで使い分ける。
-    en: A. It depends on whether you need just the last value, or several values and their order.
+    ja: 答えはAです。最後の値だけでよいか、複数の値と並び順が必要かで使い分けましょう。
+    en: The answer is A. Please choose by whether you need just the last value, or several values and their order.
   caution-0:
-    ja: リストの件数が得点と同じとは限らない。得点が増減する本番のルールでは、それぞれの意味を決める。
-    en: The length of the list isn't always the same as the score. In a real game where the score goes up and down, decide what each one means.
+    ja: 念のため、リストの件数が得点と同じとは限りません。得点が増減する本番のルールでは、それぞれの意味を決めてください。
+    en: Please note that the length of the list is not always the same as the score. In a real game where the score goes up and down, please decide what each one means.
   caution-1:
-    ja: 並行する処理が追加する場合、順序が常に同じとは限らない。時刻や種類を残す設計も検討しよう。
-    en: When scripts running at the same time add items, the order may not always be the same. I'll also think about recording the time or the kind.
+    ja: いくつもの処理が並行して書き込んだら、順番が毎回同じとは限らないよね？ 時刻とか種類も一緒に残すといいのかも。
+    en: If several scripts add items at the same time, the order may not always be the same, right? Maybe I should record the time or the kind as well.
   takeaway:
     ja: |-
-      操作した場所と結果を自分で確かめるね。
-      最後の値だけか、複数の値と並び順が必要かで使い分ける。
+      ぼくも動かして確かめるね。
+      最後の一個だけでいいなら変数。いっぱい順番どおりに残すならリスト。日記はリストだ！
     en: |-
-      I'll check for myself what I used and what happened.
-      It depends on whether I need just the last value, or several values and their order.
+      I'll run it and check for myself.
+      If just the last one will do, use a variable. To keep lots in order, use a list. A diary is a list!
 figures:
   figures/lists.svg:
     - ja: 今の値は一つ、記録は順番に増える
