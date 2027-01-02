@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-import {SpriteBuilder, block, named, clone, wait} from '../../scripts/talk-sprite-builder.ts';
+import {SpriteBuilder, block, named, clone, wait} from '@kubohiroya/turbowarp-plus-guides-template/src/talk-sprite-builder.mjs';
 export function createPractice(unit: string, title: string) {
     const b = new SpriteBuilder('state-design-' + unit, title);
     b.variable('得点'); b.variable('寿命', 2); b.list('取得記録');

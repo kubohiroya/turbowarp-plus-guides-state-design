@@ -1,4 +1,5 @@
 const S=['得点','取得記録'],a=n=>Array.from({length:n},()=>[['key','a'],['wait',120]]).flat(),r=[['key','r'],['wait',120]];
+export const settings={columns:1};
 export const results={
  'state-design-model':{'practice-2':{expect:{"得点":1,"寿命":2,"取得記録":["取得:1"]},caption:'Aを1回実行した後：得点は1、記録は1件、寿命は2のまま',alt:'得点は1、寿命は2、取得記録は「取得:1」の1件。',show:['得点','寿命','取得記録'],do:[...r,...a(1),['snap','Aを1回']]}},
  'state-design-lists':{'practice-1':{expect:{"得点":2,"取得記録":["取得:1","取得:2"]},caption:'Aを2回実行した後：現在の値と、順に残る記録',alt:'得点は2、取得記録は1番目が「取得:1」、2番目が「取得:2」。',show:S,do:[...r,...a(2),['snap','Aを2回']]}},
