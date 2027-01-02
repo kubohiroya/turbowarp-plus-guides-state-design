@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "全員の得点と、星ごとの寿命をどちらも共有にしてよいか迷っている。クラスの得点表と、ぼくの寝る時間を同じ黒板に書くのは変だよね。"
+        text: "みんなの得点と、星ごとの寿命、どっちも共有でいいのかな？ クラスの得点表と、ぼくの寝る時間を同じ黒板に書くのは変だよね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 複数の対象が同じ値を読む必要があるか、個体ごとに別の値が必要かを決めたいのかな？
+        text: "寝る時間は、確かにモコだけのものですね。複数の対象が同じ値を読む必要があるか、個体ごとに別の値が必要かで、考えてみましょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。得点は全体、寿命は星ごと、という案で比較したい。
+        text: "うん。得点はみんなで一つ、寿命は星ごとに一つ。これでどうかな？"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,22 +58,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 作品全体で共有する値とスプライト専用の値を区別し、参照範囲を確認できます。
+        text: "よい案です。作品全体で共有する値とスプライト専用の値を区別し、参照範囲を確認しながら比べましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: 全部グローバルにして、すべての星に点数を持たせたい！
+        text: "分けて考えるの、めんどくさいなあ。全部グローバルにして、星みんなに点数を持たせちゃえ！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
-          - "得点を共有するのは自然だけど、"
+          - "得点を共有するのは自然です。でも"
           - span: {text: "各星の寿命を一つの変数", style: keyword}
           - "にすると、別の星の寿命を"
           - span: {text: "上書き", style: keyword}
-          - "してしまう。"
+          - "してしまいますよ。"
         figure:
           asset: figure_state_design_scope
           alt: "得点は全体で一つだけ持ち、三つの星が同じ値を読む。寿命は星ごとに2秒、4秒、3秒と別々の値を持つ。"
@@ -82,12 +82,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: 全体のルールを表す状態は全体へ。個々の星だけの状態はスプライト専用の変数にする。クローンはローカル変数をそれぞれ持てる。
+        text: "全体のルールを表す状態は全体へ、個々の星だけの状態はスプライト専用の変数にしましょう。クローンはローカル変数をそれぞれ持てるんです。同じ名前なのに中身は別々、よくできた仕組みで……失礼しました。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 「どの対象が持つか」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: "「どの対象が持つか」、ぼくもやってみたい。どこを触って、何を見ればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -101,29 +101,29 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+        text: "講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
         point: sprite.list
-        text: 講座用スプライトを選び、変数の所属を確認しよう。練習では安全に単独で動くよう、得点も寿命も専用の変数だよ。
+        text: "講座用スプライトを選び、変数の所属を確認してください。練習では安全に単独で動くよう、得点も寿命も専用の変数にしてあります。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
         point: sprite.list
-        text: ステージも選んで、全体の変数一覧と見比べるね。項目がない作品では、ステージの一覧は空になる。
+        text: "ステージも選んで、全体の変数一覧と見比べるよ。項目がない作品だと、ステージのほうはからっぽなんだね。冷蔵庫なら悲しいやつ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: 自分の作品へ組み込む設計では、誰が得点を読み書きするかを書き、全体共有が必要かを決めよう。
+        text: "自分の作品へ組み込む設計では、誰が得点を読み書きするかを書き、全体共有が必要かを決めてくださいね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: 変数のスコープを実際に変更する場合は、先にコピーを保存し、参照しているブロックとクローンへの影響を確認するね。
+        text: "変数のスコープをほんとに変えるときは、先にコピーを保存する。それから、使ってるブロックとクローンがどうなるか確認するね。"
         waitFor: advance
     - goto: more
   more:
@@ -137,33 +137,33 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：得点も寿命も全体に一つ
           B：得点は全体、寿命は各星
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: B。同じ名前の値でも、どの対象が持っているかで動きが変わる。
+        text: "答えはBです。同じ名前の値でも、どの対象が持っているかで動きが変わります。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: この練習は既存のグローバル変数を自動で作成・変更しない。追加された専用変数を、全体共有の実装が済んだ証拠にはしない。
+        text: "念のため、この練習は既存のグローバル変数を自動で作成・変更しません。追加された専用変数を、全体共有の実装が済んだ証拠にはしないでください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: 他の対象から使われている全体変数は、スプライト専用へ変更できない場合がある。まず参照先を確認する。
+        text: "ほかの対象が使ってる全体変数は、スプライト専用に変えられないことがあるんだって。先に、どこで使われてるか確認するね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          同じ名前の値でも、どの対象が持っているかで動きが変わる。
+          ぼくも動かして確かめるね。
+          名前が同じでも、だれが持ってるかで動きが変わる。プリンと同じで、持ち主が大事！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

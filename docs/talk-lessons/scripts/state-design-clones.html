@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../../talk-lessons/index.html#state-design-clones--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: &quot;一つの星の寿命を変えたら、別の星の寿命まで変わりそうで心配。双子の片方が髪を切ったら、もう片方も短くなったら大変だよね。&quot;
+<span class="ln" id="L38">38</span>        text: &quot;一つの星の寿命を変えたら、別の星の寿命まで変わっちゃいそう。双子の片方が髪を切ったら、もう片方も短くなる、みたいな。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../../talk-lessons/index.html#state-design-clones--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: クローン作成時の値と、作った後に親を変えた場合を比べたいのかな？
+<span class="ln" id="L43">43</span>        text: &quot;それは心配になりますね。クローン作成時の値と、作った後に親を変えた場合を、比べてみたいのでしょうか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../../talk-lessons/index.html#state-design-clones--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: そう。寿命2秒と4秒の星を同時に出して確かめたい。
+<span class="ln" id="L48">48</span>        text: &quot;うん。寿命2秒と4秒の星を同時に出して、どうなるか見たい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -58,20 +58,20 @@
 <div class="action" id="capability"><a class="say" href="../../talk-lessons/index.html#state-design-clones--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
-<span class="ln" id="L61">61</span>        text: クローンが引き継ぐ専用変数と、その後の個体ごとの状態を観察できます。
+<span class="ln" id="L61">61</span>        text: &quot;では、クローンが引き継ぐ専用変数と、その後の個体ごとの状態を観察しましょう。&quot;
 <span class="ln" id="L62">62</span>        waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../../talk-lessons/index.html#state-design-clones--feature-0">会話で読む</a><span class="ln" id="L63">63</span>    - Moko.say:
 <span class="ln" id="L64">64</span>        styles: [moko]
 <span class="ln" id="L65">65</span>        anchor: feature-0
-<span class="ln" id="L66">66</span>        text: 三つ出た星に同じ寿命しか渡せないの？
+<span class="ln" id="L66">66</span>        text: &quot;星が三つ出たら、三つとも同じ寿命にするしかないの？ おやつを分けるときみたいに、きっちり同じ？&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../../talk-lessons/index.html#state-design-clones--feature-1">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
 <span class="ln" id="L70">70</span>        anchor: feature-1
 <span class="ln" id="L71">71</span>        text:
-<span class="ln" id="L72">72</span>          - &quot;作るときに元スプライトの寿命を決めると、クローンはその時点の&quot;
+<span class="ln" id="L72">72</span>          - &quot;いいえ、別々にできますよ。作るときに元スプライトの寿命を決めると、クローンはその時点の&quot;
 <span class="ln" id="L73">73</span>          - span: {text: &quot;スプライト専用変数&quot;, style: keyword}
-<span class="ln" id="L74">74</span>          - &quot;の値を引き継ぐ。&quot;
+<span class="ln" id="L74">74</span>          - &quot;の値を引き継ぎます。&quot;
 <span class="ln" id="L75">75</span>        figure:
 <span class="ln" id="L76">76</span>          asset: figure_state_design_clones
 <span class="ln" id="L77">77</span>          alt: &quot;親の寿命を2にして一つ目を複製し、4に変えて二つ目を複製する。一つ目は2秒、二つ目は4秒で消え、親を変えても一つ目の寿命は変わらない。&quot;
@@ -80,12 +80,12 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../talk-lessons/index.html#state-design-clones--feature-2">会話で読む</a><span class="ln" id="L80">80</span>    - Pura.say:
 <span class="ln" id="L81">81</span>        styles: [pura]
 <span class="ln" id="L82">82</span>        anchor: feature-2
-<span class="ln" id="L83">83</span>        text: Gで寿命の違う星を出す。寿命が短い星が先に消える。別の星を作っても、先に作ったクローンのローカル値はそのままだ。
+<span class="ln" id="L83">83</span>        text: &quot;Gで寿命の違う星を出すと、寿命が短い星が先に消えます。ご安心ください、別の星を作っても、先に作ったクローンのローカル値はそのままです。&quot;
 <span class="ln" id="L84">84</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../../talk-lessons/index.html#state-design-clones--how">会話で読む</a><span class="ln" id="L85">85</span>    - Moko.say:
 <span class="ln" id="L86">86</span>        styles: [moko]
 <span class="ln" id="L87">87</span>        anchor: how
-<span class="ln" id="L88">88</span>        text: 「クローンの個体差を見る」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+<span class="ln" id="L88">88</span>        text: &quot;「クローンの個体差を見る」、ぼくもやってみる。どこを触って、何を見ればいいの？&quot;
 <span class="ln" id="L89">89</span>        waitFor: advance
 </div><span class="ln" id="L90">90</span>    - goto: practice
 <span class="ln" id="L91">91</span><span id="scene-practice"></span>  practice:
@@ -99,13 +99,13 @@
 <span class="ln" id="L99">99</span>        styles: [pura]
 <span class="ln" id="L100">100</span>        anchor: prepare
 <span class="ln" id="L101">101</span>        point: code.workspace
-<span class="ln" id="L102">102</span>        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+<span class="ln" id="L102">102</span>        text: &quot;講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。&quot;
 <span class="ln" id="L103">103</span>        waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../../talk-lessons/index.html#state-design-clones--practice-0">会話で読む</a><span class="ln" id="L104">104</span>    - Pura.say:
 <span class="ln" id="L105">105</span>        styles: [pura]
 <span class="ln" id="L106">106</span>        anchor: practice-0
 <span class="ln" id="L107">107</span>        point: {block: key}
-<span class="ln" id="L108">108</span>        text: Gのかたまりを読み、親の寿命を2にして一つ目、4にして二つ目のクローンを作る順番を確認しよう。
+<span class="ln" id="L108">108</span>        text: &quot;Gのかたまりを読んで、順番を確認してください。親の寿命を2にして一つ目、4にして二つ目のクローンを作っています。&quot;
 <span class="ln" id="L109">109</span>        figure:
 <span class="ln" id="L110">110</span>          asset: blocks_clones_g
 <span class="ln" id="L111">111</span>          alt: &quot;「gキーが押されたとき」の台本。左へ行って「寿命を2にする」「自分自身のクローンを作る」、右へ行って「寿命を4にする」「自分自身のクローンを作る」。この四つが赤い枠で囲まれています。&quot;
@@ -115,12 +115,12 @@
 <span class="ln" id="L115">115</span>        styles: [moko]
 <span class="ln" id="L116">116</span>        anchor: practice-1
 <span class="ln" id="L117">117</span>        point: {block: key}
-<span class="ln" id="L118">118</span>        text: 実行画面を開いてからGをコード画面でクリックするね。左と右に星が一つずつ現れる。
+<span class="ln" id="L118">118</span>        text: &quot;実行画面を開いて、コード画面でGをクリック、っと。左と右に、星が一つずつ出てきた！&quot;
 <span class="ln" id="L119">119</span>        waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../../talk-lessons/index.html#state-design-clones--practice-2">会話で読む</a><span class="ln" id="L120">120</span>    - Pura.say:
 <span class="ln" id="L121">121</span>        styles: [pura]
 <span class="ln" id="L122">122</span>        anchor: practice-2
-<span class="ln" id="L123">123</span>        text: 左の星が約2秒、右の星が約4秒で消えることを観察しよう。二つ目を作るときに、先の星の寿命は書き換わらない。
+<span class="ln" id="L123">123</span>        text: &quot;左の星が約2秒、右の星が約4秒で消えるのを観察してください。二つ目を作るときに、先の星の寿命は書き換わりませんよ。&quot;
 <span class="ln" id="L124">124</span>        figure:
 <span class="ln" id="L125">125</span>          asset: result_clones_practice_2
 <span class="ln" id="L126">126</span>          alt: &quot;Gの約1秒後は左右に星が一つずつ。約3秒後は右の星だけが残っている。親の寿命は4。&quot;
@@ -130,7 +130,7 @@
 <span class="ln" id="L130">130</span>        styles: [moko]
 <span class="ln" id="L131">131</span>        anchor: practice-3
 <span class="ln" id="L132">132</span>        point: {block: cloned}
-<span class="ln" id="L133">133</span>        text: クローンの開始処理が、自分の「寿命」を待って削除する流れを確認するね。親の変数だけを見て、全クローンの値が同じだと判断しない。
+<span class="ln" id="L133">133</span>        text: &quot;クローンは始まったら、自分の「寿命」だけ待って消えるんだね。親の変数だけ見て「みんな同じ値だ」って思うとこだった。&quot;
 <span class="ln" id="L134">134</span>        figure:
 <span class="ln" id="L135">135</span>          asset: blocks_clones_start
 <span class="ln" id="L136">136</span>          alt: &quot;「クローンされたとき」の台本。表示した後の「寿命秒待つ」と「このクローンを削除する」が赤い枠で囲まれています。&quot;
@@ -148,33 +148,33 @@
 <span class="ln" id="L148">148</span>        styles: [pura]
 <span class="ln" id="L149">149</span>        anchor: question
 <span class="ln" id="L150">150</span>        text: |-
-<span class="ln" id="L151">151</span>          この場面で試すなら、どちら？
+<span class="ln" id="L151">151</span>          この場面で試すなら、どちらでしょうか？
 <span class="ln" id="L152">152</span>          A：全員が一つの寿命を読み続ける
 <span class="ln" id="L153">153</span>          B：星ごとにローカルの寿命を持たせる
-<span class="ln" id="L154">154</span>          自分の答えを考えてから、ステージをクリックして説明を読もう。
+<span class="ln" id="L154">154</span>          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
 <span class="ln" id="L155">155</span>        waitFor: advance
 </div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#state-design-clones--explanation">会話で読む</a><span class="ln" id="L156">156</span>    - Pura.say:
 <span class="ln" id="L157">157</span>        styles: [pura]
 <span class="ln" id="L158">158</span>        anchor: explanation
-<span class="ln" id="L159">159</span>        text: B。全体の状態と個体の状態を分けると、複数のクローンを扱いやすい。
+<span class="ln" id="L159">159</span>        text: &quot;答えはBです。全体の状態と個体の状態を分けると、複数のクローンを扱いやすくなります。&quot;
 <span class="ln" id="L160">160</span>        waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#state-design-clones--caution-0">会話で読む</a><span class="ln" id="L161">161</span>    - Pura.say:
 <span class="ln" id="L162">162</span>        styles: [pura]
 <span class="ln" id="L163">163</span>        anchor: caution-0
-<span class="ln" id="L164">164</span>        text: 専用変数は作成時の値を引き継ぎ、その後は個体ごとに扱う。グローバル変数で同じことをすると共有される。
+<span class="ln" id="L164">164</span>        text: &quot;専用変数は作成時の値を引き継ぎ、その後は個体ごとに扱います。値がそっと枝分かれするところが、もうたまらなく……失礼。グローバル変数で同じことをすると共有されるので、ご注意ください。&quot;
 <span class="ln" id="L165">165</span>        waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#state-design-clones--caution-1">会話で読む</a><span class="ln" id="L166">166</span>    - Moko.say:
 <span class="ln" id="L167">167</span>        styles: [moko]
 <span class="ln" id="L168">168</span>        anchor: caution-1
-<span class="ln" id="L169">169</span>        text: クローンを出し続ける作品では、削除条件や上限も設計する。この例は二つだけ作って削除する。
+<span class="ln" id="L169">169</span>        text: &quot;クローンを出しっぱなしの作品だと、いつ消すかと、何個までかも決めなきゃだね。この練習は二つ作って消すだけだから、楽。&quot;
 <span class="ln" id="L170">170</span>        waitFor: advance
 </div><span class="ln" id="L171">171</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#state-design-clones--takeaway">会話で読む</a><span class="ln" id="L172">172</span>    - Moko.say:
 <span class="ln" id="L173">173</span>        styles: [moko]
 <span class="ln" id="L174">174</span>        anchor: takeaway
 <span class="ln" id="L175">175</span>        text: |-
-<span class="ln" id="L176">176</span>          操作した場所と結果を自分で確かめるね。
-<span class="ln" id="L177">177</span>          全体の状態と個体の状態を分けると、複数のクローンを扱いやすい。
+<span class="ln" id="L176">176</span>          ぼくも動かして確かめるね。
+<span class="ln" id="L177">177</span>          全体の状態と、星ごとの状態は別々に。そしたら、クローンがいっぱいでもこわくない！
 <span class="ln" id="L178">178</span>        waitFor: advance
 </div><span class="ln" id="L179">179</span>bubbleStyles:
 <span class="ln" id="L180">180</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: Lots of scripts change the score, and it's hard to find the cause of a problem. It's like a strange class meeting where everyone hands out points as they please.
+        text: All sorts of scripts change the score, and I can't tell which one's to blame. It's like a strange class meeting where everyone hands out points as they please.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you want to tell scripts that only read the value from those that really change it?
+        text: That is a lively meeting. Shall we first tell scripts that only read the value from those that really change it?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to make it clear who adds points and who resets.
+        text: Yeah. I want to make it clear who adds points and who resets them to 0.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,20 +110,20 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can separate scripts that show a value from scripts that change it, and narrow down who updates it.
+        text: Here I will show you how to separate scripts that show a value from scripts that change it, and how to narrow down who updates it.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: "The display, the stars and the player: how kind it would be if they all added points!"
+        text: "The display, the stars and the player: wouldn't it be kind if they all added points? I'd get a high score in my sleep!"
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "Then you couldn't tell who wrote what. Let's keep "
+          - "That is kind, but then you could not tell who wrote what. Please keep "
           - span:
               text: updating the score
               style: keyword
@@ -142,19 +142,19 @@ scenes:
           - pura
         anchor: feature-2
         point: project.search
-        text: When you search the whole project, you can tell blocks that read the score from blocks that update it. Find what changes, and choose the script that's responsible for it.
+        text: When you search the whole project, you can tell blocks that read the score from blocks that update it. Please find what changes, and choose the script that is responsible for it.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-3
-        text: A star reports that it was taken, the score keeper changes the score, and the display reads it. I can follow one change with arrows.
+        text: A star says "I got taken", the score keeper changes the score, and the display reads it. I can follow it with arrows, like an order in a restaurant.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to try "Decide who writes the value" for myself. What do I use, and what should I check?
+        text: I want to try "Decide who writes the value", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -190,14 +190,14 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. So that nothing touches the state of an existing project, all the variables and lists here belong to the lesson sprite only. You can run the R, A and G scripts separately from the code area.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. All the variables and lists in this practice are for the lesson sprite only, so they do not touch the state of your own project. You can run each of the R, A and G scripts on its own from the code area.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
         point: project.search
-        text: Search the whole project for "score", and open the places where the lesson sprite uses it.
+        text: Please search the whole project for "score", and open the places where the lesson sprite uses it.
         waitFor: advance
     - Moko.say:
         styles:
@@ -205,7 +205,7 @@ scenes:
         anchor: practice-1
         point:
           block: score
-        text: I'll check that A adds points and R resets them. The part that makes the text for star log reads the score.
+        text: A is the one that adds points, and R resets them. The part that makes the text for star log just reads the score.
         figure:
           asset: blocks_owners_roles
           alt: The R script is at the top, with "set score to 0" outlined in red. Below is the A script, with "change score by 1" and the block that reads score inside the text for star log outlined in red.
@@ -217,7 +217,7 @@ scenes:
         anchor: practice-2
         point:
           block: reset
-        text: Run A three times after R, and check that score is 3 and the log has three items. Match each change of the value with the script that made it.
+        text: Please run A three times after R, and check that score is 3 and the log has three items. Then match each change of the value with the script that made it.
         figure:
           asset: result_owners_practice_2
           alt: 'Score is 3, and star log has three items: "got:1", "got:2" and "got:3".'
@@ -227,7 +227,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: If the display added points too, the score would be updated twice. I'll explain why we keep showing and updating separate.
+        text: If the display added points here too, the score would be updated twice. So that's why showing and changing are separate jobs.
         waitFor: advance
     - broadcastMessageAndWait: check lesson action
     - goto: more
@@ -267,25 +267,25 @@ scenes:
           Which would you try here?
           A: Add points each time it's displayed too
           B: Points in the collecting script, the display only reads
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: B. If you separate reading from writing, it's easier to find where a value went wrong.
+        text: The answer is B. If you separate reading from writing, it is easier to find where a value went wrong.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: Having one script in charge doesn't mean putting everything into one giant script. It means tidying up where updates come in.
+        text: One more important thing. Having one script in charge does not mean putting everything into one giant script. It means tidying up where updates come in.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: Even when an event or a function asks for an update, I'll make sure we can trace who finally changes the value.
+        text: Even when I ask an event or a function to "change the score for me", I'll make sure I can trace who changes it in the end. The shorter the detective work, the better.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -293,8 +293,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          If I separate reading from writing, it's easier to find where a value went wrong.
+          I'll run it and check for myself.
+          Keep readers and writers apart. Then when a value is wrong, I only need to look at the writers!
         waitFor: advance
 bubbleStyles:
   pura:

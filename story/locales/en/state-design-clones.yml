@@ -9,24 +9,24 @@ strings:
     en: Watch the sprite variables a clone inherits, and how each clone keeps its own state afterwards.
 lines:
   want:
-    ja: 一つの星の寿命を変えたら、別の星の寿命まで変わりそうで心配。双子の片方が髪を切ったら、もう片方も短くなったら大変だよね。
-    en: I'm worried that if I change one star's lifetime, the others will change too. Imagine if one twin got a haircut and the other one's hair got shorter!
+    ja: 一つの星の寿命を変えたら、別の星の寿命まで変わっちゃいそう。双子の片方が髪を切ったら、もう片方も短くなる、みたいな。
+    en: If I change one star's lifetime, I bet the others will change too. Like one twin getting a haircut and the other one's hair getting shorter.
   clarify:
-    ja: クローン作成時の値と、作った後に親を変えた場合を比べたいのかな？
-    en: So you want to compare the value when a clone is made with what happens when you change the parent afterwards?
+    ja: それは心配になりますね。クローン作成時の値と、作った後に親を変えた場合を、比べてみたいのでしょうか？
+    en: I can see why you are worried. Would you like to compare the value when a clone is made with what happens when you change the parent afterwards?
   answer:
-    ja: そう。寿命2秒と4秒の星を同時に出して確かめたい。
-    en: Yes. I want to put out stars with lifetimes of 2 and 4 seconds at the same time, and check.
+    ja: うん。寿命2秒と4秒の星を同時に出して、どうなるか見たい。
+    en: Yeah. I want to put out stars with lifetimes of 2 and 4 seconds at the same time, and see what happens.
   capability:
-    ja: クローンが引き継ぐ専用変数と、その後の個体ごとの状態を観察できます。
-    en: You can watch the sprite variables a clone inherits, and how each clone keeps its own state afterwards.
+    ja: では、クローンが引き継ぐ専用変数と、その後の個体ごとの状態を観察しましょう。
+    en: Then let us watch the sprite variables a clone inherits, and how each clone keeps its own state afterwards.
   feature-0:
-    ja: 三つ出た星に同じ寿命しか渡せないの？
-    en: If three stars come out, do they all have to get the same lifetime?
+    ja: 星が三つ出たら、三つとも同じ寿命にするしかないの？ おやつを分けるときみたいに、きっちり同じ？
+    en: If three stars come out, do they all have to get the same lifetime? Exactly equal, like sharing out snacks?
   feature-1:
-    ja: 作るときに元スプライトの寿命を決めると、クローンはその時点のスプライト専用変数の値を引き継ぐ。
+    ja: いいえ、別々にできますよ。作るときに元スプライトの寿命を決めると、クローンはその時点のスプライト専用変数の値を引き継ぎます。
     en:
-      - "If you set the lifetime of the original sprite when you make a clone, the clone inherits the value its "
+      - "No, they can be different. If you set the lifetime of the original sprite when you make a clone, the clone inherits the value its "
       - span:
           text: variables for this sprite only
           style: keyword
@@ -39,14 +39,14 @@ lines:
         ja: 作った時の値を、それぞれが持つ
         en: Each one keeps the value from when it was made
   feature-2:
-    ja: Gで寿命の違う星を出す。寿命が短い星が先に消える。別の星を作っても、先に作ったクローンのローカル値はそのままだ。
-    en: G puts out stars with different lifetimes. The one with the shorter lifetime disappears first. Making another star doesn't change the local value of a clone you made earlier.
+    ja: Gで寿命の違う星を出すと、寿命が短い星が先に消えます。ご安心ください、別の星を作っても、先に作ったクローンのローカル値はそのままです。
+    en: "G puts out stars with different lifetimes, and the one with the shorter lifetime disappears first. Please do not worry: making another star does not change the local value of a clone you made earlier."
   how:
-    ja: 「クローンの個体差を見る」を自分でも試したいな。どこを操作して、何を確かめればいいの？
-    en: I want to try "See how clones differ" for myself. What do I use, and what should I check?
+    ja: 「クローンの個体差を見る」、ぼくもやってみる。どこを触って、何を見ればいいの？
+    en: I'll try "See how clones differ", too. What do I touch, and what do I look at?
   practice-0:
-    ja: Gのかたまりを読み、親の寿命を2にして一つ目、4にして二つ目のクローンを作る順番を確認しよう。
-    en: "Read the G script, and check the order: set the parent's lifetime to 2 and make the first clone, then set it to 4 and make the second."
+    ja: Gのかたまりを読んで、順番を確認してください。親の寿命を2にして一つ目、4にして二つ目のクローンを作っています。
+    en: Please read the G script, and check the order. It sets the parent's lifetime to 2 and makes the first clone, then sets it to 4 and makes the second.
     figure:
       alt:
         ja: 「gキーが押されたとき」の台本。左へ行って「寿命を2にする」「自分自身のクローンを作る」、右へ行って「寿命を4にする」「自分自身のクローンを作る」。この四つが赤い枠で囲まれています。
@@ -55,11 +55,11 @@ lines:
         ja: 寿命を決めてからクローンを作る順番（赤い枠：寿命2→作る→寿命4→作る）
         en: Set the lifetime, then make the clone (lifetime 2, create, lifetime 4, create outlined in red)
   practice-1:
-    ja: 実行画面を開いてからGをコード画面でクリックするね。左と右に星が一つずつ現れる。
-    en: I'll open the Run view, then click G in the code area. One star appears on the left, and one on the right.
+    ja: 実行画面を開いて、コード画面でGをクリック、っと。左と右に、星が一つずつ出てきた！
+    en: I open the Run view, then click G in the code area. One star on the left, and one on the right!
   practice-2:
-    ja: 左の星が約2秒、右の星が約4秒で消えることを観察しよう。二つ目を作るときに、先の星の寿命は書き換わらない。
-    en: Watch the left star disappear after about 2 seconds, and the right one after about 4. Making the second star doesn't rewrite the first one's lifetime.
+    ja: 左の星が約2秒、右の星が約4秒で消えるのを観察してください。二つ目を作るときに、先の星の寿命は書き換わりませんよ。
+    en: Please watch the left star disappear after about 2 seconds, and the right one after about 4. Making the second star does not rewrite the first one's lifetime.
     figure:
       alt:
         ja: Gの約1秒後は左右に星が一つずつ。約3秒後は右の星だけが残っている。親の寿命は4。
@@ -68,8 +68,8 @@ lines:
         ja: 約2秒で左が消え、右はまだ残っている
         en: The left star is gone after about 2 seconds, and the right one is still there
   practice-3:
-    ja: クローンの開始処理が、自分の「寿命」を待って削除する流れを確認するね。親の変数だけを見て、全クローンの値が同じだと判断しない。
-    en: I'll check that when a clone starts, it waits for its own "lifetime" and then deletes itself. I won't look at just the parent's variable and decide that all the clones have the same value.
+    ja: クローンは始まったら、自分の「寿命」だけ待って消えるんだね。親の変数だけ見て「みんな同じ値だ」って思うとこだった。
+    en: When a clone starts, it waits for its own "lifetime" and then deletes itself. I nearly looked at just the parent's variable and thought "they all have the same value".
     figure:
       alt:
         ja: 「クローンされたとき」の台本。表示した後の「寿命秒待つ」と「このクローンを削除する」が赤い枠で囲まれています。
@@ -79,31 +79,31 @@ lines:
         en: What a clone does when it starts ("wait lifetime seconds" and "delete this clone" outlined in red)
   question:
     ja: |-
-      この場面で試すなら、どちら？
+      この場面で試すなら、どちらでしょうか？
       A：全員が一つの寿命を読み続ける
       B：星ごとにローカルの寿命を持たせる
-      自分の答えを考えてから、ステージをクリックして説明を読もう。
+      自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
     en: |-
       Which would you try here?
       A: All of them keep reading one lifetime
       B: Each star has its own local lifetime
-      Decide on your answer, then click the stage to read the explanation.
+      Please decide on your answer, then click the stage to read the explanation.
   explanation:
-    ja: B。全体の状態と個体の状態を分けると、複数のクローンを扱いやすい。
-    en: B. If you separate the state of the whole from the state of each one, it's easier to handle several clones.
+    ja: 答えはBです。全体の状態と個体の状態を分けると、複数のクローンを扱いやすくなります。
+    en: The answer is B. If you separate the state of the whole from the state of each one, it is easier to handle several clones.
   caution-0:
-    ja: 専用変数は作成時の値を引き継ぎ、その後は個体ごとに扱う。グローバル変数で同じことをすると共有される。
-    en: A clone inherits the values of variables for this sprite only when it's made, and after that each clone has its own. A global variable would be shared instead.
+    ja: 専用変数は作成時の値を引き継ぎ、その後は個体ごとに扱います。値がそっと枝分かれするところが、もうたまらなく……失礼。グローバル変数で同じことをすると共有されるので、ご注意ください。
+    en: A clone inherits the values of variables for this sprite only when it is made, and after that each clone has its own. The way the values quietly branch apart is just so... excuse me. Please note that a global variable would be shared instead.
   caution-1:
-    ja: クローンを出し続ける作品では、削除条件や上限も設計する。この例は二つだけ作って削除する。
-    en: In a project that keeps making clones, I'll also design when to delete them, and a limit. This example makes just two and deletes them.
+    ja: クローンを出しっぱなしの作品だと、いつ消すかと、何個までかも決めなきゃだね。この練習は二つ作って消すだけだから、楽。
+    en: In a project that keeps making clones, I have to decide when to delete them, and how many at most. This one just makes two and deletes them, so it's easy.
   takeaway:
     ja: |-
-      操作した場所と結果を自分で確かめるね。
-      全体の状態と個体の状態を分けると、複数のクローンを扱いやすい。
+      ぼくも動かして確かめるね。
+      全体の状態と、星ごとの状態は別々に。そしたら、クローンがいっぱいでもこわくない！
     en: |-
-      I'll check for myself what I used and what happened.
-      If I separate the state of the whole from the state of each one, it's easier to handle several clones.
+      I'll run it and check for myself.
+      Keep the state of the whole apart from the state of each star. Then lots of clones don't scare me!
 figures:
   figures/clones.svg:
     - ja: 作った時の値を、それぞれが持つ

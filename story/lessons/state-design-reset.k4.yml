@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "やり直したのに、前の得点や取得記録が残ってしまった。新学期なのに、去年の落書きが残ってたみたい。"
+        text: "やり直したのに、前の得点と取得記録が残ってた。なんで？ 新学期なのに、去年の落書きが残ってたみたい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 新しい試合で消す状態を、初期化処理にまとめたいのかな？
+        text: "黒板を消す係がいなかったのですね。新しい試合で消す状態を、初期化処理にまとめてみましょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。得点と今回の記録は消す。設定や過去の記録は別に考えたい。
+        text: "それがいい。得点と今回の記録は消す。設定とか過去の記録は、消していいか別に考える。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,20 +58,20 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 開始・やり直しで初期化する値と残す値を決め、同じ条件から再実行できます。
+        text: "大切な区別です。ここでは、開始・やり直しで初期化する値と残す値を決め、同じ条件から再実行できるようにします。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: 新しいゲームなのに、前の得点でいきなり勝てた！
+        text: "でもさ、新しいゲームなのに、前の得点でいきなり勝てたよ！ 楽ちん。このままでいい？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
-          - "新しく始めるなら、得点だけでなく"
+          - "それは勝負になりませんよ。新しく始めるなら、得点だけでなく"
           - span: {text: "取得記録も一緒に初期化", style: keyword}
-          - "しよう。再開と最初からは、同じ意味ではないよ。"
+          - "しましょう。念のため、再開と最初からは、同じ意味ではありません。"
         figure:
           asset: figure_state_design_reset
           alt: "いつ初期化するかの説明図"
@@ -80,12 +80,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: 練習のRは得点を0、取得記録を空にする。最初から始める動作で、何を残すか・消すかを決めてコードに書く。
+        text: "練習のRは得点を0、取得記録を空にします。最初から始める動作で、何を残すか・消すかを決めて、コードに書いてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 「いつ初期化するか」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: "「いつ初期化するか」、ぼくもやってみる。どこを触って、何を見ればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -99,13 +99,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+        text: "講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
         point: {block: score}
-        text: Aを二回実行して、得点と取得記録を増やそう。
+        text: "まずAを二回実行して、得点と取得記録を増やしてください。"
         figure:
           asset: blocks_reset_take
           alt: "「aキーが押されたとき」の台本。「得点を1ずつ変える」と「取得記録に追加する」が赤い枠で囲まれています。"
@@ -115,7 +115,7 @@ scenes:
         styles: [moko]
         anchor: practice-1
         point: {block: reset}
-        text: Rのかたまりをクリックするね。得点は0、取得記録は空になる。
+        text: "増えたね。じゃあRのかたまりをクリック。得点は0、取得記録はからっぽ！ おかわりの準備ができた。"
         figure:
           asset: blocks_reset_r
           alt: "「rキーが押されたとき」の台本。「得点を0にする」と「取得記録のすべてを削除する」の二つが赤い枠で囲まれています。"
@@ -125,7 +125,7 @@ scenes:
         styles: [pura]
         anchor: practice-2
         point: {block: score}
-        text: もう一度Aを実行し、1点・一件から始まることを確認しよう。初期化の後にどの処理を呼ぶかも確認する。
+        text: "もう一度Aを実行し、1点・一件から始まることを確認してください。初期化の後にどの処理を呼ぶかも、見ておきましょう。"
         figure:
           asset: result_reset_practice_2
           alt: "Rの前は得点2、記録2件。Rの後にAを1回実行すると、得点1、記録1件。"
@@ -134,7 +134,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: 本番の作品で残したい設定や最高得点は、試合ごとの状態と分けて一覧にするね。
+        text: "本番の作品だと、設定とか最高得点は残したい。試合ごとに消すやつとは分けて、一覧にしとくね。最高得点が消えたら泣く。"
         waitFor: advance
     - goto: more
   more:
@@ -148,33 +148,33 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：得点と取得記録を両方初期化する
           B：得点だけ消して記録は放置する
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: A。画面に出る値が複数なら、開始に必要な初期状態を一式で確かめよう。
+        text: "答えはAです。画面に出る値が複数なら、開始に必要な初期状態を一式で確かめましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: 緑の旗を押すだけで、全ての変数やリストが自動的に望む初期値へ戻るとは限らない。初期化するコードを読む。
+        text: "緑の旗を押すだけで、全ての変数やリストが自動的に望む初期値へ戻るとは限りません。初期化するコードを、必ず読んでください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: 実行中の古い処理が後から書き込まないよう、終了・停止・新しい開始の順番も決める。
+        text: "前の処理がまだ動いてて、後から書き込んできたらやだな。終わる、止める、新しく始める、の順番も決めとくね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          画面に出る値が複数なら、開始に必要な初期状態を一式で確かめよう。
+          ぼくも動かして確かめるね。
+          画面に出る値は、一個だけじゃなくて全部そろえてから始める。消し残しなし！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

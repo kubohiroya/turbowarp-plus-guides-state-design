@@ -46,19 +46,19 @@ scenes:
         styles:
           - moko
         anchor: state-design-model__want
-        text: 得点と星の寿命が、どちらも同じ「数」という名前で分からなくなった。「数」って名前、ぼくの持ち物全部につけられそう。
+        text: 得点も星の寿命も「数」って名前にしたら、どっちがどっちか分かんなくなった。「数」って名前、ぼくの持ち物全部につけられそう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-model__clarify
-        text: 値が何を表していて、どの操作で変わるかを整理したいのかな？
+        text: それは困りましたね。値が何を表していて、どの操作で変わるかを、一緒に整理してみましょうか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-model__answer
-        text: うん。得点は取得の合計、寿命は星が残る時間として区別したい。
+        text: お願い。得点は取った合計で、寿命は星が残ってる時間。ぜんぜん別のものなんだよね。
         waitFor: advance
     - goto: state-design-model__feature
   state-design-model__feature:
@@ -87,20 +87,20 @@ scenes:
         styles:
           - pura
         anchor: state-design-model__capability
-        text: 状態を名前・意味・持ち主・初期値に分け、操作による変化を説明できます。
+        text: はい、よく区別できています。ここでは状態を名前・意味・持ち主・初期値に分け、操作による変化を説明できるようになります。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-model__feature-0
-        text: 星の寿命も得点も「数字」という名前でいいかな。
+        text: でも名前を考えるの、めんどくさい。どっちも「数字」でよくない？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-model__feature-1
         text:
-          - 値は何を表すかが分かる名前にする。得点は
+          - 後で読むご自分のために、何を表すかが分かる名前にしましょう。得点は
           - span:
               text: ゲーム全体の結果
               style: keyword
@@ -108,7 +108,7 @@ scenes:
           - span:
               text: 星がいつ消えるか
               style: keyword
-          - を表す。
+          - を表します。
         figure:
           asset: figure_state_design_model
           alt: 値は何を表す？の説明図
@@ -118,13 +118,13 @@ scenes:
         styles:
           - pura
         anchor: state-design-model__feature-2
-        text: まず状態を「名前、持ち主、初期値」で書こう。Rで得点と記録を初期化し、Aで星を取ったことにする練習を試せる。
+        text: まず状態を「名前、持ち主、初期値」で書いてみてください。練習では、Rで得点と記録を初期化し、Aで星を取ったことにできます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-model__how
-        text: 「値は何を表す？」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 「値は何を表す？」、ぼくもやってみる。どこを触って、何を見ればいいの？
         waitFor: advance
     - goto: state-design-model__practice
   state-design-model__practice:
@@ -154,14 +154,14 @@ scenes:
           - pura
         anchor: state-design-model__prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-model__practice-0
         point: panel.variables
-        text: 講座用スプライトの変数パネルで「得点」「寿命」と、リスト「取得記録」を開こう。
+        text: 講座用スプライトの変数パネルで、「得点」「寿命」と、リスト「取得記録」を開いてください。
         waitFor: advance
     - Moko.say:
         styles:
@@ -169,7 +169,7 @@ scenes:
         anchor: state-design-model__practice-1
         point:
           block: reset
-        text: Rのかたまりをクリックし、得点0・取得記録0件になるか見るね。
+        text: Rのかたまりをクリックするね。……得点0、取得記録0件。お皿を洗ったみたいに、からっぽ！
         figure:
           asset: blocks_model_reset
           alt: 「rキーが押されたとき」の台本。「得点を0にする」と「取得記録のすべてを削除する」が赤い枠で囲まれています。
@@ -181,7 +181,7 @@ scenes:
         anchor: state-design-model__practice-2
         point:
           block: score
-        text: Aを一回実行すると、得点は1、取得記録は「取得:1」の一件になる。寿命が勝手に変わっていないことも確認しよう。
+        text: 続けてAを一回実行すると、得点は1、取得記録は「取得:1」の一件になります。念のため、寿命が勝手に変わっていないことも確認しましょう。
         figure:
           asset: result_model_practice_2
           alt: 得点は1、寿命は2、取得記録は「取得:1」の1件。
@@ -191,7 +191,7 @@ scenes:
         styles:
           - moko
         anchor: state-design-model__practice-3
-        text: 各項目について「名前／意味／持ち主／初期値」を書くね。本番のゲームの得点を全体共有にするかは、次の単元で分けて考える。
+        text: 一つずつ「名前／意味／持ち主／初期値」を書いたよ。本番のゲームの得点をみんなで共有するかは、次の単元で考えるんだって。
         waitFor: advance
     - goto: state-design-model__more
   state-design-model__more:
@@ -221,34 +221,34 @@ scenes:
           - pura
         anchor: state-design-model__question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：得点と寿命を別の名前で持つ
           B：数字という一つの変数に全部入れる
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-model__explanation
-        text: A。値を分けて意味を付けると、いつ変えるべきか考えやすい。
+        text: 答えはAです。値を分けて意味を付けると、いつ変えるべきか考えやすくなります。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-model__caution-0
-        text: この例の持ち主は講座用スプライト。全体の得点を設計する場合に、同じスコープをそのまま採用する必要はない。
+        text: この例の持ち主は講座用スプライトです。全体の得点を設計する場合に、同じスコープをそのまま採用する必要はありませんよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-model__caution-1
-        text: 名前が同じでも所属や用途が違えば別の値。単位や初期値も一緒に説明する。
+        text: 名前が同じでも、いる場所や使い道が違えば別の値なんだね。クラスに同じ名前の子がいるみたい。単位と初期値も書いとこう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-model__choices
-        text: 状態の値が「待機・移動・終了」のように決まっているなら、その集まりに名前を付けておく方法もある。機能拡張「TurboWarp-Named-Values」の「選択肢」を使うと、値をメニューから選べるよ。この機能拡張を使った作品はScratchでは開けない。
+        text: ちなみに、状態の値が「待機・移動・終了」のように決まっているなら、その集まりに名前を付ける方法もあります。機能拡張「TurboWarp-Named-Values」の「選択肢」を使うと、値をメニューから選べます。この機能拡張を使った作品はScratchでは開けないので、ご注意ください。
         figure:
           asset: blocks_model_choices
           alt: 上は「選択肢 状態の種類 = 待機,移動,終了」の宣言。下は、緑の旗が押されたとき、変数「状態」を「状態の種類：移動」にする台本。値はメニューから選んでいる。
@@ -258,7 +258,7 @@ scenes:
         styles:
           - moko
         anchor: state-design-model__choices-pick
-        text: 「終了」と「終わり」を書き間違えて、いつまでも終わらないゲームを防げるね。参考の見本を開いて、「状態」に入れる値をメニューで選び直してみるよ。
+        text: 「終了」と「終わり」を書き間違えて、いつまでも終わらないゲーム……それは防ぎたい。参考の見本を開いて、「状態」の値をメニューで選び直したよ。打たなくていいの、楽！
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -266,8 +266,8 @@ scenes:
           - moko
         anchor: state-design-model__takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          値を分けて意味を付けると、いつ変えるべきか考えやすい。
+          ぼくも動かして確かめるね。
+          値は分けて、何のことか分かる名前をつける。そしたら、いつ変えるかも考えやすい！
         waitFor: advance
     - goto: state-design-scope__motivation
   state-design-scope__motivation:
@@ -296,19 +296,19 @@ scenes:
         styles:
           - moko
         anchor: state-design-scope__want
-        text: 全員の得点と、星ごとの寿命をどちらも共有にしてよいか迷っている。クラスの得点表と、ぼくの寝る時間を同じ黒板に書くのは変だよね。
+        text: みんなの得点と、星ごとの寿命、どっちも共有でいいのかな？ クラスの得点表と、ぼくの寝る時間を同じ黒板に書くのは変だよね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-scope__clarify
-        text: 複数の対象が同じ値を読む必要があるか、個体ごとに別の値が必要かを決めたいのかな？
+        text: 寝る時間は、確かにモコだけのものですね。複数の対象が同じ値を読む必要があるか、個体ごとに別の値が必要かで、考えてみましょうか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-scope__answer
-        text: そう。得点は全体、寿命は星ごと、という案で比較したい。
+        text: うん。得点はみんなで一つ、寿命は星ごとに一つ。これでどうかな？
         waitFor: advance
     - goto: state-design-scope__feature
   state-design-scope__feature:
@@ -337,20 +337,20 @@ scenes:
         styles:
           - pura
         anchor: state-design-scope__capability
-        text: 作品全体で共有する値とスプライト専用の値を区別し、参照範囲を確認できます。
+        text: よい案です。作品全体で共有する値とスプライト専用の値を区別し、参照範囲を確認しながら比べましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-scope__feature-0
-        text: 全部グローバルにして、すべての星に点数を持たせたい！
+        text: 分けて考えるの、めんどくさいなあ。全部グローバルにして、星みんなに点数を持たせちゃえ！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-scope__feature-1
         text:
-          - 得点を共有するのは自然だけど、
+          - 得点を共有するのは自然です。でも
           - span:
               text: 各星の寿命を一つの変数
               style: keyword
@@ -358,7 +358,7 @@ scenes:
           - span:
               text: 上書き
               style: keyword
-          - してしまう。
+          - してしまいますよ。
         figure:
           asset: figure_state_design_scope
           alt: 得点は全体で一つだけ持ち、三つの星が同じ値を読む。寿命は星ごとに2秒、4秒、3秒と別々の値を持つ。
@@ -368,13 +368,13 @@ scenes:
         styles:
           - pura
         anchor: state-design-scope__feature-2
-        text: 全体のルールを表す状態は全体へ。個々の星だけの状態はスプライト専用の変数にする。クローンはローカル変数をそれぞれ持てる。
+        text: 全体のルールを表す状態は全体へ、個々の星だけの状態はスプライト専用の変数にしましょう。クローンはローカル変数をそれぞれ持てるんです。同じ名前なのに中身は別々、よくできた仕組みで……失礼しました。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-scope__how
-        text: 「どの対象が持つか」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 「どの対象が持つか」、ぼくもやってみたい。どこを触って、何を見ればいいの？
         waitFor: advance
     - goto: state-design-scope__practice
   state-design-scope__practice:
@@ -404,33 +404,33 @@ scenes:
           - pura
         anchor: state-design-scope__prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-scope__practice-0
         point: sprite.list
-        text: 講座用スプライトを選び、変数の所属を確認しよう。練習では安全に単独で動くよう、得点も寿命も専用の変数だよ。
+        text: 講座用スプライトを選び、変数の所属を確認してください。練習では安全に単独で動くよう、得点も寿命も専用の変数にしてあります。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-scope__practice-1
         point: sprite.list
-        text: ステージも選んで、全体の変数一覧と見比べるね。項目がない作品では、ステージの一覧は空になる。
+        text: ステージも選んで、全体の変数一覧と見比べるよ。項目がない作品だと、ステージのほうはからっぽなんだね。冷蔵庫なら悲しいやつ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-scope__practice-2
-        text: 自分の作品へ組み込む設計では、誰が得点を読み書きするかを書き、全体共有が必要かを決めよう。
+        text: 自分の作品へ組み込む設計では、誰が得点を読み書きするかを書き、全体共有が必要かを決めてくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-scope__practice-3
-        text: 変数のスコープを実際に変更する場合は、先にコピーを保存し、参照しているブロックとクローンへの影響を確認するね。
+        text: 変数のスコープをほんとに変えるときは、先にコピーを保存する。それから、使ってるブロックとクローンがどうなるか確認するね。
         waitFor: advance
     - goto: state-design-scope__more
   state-design-scope__more:
@@ -460,28 +460,28 @@ scenes:
           - pura
         anchor: state-design-scope__question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：得点も寿命も全体に一つ
           B：得点は全体、寿命は各星
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-scope__explanation
-        text: B。同じ名前の値でも、どの対象が持っているかで動きが変わる。
+        text: 答えはBです。同じ名前の値でも、どの対象が持っているかで動きが変わります。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-scope__caution-0
-        text: この練習は既存のグローバル変数を自動で作成・変更しない。追加された専用変数を、全体共有の実装が済んだ証拠にはしない。
+        text: 念のため、この練習は既存のグローバル変数を自動で作成・変更しません。追加された専用変数を、全体共有の実装が済んだ証拠にはしないでください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-scope__caution-1
-        text: 他の対象から使われている全体変数は、スプライト専用へ変更できない場合がある。まず参照先を確認する。
+        text: ほかの対象が使ってる全体変数は、スプライト専用に変えられないことがあるんだって。先に、どこで使われてるか確認するね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -489,8 +489,8 @@ scenes:
           - moko
         anchor: state-design-scope__takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          同じ名前の値でも、どの対象が持っているかで動きが変わる。
+          ぼくも動かして確かめるね。
+          名前が同じでも、だれが持ってるかで動きが変わる。プリンと同じで、持ち主が大事！
         waitFor: advance
     - goto: state-design-lists__motivation
   state-design-lists__motivation:
@@ -519,19 +519,19 @@ scenes:
         styles:
           - moko
         anchor: state-design-lists__want
-        text: 今の得点だけでなく、何回取得したかの順番も残したい。日記みたいに、毎回つけておきたいんだ。
+        text: 今の得点だけじゃなくて、何をどの順番で取ったかも残したい。日記みたいに、毎回つけときたいんだ。ほんとの日記は三日で終わったけど。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-lists__clarify
-        text: 合計を一つの変数で持ち、取得ごとの記録をリストへ追加したいのかな？
+        text: 記録はプログラムに任せれば続きますよ。合計を一つの変数で持ち、取得ごとの記録をリストへ追加したい、ということでよいですか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-lists__answer
-        text: うん。二回取ったら、得点2と記録二件を見たい。
+        text: それそれ。二回取ったら、得点2と記録二件が見たい。
         waitFor: advance
     - goto: state-design-lists__feature
   state-design-lists__feature:
@@ -560,24 +560,24 @@ scenes:
         styles:
           - pura
         anchor: state-design-lists__capability
-        text: 一つの現在値と複数件の記録を区別し、リストの順番と件数を確認できます。
+        text: 分かりました。一つの現在値と複数件の記録を区別し、リストの順番と件数を確認できるようになりましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-lists__feature-0
-        text: 取った星を全部「最後の星」に保存すれば完璧だよ。
+        text: 取った星を全部「最後の星」に保存すればいいや。変数一つで完璧！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-lists__feature-1
         text:
-          - 最後だけ欲しいなら変数一つで足りる。取った順を後で見たいなら、
+          - 最後だけ欲しいなら、変数一つで足ります。でも、入れるたびに前の値は消えてしまいます。取った順を後で見たいなら、
           - span:
               text: リストに項目を一つずつ追加
               style: keyword
-          - する。
+          - しましょう。
         figure:
           asset: figure_state_design_lists
           alt: 取得するたびに、変数の得点は0、1、2、3と上書きされる。リストには取得1、取得2、取得3が末尾へ順に追加される。
@@ -587,13 +587,13 @@ scenes:
         styles:
           - pura
         anchor: state-design-lists__feature-2
-        text: Aを3回押すと得点は3、取得記録は3項目。得点と記録は目的が違うので、リストの長さと点数を同じ意味だと決めつけない。
+        text: Aを3回押すと得点は3、取得記録は3項目になります。ただ、得点と記録は目的が違うので、リストの長さと点数を同じ意味だと決めつけないでくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-lists__how
-        text: 「リストに順番を残す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 「リストに順番を残す」、ぼくもやってみたい。どこを触って、何を見ればいいの？
         waitFor: advance
     - goto: state-design-lists__practice
   state-design-lists__practice:
@@ -623,7 +623,7 @@ scenes:
           - pura
         anchor: state-design-lists__prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -631,7 +631,7 @@ scenes:
         anchor: state-design-lists__practice-0
         point:
           block: reset
-        text: Rを実行して、得点と取得記録を初期化しよう。
+        text: まずRを実行して、得点と取得記録を初期化してください。
         waitFor: advance
     - Moko.say:
         styles:
@@ -639,7 +639,7 @@ scenes:
         anchor: state-design-lists__practice-1
         point:
           block: score
-        text: Aのかたまりを二回クリックするね。得点2、リストは「取得:1」「取得:2」の順になる。
+        text: Aのかたまりを二回クリック。得点は2で、リストは「取得:1」「取得:2」の順に並んだ！ ぼくより日記が得意だ。
         figure:
           asset: result_lists_practice_1
           alt: 得点は2、取得記録は1番目が「取得:1」、2番目が「取得:2」。
@@ -651,7 +651,7 @@ scenes:
         anchor: state-design-lists__practice-2
         point:
           block: change
-        text: Aの中の「得点を1ずつ変える」と「取得記録に追加する」を読み、現在値と履歴の役割を比べよう。
+        text: 次に、Aの中の「得点を1ずつ変える」と「取得記録に追加する」を読み、現在値と履歴の役割を比べてみましょう。
         figure:
           asset: blocks_lists_take
           alt: 「aキーが押されたとき」の台本。現在値を変える「得点を1ずつ変える」と、履歴を残す「取得記録に追加する」が赤い枠で囲まれています。
@@ -661,7 +661,7 @@ scenes:
         styles:
           - moko
         anchor: state-design-lists__practice-3
-        text: リストの表示を閉じてもデータが消えないことを確認し、Rを実行したときに初めて空になるかを見るね。
+        text: リストの表示を閉じても、データは消えてない。よかった！ Rを実行したら、そこで初めて空になったよ。
         figure:
           asset: blocks_lists_clear
           alt: 「rキーが押されたとき」の台本。得点を0にした後の「取得記録のすべてを削除する」が赤い枠で囲まれています。
@@ -695,28 +695,28 @@ scenes:
           - pura
         anchor: state-design-lists__question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：取った順をリストに追加する
           B：一つの変数を毎回上書きする
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-lists__explanation
-        text: A。最後の値だけか、複数の値と並び順が必要かで使い分ける。
+        text: 答えはAです。最後の値だけでよいか、複数の値と並び順が必要かで使い分けましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-lists__caution-0
-        text: リストの件数が得点と同じとは限らない。得点が増減する本番のルールでは、それぞれの意味を決める。
+        text: 念のため、リストの件数が得点と同じとは限りません。得点が増減する本番のルールでは、それぞれの意味を決めてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-lists__caution-1
-        text: 並行する処理が追加する場合、順序が常に同じとは限らない。時刻や種類を残す設計も検討しよう。
+        text: いくつもの処理が並行して書き込んだら、順番が毎回同じとは限らないよね？ 時刻とか種類も一緒に残すといいのかも。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -724,8 +724,8 @@ scenes:
           - moko
         anchor: state-design-lists__takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          最後の値だけか、複数の値と並び順が必要かで使い分ける。
+          ぼくも動かして確かめるね。
+          最後の一個だけでいいなら変数。いっぱい順番どおりに残すならリスト。日記はリストだ！
         waitFor: advance
     - goto: state-design-owners__motivation
   state-design-owners__motivation:
@@ -754,19 +754,19 @@ scenes:
         styles:
           - moko
         anchor: state-design-owners__want
-        text: いくつものスクリプトが得点を変えていて、原因を追いにくい。みんなが勝手に点数をつける、ふしぎな学級会みたい。
+        text: いろんなスクリプトが得点を変えてて、だれのせいか分かんない。みんなが勝手に点数をつける、ふしぎな学級会みたい。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-owners__clarify
-        text: 読むだけの処理と、実際に値を変える処理を区別したいのかな？
+        text: にぎやかな学級会ですね。まず、読むだけの処理と、実際に値を変える処理を区別してみましょうか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-owners__answer
-        text: そう。加点する担当と初期化する担当をはっきりさせたい。
+        text: うん。点を足す係と、0に戻す係をはっきりさせたい。
         waitFor: advance
     - goto: state-design-owners__feature
   state-design-owners__feature:
@@ -795,20 +795,20 @@ scenes:
         styles:
           - pura
         anchor: state-design-owners__capability
-        text: 値を表示する処理と書き換える処理を分け、更新する担当を絞れます。
+        text: ここでは、値を表示する処理と書き換える処理を分け、更新する担当を絞る方法をお伝えします。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-owners__feature-0
-        text: 表示係も星もプレイヤーも、全員が加点してくれたら親切。
+        text: 表示係も星もプレイヤーも、全員が加点してくれたら親切じゃない？ ぼくは寝てるだけで高得点！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-owners__feature-1
         text:
-          - 誰が書いたか分からなくなるね。
+          - ご親切ですが、誰が書いたか分からなくなってしまいます。
           - span:
               text: 得点の更新
               style: keyword
@@ -816,7 +816,7 @@ scenes:
           - span:
               text: 表示係は読むだけ
               style: keyword
-          - にしよう。
+          - にしましょう。
         figure:
           asset: figure_state_design_owners
           alt: 書き換える担当を決めるの説明図
@@ -827,19 +827,19 @@ scenes:
           - pura
         anchor: state-design-owners__feature-2
         point: project.search
-        text: 作品全体からのキーワード検索では、得点を読むブロックと更新するブロックを区別できる。変わる値を見つけて、責任を持つスクリプトを選ぶ。
+        text: 作品全体からのキーワード検索では、得点を読むブロックと更新するブロックを区別できます。変わる値を見つけて、責任を持つスクリプトを選んでください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-owners__feature-3
-        text: 星は取得を知らせ、得点の担当が書き換え、表示係が読む。一つの変更を矢印で追えるね。
+        text: 星が「取られたよ」って知らせて、得点の担当が書き換えて、表示係が読む。お店の注文みたいに、矢印で順番に追えるね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-owners__how
-        text: 「書き換える担当を決める」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 「書き換える担当を決める」、ぼくもやってみたい。どこを触って、何を見ればいいの？
         waitFor: advance
     - goto: state-design-owners__practice
   state-design-owners__practice:
@@ -869,14 +869,14 @@ scenes:
           - pura
         anchor: state-design-owners__prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-owners__practice-0
         point: project.search
-        text: 作品全体からのキーワード検索で「得点」を探し、講座用スプライトの使用箇所を開こう。
+        text: 作品全体からのキーワード検索で「得点」を探し、講座用スプライトの使用箇所を開いてください。
         waitFor: advance
     - Moko.say:
         styles:
@@ -884,7 +884,7 @@ scenes:
         anchor: state-design-owners__practice-1
         point:
           block: score
-        text: Aが加点し、Rが初期化していることを確認するね。取得記録へ文字を作る部分は、得点を読んでいる。
+        text: 点を足してるのがAで、初期化してるのがR。取得記録の文字を作るとこは、得点を読んでるだけだ。
         figure:
           asset: blocks_owners_roles
           alt: 上はRの台本で「得点を0にする」が赤い枠。下はAの台本で「得点を1ずつ変える」と、取得記録へ追加する文字の中で得点を読むブロックが赤い枠です。
@@ -896,7 +896,7 @@ scenes:
         anchor: state-design-owners__practice-2
         point:
           block: reset
-        text: Rの後にAを三回実行し、得点3と記録三件を確認しよう。値の変更を、実行した担当に対応させる。
+        text: Rの後にAを三回実行し、得点3と記録三件を確認してください。値の変更を、実行した担当に対応させてみましょう。
         figure:
           asset: result_owners_practice_2
           alt: 得点は3、取得記録は「取得:1」「取得:2」「取得:3」の3件。
@@ -906,7 +906,7 @@ scenes:
         styles:
           - moko
         anchor: state-design-owners__practice-3
-        text: 表示係へさらに加点を置くと二重更新になるので、表示と更新を分ける理由を説明するね。
+        text: ここで表示係まで点を足したら、二重更新になっちゃう。だから、見せる係と変える係は別々なんだ。
         waitFor: advance
     - broadcastMessageAndWait: state-design-owners__講座の操作を確かめる
     - goto: state-design-owners__more
@@ -937,28 +937,28 @@ scenes:
           - pura
         anchor: state-design-owners__question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：表示するたびにも点数を増やす
           B：加点は収集処理、表示は読み取り
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-owners__explanation
-        text: B。読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
+        text: 答えはBです。読み取りと書き込みを分けると、値がおかしくなった場所を探しやすくなります。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-owners__caution-0
-        text: 担当を一つにするとは、全ての処理を一つの巨大なスクリプトへまとめることではない。更新の入口を整理する。
+        text: 大事なことなので、もう一つ。担当を一つにするとは、全ての処理を一つの巨大なスクリプトへまとめることではありません。更新の入口を整理することです。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-owners__caution-1
-        text: イベントや関数で更新を依頼する場合も、誰が最終的に値を書き換えるかを追えるようにする。
+        text: イベントとか関数で「得点変えといて」って頼んだときも、最後にだれが書き換えたか、たどれるようにしとくね。犯人さがしは短いほうがいい。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -966,8 +966,8 @@ scenes:
           - moko
         anchor: state-design-owners__takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
+          ぼくも動かして確かめるね。
+          読む係と書く係を分けとく。そしたら、値がおかしいとき、書く係だけ見ればいい！
         waitFor: advance
     - goto: state-design-reset__motivation
   state-design-reset__motivation:
@@ -996,19 +996,19 @@ scenes:
         styles:
           - moko
         anchor: state-design-reset__want
-        text: やり直したのに、前の得点や取得記録が残ってしまった。新学期なのに、去年の落書きが残ってたみたい。
+        text: やり直したのに、前の得点と取得記録が残ってた。なんで？ 新学期なのに、去年の落書きが残ってたみたい。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-reset__clarify
-        text: 新しい試合で消す状態を、初期化処理にまとめたいのかな？
+        text: 黒板を消す係がいなかったのですね。新しい試合で消す状態を、初期化処理にまとめてみましょうか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-reset__answer
-        text: うん。得点と今回の記録は消す。設定や過去の記録は別に考えたい。
+        text: それがいい。得点と今回の記録は消す。設定とか過去の記録は、消していいか別に考える。
         waitFor: advance
     - goto: state-design-reset__feature
   state-design-reset__feature:
@@ -1037,24 +1037,24 @@ scenes:
         styles:
           - pura
         anchor: state-design-reset__capability
-        text: 開始・やり直しで初期化する値と残す値を決め、同じ条件から再実行できます。
+        text: 大切な区別です。ここでは、開始・やり直しで初期化する値と残す値を決め、同じ条件から再実行できるようにします。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-reset__feature-0
-        text: 新しいゲームなのに、前の得点でいきなり勝てた！
+        text: でもさ、新しいゲームなのに、前の得点でいきなり勝てたよ！ 楽ちん。このままでいい？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-reset__feature-1
         text:
-          - 新しく始めるなら、得点だけでなく
+          - それは勝負になりませんよ。新しく始めるなら、得点だけでなく
           - span:
               text: 取得記録も一緒に初期化
               style: keyword
-          - しよう。再開と最初からは、同じ意味ではないよ。
+          - しましょう。念のため、再開と最初からは、同じ意味ではありません。
         figure:
           asset: figure_state_design_reset
           alt: いつ初期化するかの説明図
@@ -1064,13 +1064,13 @@ scenes:
         styles:
           - pura
         anchor: state-design-reset__feature-2
-        text: 練習のRは得点を0、取得記録を空にする。最初から始める動作で、何を残すか・消すかを決めてコードに書く。
+        text: 練習のRは得点を0、取得記録を空にします。最初から始める動作で、何を残すか・消すかを決めて、コードに書いてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-reset__how
-        text: 「いつ初期化するか」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 「いつ初期化するか」、ぼくもやってみる。どこを触って、何を見ればいいの？
         waitFor: advance
     - goto: state-design-reset__practice
   state-design-reset__practice:
@@ -1100,7 +1100,7 @@ scenes:
           - pura
         anchor: state-design-reset__prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1108,7 +1108,7 @@ scenes:
         anchor: state-design-reset__practice-0
         point:
           block: score
-        text: Aを二回実行して、得点と取得記録を増やそう。
+        text: まずAを二回実行して、得点と取得記録を増やしてください。
         figure:
           asset: blocks_reset_take
           alt: 「aキーが押されたとき」の台本。「得点を1ずつ変える」と「取得記録に追加する」が赤い枠で囲まれています。
@@ -1120,7 +1120,7 @@ scenes:
         anchor: state-design-reset__practice-1
         point:
           block: reset
-        text: Rのかたまりをクリックするね。得点は0、取得記録は空になる。
+        text: 増えたね。じゃあRのかたまりをクリック。得点は0、取得記録はからっぽ！ おかわりの準備ができた。
         figure:
           asset: blocks_reset_r
           alt: 「rキーが押されたとき」の台本。「得点を0にする」と「取得記録のすべてを削除する」の二つが赤い枠で囲まれています。
@@ -1132,7 +1132,7 @@ scenes:
         anchor: state-design-reset__practice-2
         point:
           block: score
-        text: もう一度Aを実行し、1点・一件から始まることを確認しよう。初期化の後にどの処理を呼ぶかも確認する。
+        text: もう一度Aを実行し、1点・一件から始まることを確認してください。初期化の後にどの処理を呼ぶかも、見ておきましょう。
         figure:
           asset: result_reset_practice_2
           alt: Rの前は得点2、記録2件。Rの後にAを1回実行すると、得点1、記録1件。
@@ -1142,7 +1142,7 @@ scenes:
         styles:
           - moko
         anchor: state-design-reset__practice-3
-        text: 本番の作品で残したい設定や最高得点は、試合ごとの状態と分けて一覧にするね。
+        text: 本番の作品だと、設定とか最高得点は残したい。試合ごとに消すやつとは分けて、一覧にしとくね。最高得点が消えたら泣く。
         waitFor: advance
     - goto: state-design-reset__more
   state-design-reset__more:
@@ -1172,28 +1172,28 @@ scenes:
           - pura
         anchor: state-design-reset__question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：得点と取得記録を両方初期化する
           B：得点だけ消して記録は放置する
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-reset__explanation
-        text: A。画面に出る値が複数なら、開始に必要な初期状態を一式で確かめよう。
+        text: 答えはAです。画面に出る値が複数なら、開始に必要な初期状態を一式で確かめましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-reset__caution-0
-        text: 緑の旗を押すだけで、全ての変数やリストが自動的に望む初期値へ戻るとは限らない。初期化するコードを読む。
+        text: 緑の旗を押すだけで、全ての変数やリストが自動的に望む初期値へ戻るとは限りません。初期化するコードを、必ず読んでください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-reset__caution-1
-        text: 実行中の古い処理が後から書き込まないよう、終了・停止・新しい開始の順番も決める。
+        text: 前の処理がまだ動いてて、後から書き込んできたらやだな。終わる、止める、新しく始める、の順番も決めとくね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -1201,8 +1201,8 @@ scenes:
           - moko
         anchor: state-design-reset__takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          画面に出る値が複数なら、開始に必要な初期状態を一式で確かめよう。
+          ぼくも動かして確かめるね。
+          画面に出る値は、一個だけじゃなくて全部そろえてから始める。消し残しなし！
         waitFor: advance
     - goto: state-design-clones__motivation
   state-design-clones__motivation:
@@ -1231,19 +1231,19 @@ scenes:
         styles:
           - moko
         anchor: state-design-clones__want
-        text: 一つの星の寿命を変えたら、別の星の寿命まで変わりそうで心配。双子の片方が髪を切ったら、もう片方も短くなったら大変だよね。
+        text: 一つの星の寿命を変えたら、別の星の寿命まで変わっちゃいそう。双子の片方が髪を切ったら、もう片方も短くなる、みたいな。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-clones__clarify
-        text: クローン作成時の値と、作った後に親を変えた場合を比べたいのかな？
+        text: それは心配になりますね。クローン作成時の値と、作った後に親を変えた場合を、比べてみたいのでしょうか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-clones__answer
-        text: そう。寿命2秒と4秒の星を同時に出して確かめたい。
+        text: うん。寿命2秒と4秒の星を同時に出して、どうなるか見たい。
         waitFor: advance
     - goto: state-design-clones__feature
   state-design-clones__feature:
@@ -1272,24 +1272,24 @@ scenes:
         styles:
           - pura
         anchor: state-design-clones__capability
-        text: クローンが引き継ぐ専用変数と、その後の個体ごとの状態を観察できます。
+        text: では、クローンが引き継ぐ専用変数と、その後の個体ごとの状態を観察しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-clones__feature-0
-        text: 三つ出た星に同じ寿命しか渡せないの？
+        text: 星が三つ出たら、三つとも同じ寿命にするしかないの？ おやつを分けるときみたいに、きっちり同じ？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-clones__feature-1
         text:
-          - 作るときに元スプライトの寿命を決めると、クローンはその時点の
+          - いいえ、別々にできますよ。作るときに元スプライトの寿命を決めると、クローンはその時点の
           - span:
               text: スプライト専用変数
               style: keyword
-          - の値を引き継ぐ。
+          - の値を引き継ぎます。
         figure:
           asset: figure_state_design_clones
           alt: 親の寿命を2にして一つ目を複製し、4に変えて二つ目を複製する。一つ目は2秒、二つ目は4秒で消え、親を変えても一つ目の寿命は変わらない。
@@ -1299,13 +1299,13 @@ scenes:
         styles:
           - pura
         anchor: state-design-clones__feature-2
-        text: Gで寿命の違う星を出す。寿命が短い星が先に消える。別の星を作っても、先に作ったクローンのローカル値はそのままだ。
+        text: Gで寿命の違う星を出すと、寿命が短い星が先に消えます。ご安心ください、別の星を作っても、先に作ったクローンのローカル値はそのままです。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-clones__how
-        text: 「クローンの個体差を見る」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 「クローンの個体差を見る」、ぼくもやってみる。どこを触って、何を見ればいいの？
         waitFor: advance
     - goto: state-design-clones__practice
   state-design-clones__practice:
@@ -1335,7 +1335,7 @@ scenes:
           - pura
         anchor: state-design-clones__prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1343,7 +1343,7 @@ scenes:
         anchor: state-design-clones__practice-0
         point:
           block: key
-        text: Gのかたまりを読み、親の寿命を2にして一つ目、4にして二つ目のクローンを作る順番を確認しよう。
+        text: Gのかたまりを読んで、順番を確認してください。親の寿命を2にして一つ目、4にして二つ目のクローンを作っています。
         figure:
           asset: blocks_clones_g
           alt: 「gキーが押されたとき」の台本。左へ行って「寿命を2にする」「自分自身のクローンを作る」、右へ行って「寿命を4にする」「自分自身のクローンを作る」。この四つが赤い枠で囲まれています。
@@ -1355,13 +1355,13 @@ scenes:
         anchor: state-design-clones__practice-1
         point:
           block: key
-        text: 実行画面を開いてからGをコード画面でクリックするね。左と右に星が一つずつ現れる。
+        text: 実行画面を開いて、コード画面でGをクリック、っと。左と右に、星が一つずつ出てきた！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-clones__practice-2
-        text: 左の星が約2秒、右の星が約4秒で消えることを観察しよう。二つ目を作るときに、先の星の寿命は書き換わらない。
+        text: 左の星が約2秒、右の星が約4秒で消えるのを観察してください。二つ目を作るときに、先の星の寿命は書き換わりませんよ。
         figure:
           asset: result_clones_practice_2
           alt: Gの約1秒後は左右に星が一つずつ。約3秒後は右の星だけが残っている。親の寿命は4。
@@ -1373,7 +1373,7 @@ scenes:
         anchor: state-design-clones__practice-3
         point:
           block: cloned
-        text: クローンの開始処理が、自分の「寿命」を待って削除する流れを確認するね。親の変数だけを見て、全クローンの値が同じだと判断しない。
+        text: クローンは始まったら、自分の「寿命」だけ待って消えるんだね。親の変数だけ見て「みんな同じ値だ」って思うとこだった。
         figure:
           asset: blocks_clones_start
           alt: 「クローンされたとき」の台本。表示した後の「寿命秒待つ」と「このクローンを削除する」が赤い枠で囲まれています。
@@ -1407,28 +1407,28 @@ scenes:
           - pura
         anchor: state-design-clones__question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：全員が一つの寿命を読み続ける
           B：星ごとにローカルの寿命を持たせる
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-clones__explanation
-        text: B。全体の状態と個体の状態を分けると、複数のクローンを扱いやすい。
+        text: 答えはBです。全体の状態と個体の状態を分けると、複数のクローンを扱いやすくなります。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: state-design-clones__caution-0
-        text: 専用変数は作成時の値を引き継ぎ、その後は個体ごとに扱う。グローバル変数で同じことをすると共有される。
+        text: 専用変数は作成時の値を引き継ぎ、その後は個体ごとに扱います。値がそっと枝分かれするところが、もうたまらなく……失礼。グローバル変数で同じことをすると共有されるので、ご注意ください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: state-design-clones__caution-1
-        text: クローンを出し続ける作品では、削除条件や上限も設計する。この例は二つだけ作って削除する。
+        text: クローンを出しっぱなしの作品だと、いつ消すかと、何個までかも決めなきゃだね。この練習は二つ作って消すだけだから、楽。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -1436,8 +1436,8 @@ scenes:
           - moko
         anchor: state-design-clones__takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          全体の状態と個体の状態を分けると、複数のクローンを扱いやすい。
+          ぼくも動かして確かめるね。
+          全体の状態と、星ごとの状態は別々に。そしたら、クローンがいっぱいでもこわくない！
         waitFor: advance
 bubbleStyles:
   pura:

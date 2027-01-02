@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "いくつものスクリプトが得点を変えていて、原因を追いにくい。みんなが勝手に点数をつける、ふしぎな学級会みたい。"
+        text: "いろんなスクリプトが得点を変えてて、だれのせいか分かんない。みんなが勝手に点数をつける、ふしぎな学級会みたい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 読むだけの処理と、実際に値を変える処理を区別したいのかな？
+        text: "にぎやかな学級会ですね。まず、読むだけの処理と、実際に値を変える処理を区別してみましょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。加点する担当と初期化する担当をはっきりさせたい。
+        text: "うん。点を足す係と、0に戻す係をはっきりさせたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,22 +58,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 値を表示する処理と書き換える処理を分け、更新する担当を絞れます。
+        text: "ここでは、値を表示する処理と書き換える処理を分け、更新する担当を絞る方法をお伝えします。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: 表示係も星もプレイヤーも、全員が加点してくれたら親切。
+        text: "表示係も星もプレイヤーも、全員が加点してくれたら親切じゃない？ ぼくは寝てるだけで高得点！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
-          - "誰が書いたか分からなくなるね。"
+          - "ご親切ですが、誰が書いたか分からなくなってしまいます。"
           - span: {text: "得点の更新", style: keyword}
           - "は収集処理にまとめ、"
           - span: {text: "表示係は読むだけ", style: keyword}
-          - "にしよう。"
+          - "にしましょう。"
         figure:
           asset: figure_state_design_owners
           alt: "書き換える担当を決めるの説明図"
@@ -83,17 +83,17 @@ scenes:
         styles: [pura]
         anchor: feature-2
         point: project.search
-        text: 作品全体からのキーワード検索では、得点を読むブロックと更新するブロックを区別できる。変わる値を見つけて、責任を持つスクリプトを選ぶ。
+        text: "作品全体からのキーワード検索では、得点を読むブロックと更新するブロックを区別できます。変わる値を見つけて、責任を持つスクリプトを選んでください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-3
-        text: 星は取得を知らせ、得点の担当が書き換え、表示係が読む。一つの変更を矢印で追えるね。
+        text: "星が「取られたよ」って知らせて、得点の担当が書き換えて、表示係が読む。お店の注文みたいに、矢印で順番に追えるね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 「書き換える担当を決める」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: "「書き換える担当を決める」、ぼくもやってみたい。どこを触って、何を見ればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -107,19 +107,19 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+        text: "講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
         point: project.search
-        text: 作品全体からのキーワード検索で「得点」を探し、講座用スプライトの使用箇所を開こう。
+        text: "作品全体からのキーワード検索で「得点」を探し、講座用スプライトの使用箇所を開いてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
         point: {block: score}
-        text: Aが加点し、Rが初期化していることを確認するね。取得記録へ文字を作る部分は、得点を読んでいる。
+        text: "点を足してるのがAで、初期化してるのがR。取得記録の文字を作るとこは、得点を読んでるだけだ。"
         figure:
           asset: blocks_owners_roles
           alt: "上はRの台本で「得点を0にする」が赤い枠。下はAの台本で「得点を1ずつ変える」と、取得記録へ追加する文字の中で得点を読むブロックが赤い枠です。"
@@ -129,7 +129,7 @@ scenes:
         styles: [pura]
         anchor: practice-2
         point: {block: reset}
-        text: Rの後にAを三回実行し、得点3と記録三件を確認しよう。値の変更を、実行した担当に対応させる。
+        text: "Rの後にAを三回実行し、得点3と記録三件を確認してください。値の変更を、実行した担当に対応させてみましょう。"
         figure:
           asset: result_owners_practice_2
           alt: "得点は3、取得記録は「取得:1」「取得:2」「取得:3」の3件。"
@@ -138,7 +138,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: 表示係へさらに加点を置くと二重更新になるので、表示と更新を分ける理由を説明するね。
+        text: "ここで表示係まで点を足したら、二重更新になっちゃう。だから、見せる係と変える係は別々なんだ。"
         waitFor: advance
     - broadcastMessageAndWait: 講座の操作を確かめる
     - goto: more
@@ -153,33 +153,33 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：表示するたびにも点数を増やす
           B：加点は収集処理、表示は読み取り
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: B。読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
+        text: "答えはBです。読み取りと書き込みを分けると、値がおかしくなった場所を探しやすくなります。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: 担当を一つにするとは、全ての処理を一つの巨大なスクリプトへまとめることではない。更新の入口を整理する。
+        text: "大事なことなので、もう一つ。担当を一つにするとは、全ての処理を一つの巨大なスクリプトへまとめることではありません。更新の入口を整理することです。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: イベントや関数で更新を依頼する場合も、誰が最終的に値を書き換えるかを追えるようにする。
+        text: "イベントとか関数で「得点変えといて」って頼んだときも、最後にだれが書き換えたか、たどれるようにしとくね。犯人さがしは短いほうがいい。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          読み取りと書き込みを分けると、値がおかしくなった場所を探しやすい。
+          ぼくも動かして確かめるね。
+          読む係と書く係を分けとく。そしたら、値がおかしいとき、書く係だけ見ればいい！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

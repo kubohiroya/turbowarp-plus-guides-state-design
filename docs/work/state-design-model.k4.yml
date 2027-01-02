@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "得点と星の寿命が、どちらも同じ「数」という名前で分からなくなった。「数」って名前、ぼくの持ち物全部につけられそう。"
+        text: "得点も星の寿命も「数」って名前にしたら、どっちがどっちか分かんなくなった。「数」って名前、ぼくの持ち物全部につけられそう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 値が何を表していて、どの操作で変わるかを整理したいのかな？
+        text: "それは困りましたね。値が何を表していて、どの操作で変わるかを、一緒に整理してみましょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。得点は取得の合計、寿命は星が残る時間として区別したい。
+        text: "お願い。得点は取った合計で、寿命は星が残ってる時間。ぜんぜん別のものなんだよね。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,22 +58,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 状態を名前・意味・持ち主・初期値に分け、操作による変化を説明できます。
+        text: "はい、よく区別できています。ここでは状態を名前・意味・持ち主・初期値に分け、操作による変化を説明できるようになります。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: 星の寿命も得点も「数字」という名前でいいかな。
+        text: "でも名前を考えるの、めんどくさい。どっちも「数字」でよくない？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
-          - "値は何を表すかが分かる名前にする。得点は"
+          - "後で読むご自分のために、何を表すかが分かる名前にしましょう。得点は"
           - span: {text: "ゲーム全体の結果", style: keyword}
           - "で、寿命は"
           - span: {text: "星がいつ消えるか", style: keyword}
-          - "を表す。"
+          - "を表します。"
         figure:
           asset: figure_state_design_model
           alt: "値は何を表す？の説明図"
@@ -82,12 +82,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: まず状態を「名前、持ち主、初期値」で書こう。Rで得点と記録を初期化し、Aで星を取ったことにする練習を試せる。
+        text: "まず状態を「名前、持ち主、初期値」で書いてみてください。練習では、Rで得点と記録を初期化し、Aで星を取ったことにできます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 「値は何を表す？」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: "「値は何を表す？」、ぼくもやってみる。どこを触って、何を見ればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -101,19 +101,19 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてある。R・A・Gの各かたまりはコード画面から個別に実行できるよ。
+        text: "講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。既存作品の状態に触れないよう、この練習の変数とリストはすべて講座用スプライト専用にしてあります。R・A・Gの各かたまりは、コード画面から個別に実行できますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
         point: panel.variables
-        text: 講座用スプライトの変数パネルで「得点」「寿命」と、リスト「取得記録」を開こう。
+        text: "講座用スプライトの変数パネルで、「得点」「寿命」と、リスト「取得記録」を開いてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
         point: {block: reset}
-        text: Rのかたまりをクリックし、得点0・取得記録0件になるか見るね。
+        text: "Rのかたまりをクリックするね。……得点0、取得記録0件。お皿を洗ったみたいに、からっぽ！"
         figure:
           asset: blocks_model_reset
           alt: "「rキーが押されたとき」の台本。「得点を0にする」と「取得記録のすべてを削除する」が赤い枠で囲まれています。"
@@ -123,7 +123,7 @@ scenes:
         styles: [pura]
         anchor: practice-2
         point: {block: score}
-        text: Aを一回実行すると、得点は1、取得記録は「取得:1」の一件になる。寿命が勝手に変わっていないことも確認しよう。
+        text: "続けてAを一回実行すると、得点は1、取得記録は「取得:1」の一件になります。念のため、寿命が勝手に変わっていないことも確認しましょう。"
         figure:
           asset: result_model_practice_2
           alt: "得点は1、寿命は2、取得記録は「取得:1」の1件。"
@@ -132,7 +132,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: 各項目について「名前／意味／持ち主／初期値」を書くね。本番のゲームの得点を全体共有にするかは、次の単元で分けて考える。
+        text: "一つずつ「名前／意味／持ち主／初期値」を書いたよ。本番のゲームの得点をみんなで共有するかは、次の単元で考えるんだって。"
         waitFor: advance
     - goto: more
   more:
@@ -146,30 +146,30 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：得点と寿命を別の名前で持つ
           B：数字という一つの変数に全部入れる
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: A。値を分けて意味を付けると、いつ変えるべきか考えやすい。
+        text: "答えはAです。値を分けて意味を付けると、いつ変えるべきか考えやすくなります。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: この例の持ち主は講座用スプライト。全体の得点を設計する場合に、同じスコープをそのまま採用する必要はない。
+        text: "この例の持ち主は講座用スプライトです。全体の得点を設計する場合に、同じスコープをそのまま採用する必要はありませんよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: 名前が同じでも所属や用途が違えば別の値。単位や初期値も一緒に説明する。
+        text: "名前が同じでも、いる場所や使い道が違えば別の値なんだね。クラスに同じ名前の子がいるみたい。単位と初期値も書いとこう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: choices
-        text: 状態の値が「待機・移動・終了」のように決まっているなら、その集まりに名前を付けておく方法もある。機能拡張「TurboWarp-Named-Values」の「選択肢」を使うと、値をメニューから選べるよ。この機能拡張を使った作品はScratchでは開けない。
+        text: "ちなみに、状態の値が「待機・移動・終了」のように決まっているなら、その集まりに名前を付ける方法もあります。機能拡張「TurboWarp-Named-Values」の「選択肢」を使うと、値をメニューから選べます。この機能拡張を使った作品はScratchでは開けないので、ご注意ください。"
         figure:
           asset: blocks_model_choices
           alt: "上は「選択肢 状態の種類 = 待機,移動,終了」の宣言。下は、緑の旗が押されたとき、変数「状態」を「状態の種類：移動」にする台本。値はメニューから選んでいる。"
@@ -178,15 +178,15 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: choices-pick
-        text: 「終了」と「終わり」を書き間違えて、いつまでも終わらないゲームを防げるね。参考の見本を開いて、「状態」に入れる値をメニューで選び直してみるよ。
+        text: "「終了」と「終わり」を書き間違えて、いつまでも終わらないゲーム……それは防ぎたい。参考の見本を開いて、「状態」の値をメニューで選び直したよ。打たなくていいの、楽！"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          値を分けて意味を付けると、いつ変えるべきか考えやすい。
+          ぼくも動かして確かめるね。
+          値は分けて、何のことか分かる名前をつける。そしたら、いつ変えるかも考えやすい！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I started over, but the old score and star log were still there. It's like finding last year's scribbles on the board on the first day of school.
+        text: I started over, but the old score and star log were still there. Why? It's like finding last year's scribbles on the board on the first day of school.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you want one reset script that clears the state you don't need in a new game?
+        text: Nobody was in charge of wiping the board. Shall we make one reset script that clears the state you do not need in a new game?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. The score and this game's log should go. Settings and past records are a separate matter.
+        text: Good idea. The score and this game's log should go. Settings and past records... I'll think about those separately.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,24 +110,24 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can decide which values to reset and which to keep when starting or restarting, and run again from the same conditions.
+        text: That is an important difference. Here you will decide which values to reset and which to keep when starting or restarting, so that you can run again from the same conditions.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: It's a new game, and I won right away with my old score!
+        text: But hey, it's a new game, and I won right away with my old score! So easy. Can I leave it like this?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "When you start fresh, reset not only the score, but "
+          - "That would not be much of a game. When you start fresh, please reset not only the score, but "
           - span:
               text: the star log along with it
               style: keyword
-          - . Resuming isn't the same as starting over.
+          - . Please note that resuming is not the same as starting over.
         figure:
           asset: figure_state_design_reset
           alt: A diagram about when to reset values
@@ -137,13 +137,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: In the practice, R sets score to 0 and empties star log. Decide what to keep and what to clear when starting over, and write it in the code.
+        text: In the practice, R sets score to 0 and empties star log. Please decide what to keep and what to clear when starting over, and write it in the code.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to try "When do you reset it?" for myself. What do I use, and what should I check?
+        text: I'll try "When do you reset it?", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -179,7 +179,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. So that nothing touches the state of an existing project, all the variables and lists here belong to the lesson sprite only. You can run the R, A and G scripts separately from the code area.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. All the variables and lists in this practice are for the lesson sprite only, so they do not touch the state of your own project. You can run each of the R, A and G scripts on its own from the code area.
         waitFor: advance
     - Pura.say:
         styles:
@@ -187,7 +187,7 @@ scenes:
         anchor: practice-0
         point:
           block: score
-        text: Run A twice, so that score and star log grow.
+        text: First, please run A twice, so that score and star log grow.
         figure:
           asset: blocks_reset_take
           alt: The "when a key pressed" script. "change score by 1" and the block that adds to star log are outlined in red.
@@ -199,7 +199,7 @@ scenes:
         anchor: practice-1
         point:
           block: reset
-        text: I'll click the R script. Score becomes 0, and star log becomes empty.
+        text: They grew. Now I click the R script. Score is 0, and star log is empty! Ready for a second helping.
         figure:
           asset: blocks_reset_r
           alt: The "when r key pressed" script. "set score to 0" and "delete all of star log" are outlined in red.
@@ -211,7 +211,7 @@ scenes:
         anchor: practice-2
         point:
           block: score
-        text: Run A again, and check that it starts from 1 point and one item. Also check which script is called after the reset.
+        text: Please run A again, and check that it starts from 1 point and one item. Let us also look at which script is called after the reset.
         figure:
           asset: result_reset_practice_2
           alt: Before R, score is 2 and the log has 2 items. After R, running A once gives score 1 and 1 item.
@@ -221,7 +221,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: In a real project, I'll list the settings and high score I want to keep separately from the state of each game.
+        text: In a real project, I want to keep the settings and the high score. I'll list them separately from the things cleared each game. I'd cry if my high score vanished.
         waitFor: advance
     - goto: more
   more:
@@ -260,25 +260,25 @@ scenes:
           Which would you try here?
           A: Reset both score and star log
           B: Clear only the score, and leave the log
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: A. If several values show on the screen, check the whole set of starting values together.
+        text: The answer is A. If several values show on the screen, please check the whole set of starting values together.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: Clicking the green flag doesn't always put every variable and list back to the starting values you want. Read the code that resets them.
+        text: Clicking the green flag does not always put every variable and list back to the starting values you want. Please be sure to read the code that resets them.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: I'll also decide the order of ending, stopping and starting again, so that an old script that's still running doesn't write to them later.
+        text: I don't want an old script that's still running to write to them later. I'll decide the order of ending, stopping and starting again, too.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -286,8 +286,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          If several values show on the screen, I'll check the whole set of starting values together.
+          I'll run it and check for myself.
+          Before I start, I set all the values on the screen, not just one. No leftovers!
         waitFor: advance
 bubbleStyles:
   pura:
